@@ -1,0 +1,100 @@
+Resolved 43 packages in 6ms
+Checked 43 packages in 0.58ms
+wrist camera: reference, tool cad_parallel, resolved fovy 47.0000 deg (B5 reference 37e7232, measured vs IRL 95.8 px)
+HOME: {"x_mm": 118.0, "y_mm": 118.0, "z_min_mm": -5.0, "z_max_mm": 320.0, "enforce": true, "inside": true, "tip_mm": [17.9, -23.8, 121.0], "tool_mm": [17.8, -25.9, 231.4], "checked": "jaw_tip"}
+home reply: {"at": "2026-11-28T13:21:02", "reason": "stage1 homing preflight", "stored_joints": {"shoulder_pan": -12.37, "shoulder_lift": -13.02, "elbow_flex": 4.8, "wrist_flex": 98.34, "wrist_roll": 0.0, "gripper": 43.88}, "from_joints": {"shoulder_pan": -12.4,
+home tip [17.9, -23.8, 121.0] lateral 29.8 mm
+approach: stored home pose (one repeatable pose)
+CAL 0: {"ok": true, "ids": [18, 22, 23, 26, 27, 30], "rms_px": 3.64, "gaze_board_mm": [-23.95, 25.15], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [27.22, -69.07]}
+CAL 1: {"ok": false, "reason": "gate: rms 410.78 > 6.0 or ids 5 < 3", "rms": 410.78, "ids": [17, 18, 22, 23, 26]}
+CAL 2: {"ok": true, "ids": [18, 22, 23, 26], "rms_px": 4.1, "gaze_board_mm": [-23.72, 25.16], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [20.45, -69.09]}
+CAL 3: {"ok": false, "reason": "gate: rms 122.54 > 6.0 or ids 6 < 3", "rms": 122.54, "ids": [17, 18, 22, 23, 26, 30]}
+CAL 4: {"ok": true, "ids": [18, 22, 23, 26], "rms_px": 3.49, "gaze_board_mm": [-23.66, 25.18], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [23.83, -68.08]}
+CAL 5: {"ok": true, "ids": [18, 22, 23, 26], "rms_px": 4.0, "gaze_board_mm": [-23.75, 25.13], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [20.67, -69.68]}
+CAL 6: {"ok": false, "reason": "gate: rms 411.57 > 6.0 or ids 5 < 3", "rms": 411.57, "ids": [17, 18, 22, 23, 26]}
+CAL 7: {"ok": false, "reason": "gate: rms 820.86 > 6.0 or ids 6 < 3", "rms": 820.86, "ids": [17, 18, 22, 23, 26, 27]}
+CAL 8: {"ok": true, "ids": [18, 22, 23, 26], "rms_px": 3.47, "gaze_board_mm": [-23.67, 25.17], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [24.43, -67.11]}
+CAL 9: {"ok": true, "ids": [18, 22, 23, 26, 27, 30], "rms_px": 3.72, "gaze_board_mm": [-23.9, 25.15], "tip_board_mm": [17.9, -23.8, 121.0], "camera_board_mm": [27.89, -68.71]}
+OFFSET median [41.64, -48.96] mm, std [0.11, 0.02], range [0.29, 0.05] (6/10 frames)
+
+TARGET e5 square centre [14.0, 14.0] mm
+LEG [home before target]: /recover to stored home
+  home legs: [{"leg": "home", "error_deg": 1.13, "travel_deg": 0.0, "needed_deg": 1.13}]
+  it 0: ids [18, 22, 23, 26] rms 3.33 gaze [-23.65, 25.26] tip [17.9, -23.8, 121.0] err_pnp 37.91 err_fk 38.00 mm z 121.0
+LEG 01 [e5 correction 0]: {"mode": "rel", "dx_mm": -1.23, "dy_mm": 11.94, "dz_mm": 0.0}
+  dry: perr 2.0 mm appr 0.21 deg roll +0.09 (branch 0.00) clearance True worst {'x': 17.9, 'y': 23.8, 'zmin': 119.3}
+  done: settle 1.16 deg | tip [17.0, -10.7, 116.6] | roll +0.09
+  it 1: ids [22, 23, 27, 30] rms 2.68 gaze [-26.57, 39.24] tip [17.0, -10.7, 116.6] err_pnp 23.74 err_fk 24.88 mm z 116.6
+LEG 02 [e5 correction 1]: {"mode": "rel", "dx_mm": -1.45, "dy_mm": 11.91, "dz_mm": 2.0}
+  dry: perr 2.6 mm appr 0.27 deg roll +0.09 (branch 0.00) clearance True worst {'x': 17.0, 'y': 10.7, 'zmin': 116.3}
+  done: settle 1.17 deg | tip [15.9, 2.0, 113.7] | roll +0.09
+  it 2: ids [22, 23, 26] rms 4.26 gaze [-27.87, 52.79] tip [15.9, 2.0, 113.7] err_pnp 10.17 err_fk 12.15 mm z 113.7
+LEG 03 [e5 correction 2]: {"mode": "rel", "dx_mm": -1.88, "dy_mm": 11.85, "dz_mm": 0.0}
+  dry: perr 2.0 mm appr 0.18 deg roll +0.09 (branch 0.00) clearance True worst {'x': 15.9, 'y': 12.3, 'zmin': 112.2}
+  done: settle 0.99 deg | tip [14.1, 14.4, 110.0] | roll +0.09
+  it 3: ids [26, 27, 30] rms 2.54 gaze [-30.89, 65.42] tip [14.1, 14.4, 110.0] err_pnp 4.08 err_fk 0.41 mm z 110.0
+  RESULT e5: before 38.00 -> after 0.41 mm, 3 iterations, converged, pass=True
+
+TARGET d5 square centre [-14.0, 14.0] mm
+LEG [home before target]: /recover to stored home
+  home legs: [{"leg": "raise", "error_deg": 1.05, "travel_deg": 19.42, "needed_deg": 20.47}, {"leg": "home", "error_deg": 1.05, "travel_deg": 2.29, "needed_deg": 2.35}]
+  it 0: ids [18, 22, 23, 26] rms 3.28 gaze [-23.99, 25.1] tip [17.6, -24.0, 121.1] err_pnp 49.34 err_fk 49.42 mm z 121.1
+LEG 04 [d5 correction 0]: {"mode": "rel", "dx_mm": -7.67, "dy_mm": 9.23, "dz_mm": 0.0}
+  dry: perr 1.7 mm appr 0.2 deg roll +0.09 (branch 0.00) clearance True worst {'x': 17.6, 'y': 24.0, 'zmin': 119.6}
+  done: settle 1.08 deg | tip [10.3, -13.5, 117.0] | roll +0.09
+  it 1: ids [18, 22, 26, 27] rms 3.2 gaze [-31.49, 37.53] tip [10.3, -13.5, 117.0] err_pnp 35.06 err_fk 36.70 mm z 117.0
+LEG 05 [d5 correction 1]: {"mode": "rel", "dx_mm": -7.95, "dy_mm": 8.99, "dz_mm": 2.0}
+  dry: perr 1.9 mm appr 0.23 deg roll +0.09 (branch 0.00) clearance True worst {'x': 10.3, 'y': 13.5, 'zmin': 117.0}
+  done: settle 1.14 deg | tip [3.0, -3.2, 114.7] | roll +0.09
+  it 2: ids [26, 27, 30] rms 2.02 gaze [-39.37, 49.08] tip [3.0, -3.2, 114.7] err_pnp 21.38 err_fk 24.18 mm z 114.7
+LEG 06 [d5 correction 2]: {"mode": "rel", "dx_mm": -8.44, "dy_mm": 8.53, "dz_mm": 0.0}
+  dry: perr 0.7 mm appr 0.18 deg roll +0.09 (branch 0.00) clearance True worst {'x': 5.0, 'y': 4.6, 'zmin': 114.3}
+  done: settle 1.22 deg | tip [-4.2, 7.3, 111.5] | roll +0.09
+  it 3: ids [21, 26, 27, 29] rms 5.93 gaze [-45.28, 61.93] tip [-4.2, 7.3, 111.5] err_pnp 10.41 err_fk 11.87 mm z 111.5
+LEG 07 [d5 correction 3]: {"mode": "rel", "dx_mm": -9.8, "dy_mm": 6.7, "dz_mm": 2.0}
+  dry: perr 1.9 mm appr 0.34 deg roll +0.09 (branch 0.00) clearance True worst {'x': 13.4, 'y': 12.8, 'zmin': 111.5}
+  done: settle 1.31 deg | tip [-12.5, 15.7, 108.9] | roll +0.09
+  RESULT d5: before 49.42 -> after 2.27 mm, 4 iterations, lost, pass=True
+
+TARGET f5 square centre [42.0, 14.0] mm
+LEG [home before target]: /recover to stored home
+  home legs: [{"leg": "raise", "error_deg": 1.31, "travel_deg": 16.79, "needed_deg": 18.1}, {"leg": "home", "error_deg": 1.31, "travel_deg": 14.33, "needed_deg": 14.3}]
+  it 0: ids [18, 22, 23, 26] rms 3.48 gaze [-23.81, 25.64] tip [17.9, -23.4, 120.8] err_pnp 44.46 err_fk 44.49 mm z 120.8
+LEG 08 [f5 correction 0]: {"mode": "rel", "dx_mm": 6.5, "dy_mm": 10.09, "dz_mm": 0.0}
+  dry: perr 1.8 mm appr 0.21 deg roll +0.09 (branch 0.00) clearance True worst {'x': 24.2, 'y': 23.4, 'zmin': 119.2}
+  done: settle 1.12 deg | tip [25.0, -12.1, 116.5] | roll +0.09
+  it 1: ids [23, 26, 27] rms 2.57 gaze [-18.95, 36.89] tip [25.0, -12.1, 116.5] err_pnp 32.44 err_fk 31.15 mm z 116.5
+LEG 09 [f5 correction 1]: {"mode": "rel", "dx_mm": 6.55, "dy_mm": 10.06, "dz_mm": 2.0}
+  dry: perr 2.2 mm appr 0.25 deg roll +0.09 (branch 0.00) clearance True worst {'x': 31.3, 'y': 12.1, 'zmin': 116.5}
+  done: settle 1.11 deg | tip [32.0, -0.9, 114.0] | roll +0.09
+  it 2: ids [23, 26, 27, 35] rms 3.08 gaze [-13.97, 47.59] tip [32.0, -0.9, 114.0] err_pnp 21.01 err_fk 17.94 mm z 114.0
+LEG 10 [f5 correction 2]: {"mode": "rel", "dx_mm": 6.69, "dy_mm": 9.96, "dz_mm": 0.0}
+  dry: perr 1.3 mm appr 0.17 deg roll +0.09 (branch 0.00) clearance True worst {'x': 38.3, 'y': 7.9, 'zmin': 113.1}
+  done: settle 1.19 deg | tip [38.5, 10.6, 110.5] | roll +0.09
+  it 3: ids [22, 23, 26, 27, 35] rms 3.04 gaze [-13.81, 47.84] tip [38.5, 10.6, 110.5] err_pnp 20.72 err_fk 4.88 mm z 110.5
+LEG 11 [f5 correction 3]: {"mode": "rel", "dx_mm": 3.5, "dy_mm": 3.4, "dz_mm": 2.0}
+  dry: perr 1.8 mm appr 0.21 deg roll +0.09 (branch 0.00) clearance True worst {'x': 41.8, 'y': 13.0, 'zmin': 110.5}
+  done: settle 1.15 deg | tip [41.9, 15.7, 108.3] | roll +0.09
+  it 4: ids [22, 27, 31] rms 3.18 gaze [-5.99, 64.7] tip [41.9, 15.7, 108.3] err_pnp 6.59 err_fk 1.70 mm z 108.3
+  RESULT f5: before 44.49 -> after 1.70 mm, 4 iterations, converged, pass=True
+
+TARGET e4 square centre [14.0, -14.0] mm
+LEG [home before target]: /recover to stored home
+  home legs: [{"leg": "raise", "error_deg": 1.13, "travel_deg": 19.08, "needed_deg": 20.21}, {"leg": "home", "error_deg": 1.13, "travel_deg": 10.38, "needed_deg": 10.58}]
+  it 0: ids [18, 22, 23, 26] rms 3.33 gaze [-23.27, 24.95] tip [18.4, -23.8, 121.2] err_pnp 10.92 err_fk 10.74 mm z 121.2
+LEG 12 [e4 correction 0]: {"mode": "rel", "dx_mm": -4.4, "dy_mm": 9.8, "dz_mm": 0.0}
+  dry: perr 1.8 mm appr 0.2 deg roll +0.09 (branch 0.00) clearance True worst {'x': 18.4, 'y': 23.8, 'zmin': 119.6}
+  done: settle 1.14 deg | tip [14.3, -12.7, 116.7] | roll +0.09
+  FINAL SENSE FAILED: {'ok': False, 'reason': 'gate: rms 76.08 > 6.0 or ids 5 < 3', 'rms': 76.08, 'ids': [17, 22, 23, 26, 27]}; using last FK tip [18.4, -23.8, 121.2]
+  RESULT e4: before 10.74 -> after 10.74 mm, 1 iterations, lost, pass=False
+
+TARGET e6 square centre [14.0, 42.0] mm
+LEG [home before target]: /recover to stored home
+  home legs: [{"leg": "raise", "error_deg": 1.49, "travel_deg": 5.89, "needed_deg": 7.38}, {"leg": "home", "error_deg": 1.49, "travel_deg": 1.41, "needed_deg": 1.49}]
+Traceback (most recent call last):
+  File "/home/brian/robot-arm-sim/tools/stage1_homing_irl.py", line 572, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/brian/robot-arm-sim/tools/stage1_homing_irl.py", line 435, in main
+    raise RuntimeError(f'{square}: initial sense failed: {first}')
+RuntimeError: e6: initial sense failed: {'ok': False, 'reason': 'gate: rms 115.14 > 6.0 or ids 7 < 3', 'rms': 115.14, 'ids': [17, 18, 19, 22, 23, 26, 30]}

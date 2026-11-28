@@ -131,7 +131,9 @@ def square_centre(square: str) -> np.ndarray:
                      (rank + 0.5) * SQUARE_MM - 4 * SQUARE_MM], float)
 
 
-def sense(board: Board, retries: int = 4) -> dict:
+def sense(board: Board, retries: int = 4, *,
+          max_rms_px: float = MAX_RMS_PX,
+          min_ids: int = MIN_IDS) -> dict:
     """One gate-passing marker PnP solve; no piece detection."""
     last = {'ok': False, 'reason': 'no frame'}
     for _ in range(retries):
@@ -147,9 +149,9 @@ def sense(board: Board, retries: int = 4) -> dict:
             continue
         rms = float(sol['rms_px'])
         ids = [int(v) for v in sol['ids']]
-        if rms > MAX_RMS_PX or len(ids) < MIN_IDS:
-            last = {'ok': False, 'reason': f'gate: rms {rms:.2f} > {MAX_RMS_PX} '
-                                          f'or ids {len(ids)} < {MIN_IDS}',
+        if rms > max_rms_px or len(ids) < min_ids:
+            last = {'ok': False, 'reason': f'gate: rms {rms:.2f} > {max_rms_px} '
+                                          f'or ids {len(ids)} < {min_ids}',
                     'rms': round(rms, 2), 'ids': ids}
             continue
         gaze = board.unproject(sol, PRINCIPAL_PX, 0.0)
@@ -228,16 +230,29 @@ class Runner:
                 'roll_after': roll_after}
 
 
+def last_fk_tip(history: list[dict]) -> np.ndarray:
+    """Last measured true-FK tip from a target history; never PnP/derived.
+
+    Used when detection is lost at the final measurement so the receipt still
+    reports an honest, FK-sourced error instead of crashing or inventing data.
+    """
+    for row in reversed(history):
+        if 'tip_board_mm' in row:
+            return np.array(row['tip_board_mm'], float)
+    return np.zeros(3)
+
+
 def correction(error: np.ndarray, last: bool, gain: float = GAIN,
                deadband_mm: float = DEADBAND_MM,
-               overshoot_mm: float = OVERSHOOT_MM) -> np.ndarray:
+               overshoot_mm: float = OVERSHOOT_MM,
+               max_step_mm: float = MAX_STEP_MM) -> np.ndarray:
     dist = float(np.linalg.norm(error))
     if dist <= 1e-9:
         return np.zeros(2)
-    scale = min(gain * dist, MAX_STEP_MM) / dist
+    scale = min(gain * dist, max_step_mm) / dist
     out = error * scale
     if last and deadband_mm > 0 and dist <= deadband_mm:
-        out = out + error * (min(overshoot_mm, MAX_STEP_MM) / dist)
+        out = out + error * (min(overshoot_mm, max_step_mm) / dist)
     return out
 
 
@@ -265,7 +280,29 @@ def main() -> int:
                     help='JSON receipt from stage1_measure_offset_by_z.py; '
                          'if set, use the height-dependent O(z) model')
     ap.add_argument('--max-iterations', type=int, default=MAX_ITERATIONS)
+    ap.add_argument('--max-step-mm', type=float, default=MAX_STEP_MM,
+                    help='bounded per-leg lateral step cap (default 25 mm)')
+    ap.add_argument('--sag-comp-mm', type=float, default=0.0,
+                    help='small positive board-z nudge per lateral correction '
+                         'to counter measured ~4-5 mm settle sag; 0 disables')
+    ap.add_argument('--dz-every-legs', type=int, default=1,
+                    help='apply sag compensation once per N correction legs')
+    ap.add_argument('--drive-fk', action='store_true',
+                    help='command the true-FK residual (tip_board - square) '
+                         'instead of the PnP gaze residual; still requires a '
+                         'gate-passing marker solve for measurement')
+    ap.add_argument('--min-ids', type=int, default=MIN_IDS,
+                    help='minimum face-marker ids for a measurement to drive '
+                         'a correction (default 2)')
+    ap.add_argument('--rms-gate-px', type=float, default=MAX_RMS_PX,
+                    help='max per-component reprojection RMS px to drive a '
+                         'correction (default 6.0)')
+    ap.add_argument('--sense-retries', type=int, default=4,
+                    help='frame-grab retries per sense call (default 4)')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--declare', default='',
+                    help='pre-run declaration of gate, cap, sag rule and '
+                         'stop condition, written verbatim into the receipt')
     ap.add_argument('--out', default='reports/stage1_homing_irl_20261128.json')
     args = ap.parse_args()
 
@@ -288,11 +325,15 @@ def main() -> int:
         'declared_gate_mm': args.gate_mm,
         'max_iterations': args.max_iterations,
         'gain': args.gain, 'z_drift_stop_mm': args.z_drift_mm,
-        'max_step_mm': MAX_STEP_MM,
+        'max_step_mm': args.max_step_mm,
+        'sag_comp_mm': args.sag_comp_mm,
+        'dz_every_legs': args.dz_every_legs,
         'deadband_mm': args.deadband_mm, 'overshoot_mm': args.overshoot_mm,
-        'rms_gate_px': MAX_RMS_PX, 'min_ids': MIN_IDS,
+        'rms_gate_px': args.rms_gate_px, 'min_ids': args.min_ids,
+        'drive_fk': args.drive_fk,
         'approach': args.approach, 'approach_z_mm': args.z,
         'dry_run': args.dry_run,
+        'pre_run_declaration': args.declare,
         'roll_branch_deg': runner.roll0,
         'targets': targets,
     }
@@ -340,7 +381,8 @@ def main() -> int:
     # --- offset calibration at that pose -----------------------------------
     samples = []
     for i in range(args.cal_frames):
-        s = sense(board)
+        s = sense(board, max_rms_px=args.rms_gate_px,
+                  min_ids=args.min_ids, retries=args.sense_retries)
         print(f'CAL {i}: {json.dumps(s)}', flush=True)
         if s['ok']:
             tip = np.array(s['tip_board_mm'], float)
@@ -389,9 +431,18 @@ def main() -> int:
             rec = go_home(f'{square} pre-target home')
             print('  home legs:', json.dumps(rec.get('legs')), flush=True)
             time.sleep(0.7)
-        first = sense(board)
+        first = {'ok': False}
+        for attempt in range(3):
+            first = sense(board, max_rms_px=args.rms_gate_px,
+                          min_ids=args.min_ids, retries=args.sense_retries)
+            if first['ok']:
+                break
+            print(f'  {square}: initial sense attempt {attempt + 1}/3 failed: '
+                  f'{first}', flush=True)
+            time.sleep(0.8)
         if not first['ok']:
-            raise RuntimeError(f'{square}: initial sense failed: {first}')
+            raise RuntimeError(f'{square}: initial sense failed after 3 tries: '
+                               f'{first}')
         tip0 = np.array(first['tip_board_mm'], float)
         gaze0 = np.array(first['gaze_board_mm'], float)
         before_fk = float(np.linalg.norm(tip0[:2] - S))
@@ -399,16 +450,44 @@ def main() -> int:
         desired_gaze = S - offset
         status = 'cap'
         for index in range(args.max_iterations + 1):
-            s = first if index == 0 else sense(board)
+            s = first if index == 0 else sense(
+                board, max_rms_px=args.rms_gate_px, min_ids=args.min_ids,
+                retries=args.sense_retries)
+            if not s['ok']:
+                # Transient bad frames are common at low standoff. Retry the
+                # measurement without moving the arm before declaring loss.
+                for retry in range(2):
+                    print(f'  it {index}: sense failed ({s["reason"]}), '
+                          f'retry {retry + 1}/2', flush=True)
+                    time.sleep(0.6)
+                    s = sense(board, max_rms_px=args.rms_gate_px,
+                              min_ids=args.min_ids,
+                              retries=args.sense_retries)
+                    if s['ok']:
+                        break
             if not s['ok']:
                 status = 'lost'
-                history.append({'iteration': index, 'sense': s})
+                print(f'  it {index}: LOST after retries: {s}', flush=True)
+                # Preserve the last FK tip so the final measurement has an
+                # honest fallback instead of crashing the receipt writer.
+                history.append({'iteration': index, 'sense': s,
+                                'tip_board_mm': history[-1]['tip_board_mm']
+                                if history else [0.0, 0.0, 0.0]})
                 break
+            # s may have been replaced by a successful retry: recompute.
             tip = np.array(s['tip_board_mm'], float)
             gaze = np.array(s['gaze_board_mm'], float)
             err = desired_gaze - gaze
             dist_pnp = float(np.linalg.norm(err))
             dist_fk = float(np.linalg.norm(tip[:2] - S))
+            if args.drive_fk:
+                # Drive the true-FK residual. PnP is still required for a
+                # gate-passing measurement, but the command comes from FK so
+                # edge-square PnP/FK disagreement cannot mis-steer the arm.
+                err = S - tip[:2]
+                history_note = 'fk_driven'
+            else:
+                history_note = ''
             print(f'  it {index}: ids {s["ids"]} rms {s["rms_px"]} '
                   f'gaze {gaze.tolist()} tip {tip.round(2).tolist()} '
                   f'err_pnp {dist_pnp:.2f} err_fk {dist_fk:.2f} mm z {tip[2]:.1f}',
@@ -418,7 +497,8 @@ def main() -> int:
                             'gaze_board_mm': gaze.tolist(),
                             'tip_board_mm': tip.round(2).tolist(),
                             'err_pnp_mm': round(dist_pnp, 2),
-                            'err_fk_mm': round(dist_fk, 2)})
+                            'err_fk_mm': round(dist_fk, 2),
+                            'drive_mode': history_note})
             drift = float(tip[2]) - z_approach
             history[-1]['z_drift_mm'] = round(drift, 2)
             if args.z_drift_mm and abs(drift) > args.z_drift_mm:
@@ -430,7 +510,9 @@ def main() -> int:
             if index == args.max_iterations:
                 status = 'cap'
                 break
-            last = (args.deadband_mm > 0 and dist_pnp <= args.deadband_mm)
+            last = (args.deadband_mm > 0 and
+                    (dist_fk if args.drive_fk else dist_pnp)
+                    <= args.deadband_mm)
             if offset_model is not None:
                 # Height-dependent O(z): recompute the desired gaze at the
                 # CURRENT tip height instead of using the single O0 constant.
@@ -445,20 +527,32 @@ def main() -> int:
                 print(f'    O(z={tip[2]:.1f}) = {tuple(round(v, 2) for v in o_z)}',
                       flush=True)
             step = correction(err, last, args.gain,
-                              args.deadband_mm, args.overshoot_mm)
+                              args.deadband_mm, args.overshoot_mm,
+                              max_step_mm=args.max_step_mm)
             # The rel primitive is branch-safe (verified across five targets).
-            # Keep dz=0: an absolute xyz solve flipped the roll branch, and a
-            # large rel dz hit a 409.  Sag is measured and reported but does
-            # not stop the loop; the gate is evaluated on the true tip.
+            # dz is exactly 0 unless a small, explicitly declared sag
+            # compensation is enabled: an absolute xyz solve flipped the roll
+            # branch, and a large rel dz (8 mm) hit a 409.
+            dz = (args.sag_comp_mm
+                  if args.sag_comp_mm and (index + 1) % args.dz_every_legs == 0
+                  else 0.0)
             history[-1]['command_mm'] = step.round(3).tolist()
+            history[-1]['dz_mm'] = round(float(dz), 2)
             history[-1]['overshoot'] = bool(last)
             runner.leg(f'{square} correction {index}',
                        {'mode': 'rel', 'dx_mm': round(float(step[0]), 2),
-                        'dy_mm': round(float(step[1]), 2), 'dz_mm': 0.0})
+                        'dy_mm': round(float(step[1]), 2),
+                        'dz_mm': round(float(dz), 2)})
             time.sleep(0.8)
-        final = sense(board)
-        final_tip = (np.array(final['tip_board_mm'], float)
-                     if final['ok'] else np.array(history[-1]['tip_board_mm']))
+        final = sense(board, max_rms_px=args.rms_gate_px,
+                      min_ids=args.min_ids, retries=args.sense_retries)
+        if final['ok']:
+            final_tip = np.array(final['tip_board_mm'], float)
+        else:
+            # Last measured FK tip from the loop; never a PnP-only number.
+            final_tip = last_fk_tip(history)
+            print(f'  FINAL SENSE FAILED: {final}; using last FK tip '
+                  f'{final_tip.round(2).tolist()}', flush=True)
         after_fk = float(np.linalg.norm(final_tip[:2] - S))
         row = {
             'square': square, 'target_mm': S.round(2).tolist(),
