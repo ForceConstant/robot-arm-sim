@@ -228,15 +228,16 @@ class Runner:
                 'roll_after': roll_after}
 
 
-def correction(error: np.ndarray, last: bool,
-               gain: float = GAIN) -> np.ndarray:
+def correction(error: np.ndarray, last: bool, gain: float = GAIN,
+               deadband_mm: float = DEADBAND_MM,
+               overshoot_mm: float = OVERSHOOT_MM) -> np.ndarray:
     dist = float(np.linalg.norm(error))
     if dist <= 1e-9:
         return np.zeros(2)
     scale = min(gain * dist, MAX_STEP_MM) / dist
     out = error * scale
-    if last and dist <= DEADBAND_MM:
-        out = out + error * (min(OVERSHOOT_MM, MAX_STEP_MM) / dist)
+    if last and deadband_mm > 0 and dist <= deadband_mm:
+        out = out + error * (min(overshoot_mm, MAX_STEP_MM) / dist)
     return out
 
 
@@ -252,9 +253,17 @@ def main() -> int:
     ap.add_argument('--cal-frames', type=int, default=10)
     ap.add_argument('--gate-mm', type=float, default=FINAL_GATE_MM)
     ap.add_argument('--gain', type=float, default=GAIN)
+    ap.add_argument('--deadband-mm', type=float, default=DEADBAND_MM,
+                    help='errors below this use overshoot-then-return; '
+                         '0 disables overshoot'
+    )
+    ap.add_argument('--overshoot-mm', type=float, default=OVERSHOOT_MM)
     ap.add_argument('--z-drift-mm', type=float, default=0.0,
                     help='stop when |tip z - calibrated z| exceeds this; '
                          '0 disables the stop')
+    ap.add_argument('--offset-by-z', default=None,
+                    help='JSON receipt from stage1_measure_offset_by_z.py; '
+                         'if set, use the height-dependent O(z) model')
     ap.add_argument('--max-iterations', type=int, default=MAX_ITERATIONS)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--out', default='reports/stage1_homing_irl_20261128.json')
@@ -280,7 +289,7 @@ def main() -> int:
         'max_iterations': args.max_iterations,
         'gain': args.gain, 'z_drift_stop_mm': args.z_drift_mm,
         'max_step_mm': MAX_STEP_MM,
-        'deadband_mm': DEADBAND_MM, 'overshoot_mm': OVERSHOOT_MM,
+        'deadband_mm': args.deadband_mm, 'overshoot_mm': args.overshoot_mm,
         'rms_gate_px': MAX_RMS_PX, 'min_ids': MIN_IDS,
         'approach': args.approach, 'approach_z_mm': args.z,
         'dry_run': args.dry_run,
@@ -296,6 +305,24 @@ def main() -> int:
     tip_home = np.array(get(BASE + '/keep-in', 8)['tip_mm'], float)
     print(f'home tip {tip_home.round(1).tolist()} lateral '
           f'{float(np.linalg.norm(tip_home[:2])):.1f} mm', flush=True)
+
+    offset_model = None
+    if args.offset_by_z:
+        from stage1_offset_model import HeightOffsetModel, Sample
+        zrep = json.loads((ROOT / args.offset_by_z).read_text())
+        samples = [Sample(s['z_mm'], tuple(s['offset_mm']),
+                          s['rms_px'], s['ids']) for s in zrep['samples']]
+        offset_model = HeightOffsetModel(samples)
+        receipt['offset_model'] = {
+            'source': args.offset_by_z,
+            'samples': [{'z_mm': s.z_mm, 'offset_mm': list(s.offset_mm),
+                         'rms_px': s.rms_px, 'ids': s.ids}
+                        for s in offset_model.samples],
+            'corridor_mm': list(offset_model.corridor()),
+        }
+        print('OFFSET MODEL O(z):', [(round(s.z_mm, 1),
+                                      tuple(round(v, 2) for v in s.offset_mm))
+                                     for s in offset_model.samples], flush=True)
 
     board = FaceBoard(json.loads(
         (ROOT / '.private/phase11d/calibration.json').read_text()))
@@ -403,8 +430,22 @@ def main() -> int:
             if index == args.max_iterations:
                 status = 'cap'
                 break
-            last = dist_pnp <= DEADBAND_MM
-            step = correction(err, last, args.gain)
+            last = (args.deadband_mm > 0 and dist_pnp <= args.deadband_mm)
+            if offset_model is not None:
+                # Height-dependent O(z): recompute the desired gaze at the
+                # CURRENT tip height instead of using the single O0 constant.
+                o_z = offset_model.at(float(tip[2]))
+                desired_gaze_z = S - np.array(o_z)
+                err = desired_gaze_z - gaze
+                dist_pnp = float(np.linalg.norm(err))
+                last = (args.deadband_mm > 0
+                        and dist_pnp <= args.deadband_mm)
+                history[-1]['err_pnp_mm'] = round(dist_pnp, 2)
+                history[-1]['offset_at_z_mm'] = [round(v, 3) for v in o_z]
+                print(f'    O(z={tip[2]:.1f}) = {tuple(round(v, 2) for v in o_z)}',
+                      flush=True)
+            step = correction(err, last, args.gain,
+                              args.deadband_mm, args.overshoot_mm)
             # The rel primitive is branch-safe (verified across five targets).
             # Keep dz=0: an absolute xyz solve flipped the roll branch, and a
             # large rel dz hit a 409.  Sag is measured and reported but does

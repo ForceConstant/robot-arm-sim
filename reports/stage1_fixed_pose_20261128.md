@@ -177,3 +177,46 @@ so explicitly. The stray `tools/test_stage1_converge.py` and the regenerated
   justified by the pose-specific tip pixel and the fixed-pose board-mm method.
 - `tools/stage1_homing_irl.py` filters non-face marker ids (5–36) to stop
   `Board.solve()` crashing on a mat tag; PnP math is unchanged.
+
+
+## 8. Option 1 follow-up — height-dependent O(z) (2026-11-28, Brian's call)
+
+Brian chose option 1. Implemented `tools/stage1_offset_model.py` (pure,
+deterministic piecewise-linear O(z), clamped outside the measured corridor) + 6
+regression tests, all passing on the BC-250 (`test
+tests/test_stage1_offset_model.py --tb=short` → `6 passed in 0.02s`).
+Measured O at five heights with `tools/stage1_measure_offset_by_z.py` (home
+first, small branch-safe `rel dz` legs, every leg printed/dry-run/clearance-
+checked, gate-passing frames only, homed at end; receipt
+`reports/stage1_offset_by_z_20261128.json`):
+
+| tip z mm | O_x mm | O_y mm | RMS median px | min ids | frames |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 116.3 | 41.47 | −50.43 | 4.50 | 5 | 8/8 |
+| 112.3 | 41.44 | −50.97 | 3.40 | 2 | 8/8 |
+| 107.0 | 40.72 | −50.81 | 4.47 | 4 | 6/8 |
+| 102.3 | 40.89 | −49.73 | 2.95 | 4 | 8/8 |
+| 97.4  | 40.24 | −48.94 | 2.67 | 2 | 8/8 |
+
+The measured height dependence is small (O_x −1.23 mm, O_y +1.49 mm over a
+19 mm drop) — much smaller than the +4..+8 mm spikes in the earlier
+reconstruction, which were detection noise, not a height law.
+
+Three physical configurations, same five square targets, same pre-declared
+3.0 mm gate, zero 409s and zero branch changes in every run:
+
+| configuration | after errors mm (e5,d5,f5,e4,e6) | pass |
+| --- | --- | ---: |
+| constant O, gain 1.0, drift stop 15 mm (`stage1_homing_irl_20261128.json`) | 2.62, 2.75, 25.04, 1.43, 5.19 | 3/5 |
+| constant O, gain 1.0, drift stop 15 mm confirmation (`stage1_homing_irl_confirm_20261128.json`, O median [41.915,−49.15]) | 2.53, 2.69, 14.06, 2.38, 5.11 | 3/5 |
+| O(z) model, gain 1.0, overshoot on, drift stop 25 (`stage1_homing_irl_oz_20261128.json`) | 4.46, 2.96, 12.38, 2.33, 16.05 | 2/5 |
+| O(z) model, gain 0.8, overshoot off, drift stop 25 (`stage1_homing_irl_oz2_20261128.json`) | 5.18, 24.90, 1.39, 1.94, 7.67 | 2/5 |
+
+Conclusion: **option 1 did not improve the gate result.** The dominant residual
+is not offset height dependence (measured ~1 mm) but per-leg IK/settle noise
+(up to ~8 mm on large `rel` legs) and PnP/FK disagreement at edge squares
+(f5: PnP said 2.03 mm while true FK error was 12.09 mm). The overshoot rule
+also pushed e5 from 3.49 to 10.97 mm when PnP under-reported error, so an
+overshoot-off variant was tried. No gate was weakened and no result was tuned
+after seeing a pass. Best reproducible result remains 3/5 with the constant
+offset. Arm homed and gripper 50.29 at the end of every run.
