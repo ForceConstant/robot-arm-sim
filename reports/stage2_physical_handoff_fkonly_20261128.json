@@ -1,0 +1,1868 @@
+{
+  "schema": "stage2-physical-handoff-fkonly/1",
+  "date": "2026-11-28",
+  "pre_run_declaration": "Stage 2 physical FK-only FINAL ( joint lift ): 3 empty-jaw handoffs e5,d5,e5 at home; scripted FK-driven bounded rel alignment (12 mm cap, 2 mm sag every 2nd leg, 3.0 mm FK gate, 32 mm z-drift stop); admitted cases get empty-jaw close 50 -> 19.29, rel-dz lift with guarded joint shoulder_lift fallback (-17/-20 deg) when the primitive droops, release to 70.29, retreat; every leg printed + dry-run + clearance + roll-branch checked; stop on 409/fault/branch change >5 deg; home first and last; no piece, no /scan, no ACT on hardware; camera PnP unavailable.",
+  "measurement_path": "console /keep-in true-FK tip (PnP gate unavailable: wrist camera dark, 0-1 markers after run2)",
+  "control_path": "scripted FK-driven bounded rel corrections; learned ACT not used on hardware; no chess piece",
+  "authority": "Brian 2026-11-28: physical gripper close/lift authorised; no piece needed",
+  "dry_run": false,
+  "gripper_initial": 49.9,
+  "jaw_close_target": 19.29,
+  "jaw_open_target": 70.29,
+  "lift_height_mm": 15.0,
+  "gate_mm": 3.0,
+  "gain": 1.0,
+  "max_step_mm": 12.0,
+  "sag_comp_mm": 2.0,
+  "dz_every_legs": 2,
+  "z_drift_stop_mm": 32.0,
+  "max_iterations": 8,
+  "roll_branch_deg": 0.09,
+  "targets": [
+    "e5",
+    "d5",
+    "e5"
+  ],
+  "bridge_before": {
+    "mode": "REMOTE",
+    "armed": true,
+    "fault": null,
+    "estop": false
+  },
+  "home_start": {
+    "reason": "stage2 fk-only pre-task home",
+    "reply": {
+      "at": "2026-11-28T17:31:45",
+      "reason": "stage2 fk-only pre-task home",
+      "stored_joints": {
+        "shoulder_pan": -12.37,
+        "shoulder_lift": -13.02,
+        "elbow_flex": 4.8,
+        "wrist_flex": 98.34,
+        "wrist_roll": 0.0,
+        "gripper": 43.88
+      },
+      "from_joints": {
+        "shoulder_pan": -12.4,
+        "shoulder_lift": -12.88,
+        "elbow_flex": 5.93,
+        "wrist_flex": 97.98,
+        "wrist_roll": 0.09,
+        "gripper": 49.9
+      },
+      "target_joints": {
+        "shoulder_pan": -12.37,
+        "shoulder_lift": -13.02,
+        "elbow_flex": 4.8,
+        "wrist_flex": 98.34,
+        "wrist_roll": 0.0,
+        "gripper": 49.9
+      },
+      "clamped": [],
+      "legs": [
+        {
+          "leg": "home",
+          "error_deg": 1.13,
+          "travel_deg": 0.0,
+          "needed_deg": 1.13
+        }
+      ],
+      "ok": true,
+      "landed": null,
+      "seconds": 0.75
+    },
+    "tip_mm": [
+      17.9,
+      -23.8,
+      121.2
+    ],
+    "lateral_mm": 29.78,
+    "gripper": 49.9
+  },
+  "home_end": {
+    "reason": "stage2 fk-only end",
+    "reply": {
+      "at": "2026-11-28T17:34:40",
+      "reason": "stage2 fk-only end",
+      "stored_joints": {
+        "shoulder_pan": -12.37,
+        "shoulder_lift": -13.02,
+        "elbow_flex": 4.8,
+        "wrist_flex": 98.34,
+        "wrist_roll": 0.0,
+        "gripper": 43.88
+      },
+      "from_joints": {
+        "shoulder_pan": -10.02,
+        "shoulder_lift": -18.07,
+        "elbow_flex": 31.34,
+        "wrist_flex": 90.68,
+        "wrist_roll": 0.09,
+        "gripper": 69.89
+      },
+      "target_joints": {
+        "shoulder_pan": -12.37,
+        "shoulder_lift": -13.02,
+        "elbow_flex": 4.8,
+        "wrist_flex": 98.34,
+        "wrist_roll": 0.0,
+        "gripper": 69.89
+      },
+      "clamped": [],
+      "legs": [
+        {
+          "leg": "raise",
+          "error_deg": 1.13,
+          "travel_deg": 25.41,
+          "needed_deg": 26.54
+        },
+        {
+          "leg": "home",
+          "error_deg": 1.13,
+          "travel_deg": 2.2,
+          "needed_deg": 2.35
+        }
+      ],
+      "ok": true,
+      "landed": null,
+      "seconds": 5.84
+    },
+    "tip_mm": [
+      17.4,
+      -23.9,
+      121.6
+    ],
+    "lateral_mm": 29.56,
+    "gripper": 69.89
+  },
+  "bridge_after": {
+    "mode": "REMOTE",
+    "armed": true,
+    "fault": null,
+    "estop": false
+  },
+  "gripper_final": 69.89,
+  "handoffs": [
+    {
+      "square": "e5",
+      "target_mm": [
+        14.0,
+        14.0
+      ],
+      "before_fk_mm": 38.0,
+      "alignment_error_mm": 0.14,
+      "alignment_gate_mm": 3.0,
+      "alignment_pass": true,
+      "status": "converged",
+      "iterations": 3,
+      "final_tip_board_mm": [
+        14.1,
+        14.1,
+        110.1
+      ],
+      "history": [
+        {
+          "iteration": 0,
+          "tip_board_mm": [
+            17.9,
+            -23.8,
+            121.2
+          ],
+          "err_fk_mm": 38.0,
+          "z_drift_mm": 0.0,
+          "command_mm": [
+            -1.232,
+            11.937
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 1,
+          "tip_board_mm": [
+            17.0,
+            -11.0,
+            116.8
+          ],
+          "err_fk_mm": 25.18,
+          "z_drift_mm": -4.4,
+          "command_mm": [
+            -1.43,
+            11.915
+          ],
+          "dz_mm": 2.0
+        },
+        {
+          "iteration": 2,
+          "tip_board_mm": [
+            15.8,
+            1.7,
+            113.8
+          ],
+          "err_fk_mm": 12.43,
+          "z_drift_mm": -7.4,
+          "command_mm": [
+            -1.738,
+            11.874
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 3,
+          "tip_board_mm": [
+            14.1,
+            14.1,
+            110.1
+          ],
+          "err_fk_mm": 0.14,
+          "z_drift_mm": -11.1
+        }
+      ],
+      "gripper_before_close": 49.9,
+      "close_target": 19.29,
+      "close_achieved": 19.69,
+      "lift_start_z_mm": 121.2,
+      "lift_target_z_mm": 136.2,
+      "lift_achieved_z_mm": 96.8,
+      "lift_primitive": "rel dz drooped 14.5 mm; joint shoulder_lift -17/-20 deg",
+      "gripper_after_release": 70.08,
+      "jaw_legs": [
+        {
+          "label": "e5 close 1/4",
+          "body": {
+            "mode": "joint",
+            "jaw": 42.25
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.1,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 42.25
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.1,
+              "y": 14.1,
+              "zmin": 110.1
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 42.25,
+          "jaw_achieved": 42.64,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 2/4",
+          "body": {
+            "mode": "joint",
+            "jaw": 34.59
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.36,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 34.59
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.1,
+              "y": 14.8,
+              "zmin": 109.6
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 34.59,
+          "jaw_achieved": 35.28,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 3/4",
+          "body": {
+            "mode": "joint",
+            "jaw": 26.94
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.63,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 26.94
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.2,
+              "y": 15.6,
+              "zmin": 109.0
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 26.94,
+          "jaw_achieved": 27.15,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 4/4",
+          "body": {
+            "mode": "joint",
+            "jaw": 19.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.8,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 19.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.2,
+              "y": 16.0,
+              "zmin": 108.6
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 19.29,
+          "jaw_achieved": 19.69,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 1/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 28.12
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.57,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 28.12
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 20.7,
+              "zmin": 96.8
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 28.12,
+          "jaw_achieved": 27.82,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 2/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 41.98
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 41.98
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 41.98,
+          "jaw_achieved": 41.49,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 3/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 55.89
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 55.89
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 55.89,
+          "jaw_achieved": 55.45,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 4/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 65.34
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 65.34
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 65.34,
+          "jaw_achieved": 64.72,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 5/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 69.36
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 69.36
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 69.36,
+          "jaw_achieved": 68.93,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 6/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 70.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 70.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 70.29,
+          "jaw_achieved": 69.89,
+          "roll_after": 0.09
+        }
+      ],
+      "abort": null,
+      "piece_present": false,
+      "measurement_source": "console /keep-in true FK"
+    },
+    {
+      "square": "d5",
+      "target_mm": [
+        -14.0,
+        14.0
+      ],
+      "before_fk_mm": 49.35,
+      "alignment_error_mm": 1.98,
+      "alignment_gate_mm": 3.0,
+      "alignment_pass": true,
+      "status": "converged",
+      "iterations": 4,
+      "final_tip_board_mm": [
+        -12.7,
+        15.5,
+        109.5
+      ],
+      "history": [
+        {
+          "iteration": 0,
+          "tip_board_mm": [
+            17.6,
+            -23.9,
+            121.6
+          ],
+          "err_fk_mm": 49.35,
+          "z_drift_mm": 0.0,
+          "command_mm": [
+            -7.685,
+            9.217
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 1,
+          "tip_board_mm": [
+            10.3,
+            -13.6,
+            117.2
+          ],
+          "err_fk_mm": 36.77,
+          "z_drift_mm": -4.4,
+          "command_mm": [
+            -7.93,
+            9.007
+          ],
+          "dz_mm": 2.0
+        },
+        {
+          "iteration": 2,
+          "tip_board_mm": [
+            3.0,
+            -3.2,
+            114.7
+          ],
+          "err_fk_mm": 24.18,
+          "z_drift_mm": -6.9,
+          "command_mm": [
+            -8.436,
+            8.535
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 3,
+          "tip_board_mm": [
+            -4.7,
+            6.8,
+            112.2
+          ],
+          "err_fk_mm": 11.76,
+          "z_drift_mm": -9.4,
+          "command_mm": [
+            -9.3,
+            7.2
+          ],
+          "dz_mm": 2.0
+        },
+        {
+          "iteration": 4,
+          "tip_board_mm": [
+            -12.7,
+            15.5,
+            109.5
+          ],
+          "err_fk_mm": 1.98,
+          "z_drift_mm": -12.1
+        }
+      ],
+      "gripper_before_close": 70.08,
+      "close_target": 19.29,
+      "close_achieved": 19.69,
+      "lift_start_z_mm": 121.6,
+      "lift_target_z_mm": 136.6,
+      "lift_achieved_z_mm": 101.9,
+      "lift_primitive": "rel dz drooped 9.8 mm; joint shoulder_lift -17/-20 deg",
+      "gripper_after_release": 69.89,
+      "jaw_legs": [
+        {
+          "label": "d5 close 1/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 61.61
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 22.9,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 61.61
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.7,
+              "y": 15.5,
+              "zmin": 109.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 61.61,
+          "jaw_achieved": 62.14,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 close 2/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 53.15
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 22.99,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 53.15
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.7,
+              "y": 15.7,
+              "zmin": 109.3
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 53.15,
+          "jaw_achieved": 53.44,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 close 3/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 44.69
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 23.16,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 44.69
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.5,
+              "y": 16.2,
+              "zmin": 109.0
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 44.69,
+          "jaw_achieved": 45.03,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 close 4/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 36.22
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 23.16,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 36.22
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.5,
+              "y": 16.2,
+              "zmin": 109.0
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 36.22,
+          "jaw_achieved": 36.52,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 close 5/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 27.76
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 23.16,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 27.76
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.5,
+              "y": 16.2,
+              "zmin": 109.0
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 27.76,
+          "jaw_achieved": 27.92,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 close 6/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 19.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.02,
+              "shoulder_lift": -25.71,
+              "elbow_flex": 23.16,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 19.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.5,
+              "y": 16.2,
+              "zmin": 109.0
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 19.29,
+          "jaw_achieved": 19.69,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 1/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 28.12
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 21.76,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 28.12
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.4,
+              "y": 17.2,
+              "zmin": 101.9
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 28.12,
+          "jaw_achieved": 27.82,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 2/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 41.98
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 22.02,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 41.98
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.2,
+              "y": 18.0,
+              "zmin": 101.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 41.98,
+          "jaw_achieved": 41.49,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 3/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 55.89
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 22.11,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 55.89
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.1,
+              "y": 18.2,
+              "zmin": 101.3
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 55.89,
+          "jaw_achieved": 55.45,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 4/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 65.34
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 22.29,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 65.34
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 12.0,
+              "y": 18.7,
+              "zmin": 100.9
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 65.34,
+          "jaw_achieved": 64.91,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 5/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 69.39
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 22.55,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 69.39
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 11.8,
+              "y": 19.5,
+              "zmin": 100.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 69.39,
+          "jaw_achieved": 68.93,
+          "roll_after": 0.09
+        },
+        {
+          "label": "d5 release 6/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 70.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": 2.11,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 22.64,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 70.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 11.7,
+              "y": 19.7,
+              "zmin": 100.3
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 70.29,
+          "jaw_achieved": 69.89,
+          "roll_after": 0.09
+        }
+      ],
+      "abort": null,
+      "piece_present": false,
+      "measurement_source": "console /keep-in true FK"
+    },
+    {
+      "square": "e5",
+      "target_mm": [
+        14.0,
+        14.0
+      ],
+      "before_fk_mm": 37.6,
+      "alignment_error_mm": 1.12,
+      "alignment_gate_mm": 3.0,
+      "alignment_pass": true,
+      "status": "converged",
+      "iterations": 3,
+      "final_tip_board_mm": [
+        14.2,
+        15.1,
+        109.4
+      ],
+      "history": [
+        {
+          "iteration": 0,
+          "tip_board_mm": [
+            17.9,
+            -23.4,
+            120.8
+          ],
+          "err_fk_mm": 37.6,
+          "z_drift_mm": 0.0,
+          "command_mm": [
+            -1.245,
+            11.935
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 1,
+          "tip_board_mm": [
+            17.0,
+            -10.7,
+            116.6
+          ],
+          "err_fk_mm": 24.88,
+          "z_drift_mm": -4.2,
+          "command_mm": [
+            -1.447,
+            11.912
+          ],
+          "dz_mm": 2.0
+        },
+        {
+          "iteration": 2,
+          "tip_board_mm": [
+            15.9,
+            2.1,
+            113.4
+          ],
+          "err_fk_mm": 12.05,
+          "z_drift_mm": -7.4,
+          "command_mm": [
+            -1.892,
+            11.85
+          ],
+          "dz_mm": 0.0
+        },
+        {
+          "iteration": 3,
+          "tip_board_mm": [
+            14.2,
+            15.1,
+            109.4
+          ],
+          "err_fk_mm": 1.12,
+          "z_drift_mm": -11.4
+        }
+      ],
+      "gripper_before_close": 69.89,
+      "close_target": 19.29,
+      "close_achieved": 19.69,
+      "lift_start_z_mm": 120.8,
+      "lift_target_z_mm": 135.8,
+      "lift_achieved_z_mm": 96.7,
+      "lift_primitive": "rel dz drooped 13.7 mm; joint shoulder_lift -17/-20 deg",
+      "gripper_after_release": 69.89,
+      "jaw_legs": [
+        {
+          "label": "e5 close 1/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 61.46
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.45,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 61.46
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.2,
+              "y": 15.1,
+              "zmin": 109.4
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 61.46,
+          "jaw_achieved": 61.85,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 2/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 53.02
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.71,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 53.02
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.2,
+              "y": 15.8,
+              "zmin": 108.8
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 53.02,
+          "jaw_achieved": 53.25,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 3/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 44.59
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 25.89,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 44.59
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.2,
+              "y": 16.3,
+              "zmin": 108.4
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 44.59,
+          "jaw_achieved": 45.22,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 4/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 36.16
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 26.15,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 36.16
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.3,
+              "y": 17.0,
+              "zmin": 107.9
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 36.16,
+          "jaw_achieved": 36.52,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 5/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 27.72
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 26.33,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 27.72
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.3,
+              "y": 17.5,
+              "zmin": 107.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 27.72,
+          "jaw_achieved": 27.92,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 close 6/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 19.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -28.88,
+              "elbow_flex": 26.33,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 19.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.3,
+              "y": 17.5,
+              "zmin": 107.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 19.29,
+          "jaw_achieved": 19.69,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 1/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 28.12
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.66,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 28.12
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 20.9,
+              "zmin": 96.7
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 28.12,
+          "jaw_achieved": 27.72,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 2/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 41.91
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 41.91
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 41.91,
+          "jaw_achieved": 41.49,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 3/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 55.89
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 55.89
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 55.89,
+          "jaw_achieved": 55.45,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 4/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 65.34
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 65.34
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 65.34,
+          "jaw_achieved": 64.72,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 5/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 69.36
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 69.36
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 69.36,
+          "jaw_achieved": 68.74,
+          "roll_after": 0.09
+        },
+        {
+          "label": "e5 release 6/6",
+          "body": {
+            "mode": "joint",
+            "jaw": 70.29
+          },
+          "dry": {
+            "dry_run": true,
+            "requested": {
+              "mode": "joint"
+            },
+            "target_joints": {
+              "shoulder_pan": -10.02,
+              "shoulder_lift": -19.91,
+              "elbow_flex": 24.75,
+              "wrist_flex": 97.01,
+              "wrist_roll": 0.09,
+              "gripper": 70.29
+            },
+            "max_joint_delta_deg": 0.0,
+            "take_up": {
+              "deg": 3.5,
+              "applied": false,
+              "reason": "no non-gripper travel to take up",
+              "moving": []
+            }
+          },
+          "clearance": {
+            "clear": true,
+            "violations": 0,
+            "worst": {
+              "x": 14.6,
+              "y": 21.2,
+              "zmin": 96.5
+            },
+            "samples": 3
+          },
+          "branch_delta_deg": 0.0,
+          "jaw_target": 70.29,
+          "jaw_achieved": 69.89,
+          "roll_after": 0.09
+        }
+      ],
+      "abort": null,
+      "piece_present": false,
+      "measurement_source": "console /keep-in true FK"
+    }
+  ],
+  "legs": 62,
+  "http_refusals": [],
+  "branch_changes": [],
+  "summary": {
+    "handoffs": 3,
+    "alignment_passes": 3,
+    "handoffs_completed": 3,
+    "aborts": [],
+    "http_409": 0,
+    "branch_changes": 0,
+    "gripper_initial": 49.9,
+    "gripper_final": 69.89,
+    "homed": true
+  }
+}

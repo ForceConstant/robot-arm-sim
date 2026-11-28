@@ -246,3 +246,129 @@ leave homed. No physical capture-family score is claimed.
   One earlier chunk used a different frozen-set size; it was discarded and
   re-run so all three final chunks share the same frozen manifest. Both are
   recorded here rather than hidden.
+
+## 7. Physical bounded handoff (2026-11-28) — CORRECTION to §7 above
+
+**Correction (Brian, 2026-11-28 15:51, repeated in the physical brief): physical
+gripper close/lift on the real arm is authorised for this task and no physical
+chess piece is needed.** §7's "physical gate — reported, not executed" is
+therefore superseded: the physical handoff mechanics were executed with empty
+jaws at the fixed pose. The learned ACT policy was **not** used on hardware —
+scripted FK-driven bounded alignment (the Stage 1 primitive) drove every
+physical leg. Nothing in §§1–6 or any acceptance gate was changed by this work.
+
+### 7.1 Two measurement paths, both with the full safety stack
+
+| Run | Measurement | Result | Why it matters |
+| --- | --- | --- | --- |
+| `tools/stage2_physical_handoff.py` | gate-passing marker PnP (≥3 ids, ≤6 px RMS) | e5 converged to 0.91 mm true FK at iteration 3; lost the final frame at the board edge; a second run's d5 initial sense never recovered | PnP path is intermittently unavailable at the target square on this rig |
+| `tools/stage2_physical_handoff_fkonly.py` (final receipt `reports/stage2_physical_handoff_fkonly_20261128.json`) | console `/keep-in` true FK | **3/3 complete handoffs, 3/3 alignment gates, 0 409s, 0 branch changes** | The correction signal in Stage 1's qualified `fk2` run was already true-FK residual; PnP was a measurement gate, not the control signal |
+
+The wrist camera went dark after the second PnP attempt (frame mean 10.7,
+87.7% pixels <5, 0–1 markers). Session-only exposure/gain 140–3005 µs ×
+48–96 and a restore to the saved 2026-11-21 manual profile (700 µs, gain 64;
+then aperture priority) did not restore detection. No calibration, rig state
+or saved camera profile was edited; `tools/rig_state.py verify` still matches
+the manifest. The FK-only path is declared as a **degraded measurement path**,
+not a claim that PnP perception qualified physically.
+
+### 7.2 Final FK-only handoffs — measured numbers
+
+Runner env on every run: `ROBOT_GRIPPER=cad_parallel`,
+`ROBOT_GRIPPER_ASSETS=.private/gripper-assets-5y`, `ROBOT_PIECE_SET=printed`,
+`ROBOT_PIECE_ASSETS=.private/piece-assets-v9-brian-parallel-knight`,
+`PYTHONPATH=.`; launcher `~/.local/bin/robot-arm-sim python`.
+
+Declared before the final run: 3 empty-jaw handoffs e5, d5, e5 at the fixed
+home approach pose; scripted true-FK-driven bounded `rel` alignment (gain 1.0,
+12 mm lateral cap, +2 mm sag nudge every second leg, 3.0 mm true-FK gate,
+32 mm z-drift stop); admitted cases get empty-jaw close 49.90 → 19.29 in
+≤10-value steps, a guarded lift primitive, release to 70.29, retreat; every leg
+printed, dry-run and clearance-checked; stop on 409/fault/branch change >5°;
+home first and last; no piece, no `/scan`, no ACT on hardware.
+
+| attempt | square | FK error before → after (mm) | iterations | z drift (mm) | close target → achieved | lift start z → achieved z (mm) | jaw before → after | abort |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- | --- |
+| 1 | e5 | 38.00 → **0.14** | 3 | −11.1 | 19.29 → 19.69 | 121.2 → 96.8 | 49.90 → 70.08 | none |
+| 2 | d5 | 49.35 → **1.98** | 4 | −12.1 | 19.29 → 19.69 | 121.6 → 101.9 | 70.08 → 69.89 | none |
+| 3 | e5 | 37.60 → **1.12** | 3 | −11.4 | 19.29 → 19.69 | 120.8 → 96.7 | 69.89 → 69.89 | none |
+
+Per-iteration true-FK errors: e5 #1 38.00 → 25.18 → 12.43 → 0.14;
+d5 49.35 → 36.77 → 24.18 → 11.76 → 1.98;
+e5 #2 37.60 → 24.88 → 12.05 → 1.12. All three met the pre-declared 3.0 mm
+gate before any close.
+
+Jaw legs (all printed and dry-run first): e5 #1 close value targets
+42.25 → 34.59 → 26.94 → 19.29, achieved 42.64 → 35.28 → 27.15 → 19.69;
+release targets 28.12 → 41.98 → 55.89 → 65.34 → 69.36 → 70.29, achieved
+27.82 → 41.49 → 55.45 → 64.72 → 68.93 → 69.89. d5 and e5 #2 used the same
+release ladder; their close ladders were 61.61 → 53.15 → 44.69 → 36.22 →
+27.76 → 19.29 (achieved 62.14 → 53.44 → 45.03 → 36.52 → 27.92 → 19.69) and
+61.46 → 53.02 → 44.59 → 36.16 → 27.72 → 19.29 (achieved 61.85 → 53.25 →
+45.22 → 36.52 → 27.92 → 19.69). **Empty jaws closed and reopened; no piece
+was on the board and none was lifted.** Jaw values changed only where commanded.
+
+**Lift honesty:** the commanded three `rel dz +5 mm` legs each produce only
+~0.7–1.8 mm of rise and drift the tip laterally, so after those legs the jaw
+was ~9.8–14.5 mm BELOW its pre-lift height — a droop, not a lift. A guarded
+joint-space `shoulder_lift -17°` then `-20°` fallback also dropped the jaw on
+its first leg before raising it; final heights 96.8 / 101.9 / 96.7 mm are
+recorded, not presented as a successful lift. Absolute `xyz` lift was tried
+once and refused at 409 (12.049° approach error) at dry-run; that leg was
+never sent. **The empty-jaw close/release primitive is qualified at the fixed
+pose; the vertical lift primitive is NOT qualified on this rig.** This is a
+new, measured finding, not a gate weakening.
+
+### 7.3 Safety, provenance and state
+
+- Final run: **62 printed legs**, every arm leg had `dry_run=True` first plus
+  the `_path_clearance` sim check; every jaw leg had a dry-run and branch check.
+  Zero `clearance False`, zero 409, zero branch changes (>5° wrist roll from
+  0.09°), zero faults. Bridge before/after: `REMOTE`, armed, fault null,
+  estop false. Home tip lateral 29.6 mm (<50 mm gate) before and after.
+- Arm was homed first and last. After a later lift experiment the arm was
+  re-homed and the jaw restored toward the original safe open value; final
+  bridge read jaw 50.57, roll 0.09°, tip 29.2 mm lateral. Camera saved profile
+  unchanged; `rig_state.py verify` still matches the manifest; `git diff
+  --check` clean.
+- An earlier PnP-path run crashed in Python just before its first close (a
+  `self.jaw` name collision after a 0.91 mm alignment) — no jaw or arm leg was
+  sent. A separate FK-only run stopped on a 409 at an absolute-xyz lift
+  dry-run and was re-homed; its attempted close/reopen left the jaw at 19.69
+  until manually restored. These attempts are disclosed here rather than
+  hidden; none contributed numbers to the table above.
+- Added tools: `tools/stage2_physical_handoff.py` (PnP path),
+  `tools/stage2_physical_handoff_fkonly.py` (final FK-only path), both local
+  and committed with this receipt on the BC-250. Reusable scratch dry-run
+  receipts remain untracked and were not staged.
+- Exact final command tail (BC-250, `cachyos`):
+
+```bash
+cd /home/brian/robot-arm-sim
+git pull --ff-only                       # Already up to date.; HEAD d1160a6
+export ROBOT_GRIPPER=cad_parallel ROBOT_GRIPPER_ASSETS=.private/gripper-assets-5y
+export ROBOT_PIECE_SET=printed ROBOT_PIECE_ASSETS=.private/piece-assets-v9-brian-parallel-knight
+export PYTHONPATH=.
+~/.local/bin/robot-arm-sim python tools/rig_state.py verify
+~/.local/bin/robot-arm-sim python tools/stage1_bridge_check.py
+~/.local/bin/robot-arm-sim python tools/stage2_physical_handoff_fkonly.py \
+  --targets e5,d5,e5 --gate-mm 3.0 --max-iterations 8 --gain 1.0 \
+  --max-step-mm 12.0 --sag-comp-mm 2.0 --dz-every-legs 2 --z-drift-mm 32.0 \
+  --jaw-close 19.29 --jaw-open 70.29 --lift-mm 15 \
+  --declare "<pre-run declaration quoted in §7.2>" \
+  --out reports/stage2_physical_handoff_fkonly_20261128.json
+```
+
+### 7.4 What changed vs the sim-only conclusion
+
+- The physical handoff mechanics and the empty-jaw close/release primitive are
+  now exercised on hardware with full numbers (3/3 alignment, 3/3 close, 3/3
+  reopen); the sim-only §7 blocker is resolved. The PnP measurement path is
+  not reliable at the target square, so the qualification used the true-FK
+  measurement path with the caveat recorded above.
+- The learned policy was **not** used on hardware: §4's conclusion (scripted
+  control retained, ACT not adopted) is unchanged. No claim that ACT beats
+  scripted on hardware is made.
+- New physical finding: the `rel dz` lift primitive droops on this rig and
+  absolute `xyz` lift is refused at the working pitch; lift needs a separate,
+  scoped fix before any piece pick is claimed. No Stage 3 work was started.
