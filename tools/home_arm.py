@@ -28,12 +28,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONSOLE = "http://127.0.0.1:8080"
 TOKEN_FILE = ROOT / "live" / "bridge_token.txt"
-#: How close to board centre counts as "at home". The stored pose was derived
-#: before the Phase 3 board delta moved the board frame, so the same joints now
-#: read ~15 mm off centre in board coordinates; 20 mm accepts that without
-#: accepting a genuinely different pose. Re-derive recovery_joints if the offset
-#: grows (the value is printed every run so drift is visible).
-CENTRE_TOLERANCE_MM = 20.0
+#: How close to board centre counts as "at home". Brian decided (2026-11-28)
+#: that exact centring is not required: the arm places its own pieces and the
+#: home pose is a repeatable starting point for the wrist camera, so 50 mm of
+#: lateral offset is acceptable. The stored pose was derived before the Phase 3
+#: board delta and the 2026-11-27 session re-registration; the same world tip now
+#: reads ~29 mm under the current board (it read ~13 mm under the old one), so
+#: the old 20 mm gate produced a false failure. The actual distance is printed
+#: every run — if it grows past 50 mm, investigate the board pose or re-derive
+#: recovery_joints rather than raising this again. Height stays tight; only the
+#: lateral requirement was relaxed.
+CENTRE_TOLERANCE_MM = 50.0
 HEIGHT_TOLERANCE_MM = 20.0
 
 
