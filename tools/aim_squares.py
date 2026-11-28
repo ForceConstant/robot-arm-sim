@@ -26,9 +26,11 @@ Measured per leg:
   board frame) and ``aim_err_mm`` against the commanded centre;
 * ``aim_pixel`` and the centre projected two ways: through the **marker** board
   solve of that instant (``pixel_delta_pnp``, what the overlay grid shows, only
-  on views with 2+ tags) and through the configured board frame used for
-  commanding (``pixel_delta_cfg``, available everywhere, a chain-consistency
-  check rather than an independent measurement);
+  on views with 2+ tags **whose solve passes the same 6 px reprojection gate the
+  aim plane uses**; a bad solve is recorded as ``pixel_reason`` with its raw
+  projection in ``square_uv_raw``, never as a usable pixel number) and through
+  the configured board frame used for commanding (``pixel_delta_cfg``, available
+  everywhere, a chain-consistency check rather than an independent measurement);
 * joints, plane samples/spread/rms/age, marker ids, refusal text verbatim.
 
 ``TIP_PIXEL`` is recorded as a regression only (it is a mount constant, see
@@ -227,6 +229,8 @@ class Context:
             width=int(self.calibration.get("width", 640)),
             height=int(self.calibration.get("height", 480)))
         self.kinematics = ArmKinematics(shim, {}, self.board_frame)
+        self.width = int(self.calibration.get("width", 640))
+        self.height = int(self.calibration.get("height", 480))
         self._cv2 = cv2
 
     def pose(self, joints_deg):
@@ -252,6 +256,51 @@ class Context:
             return [round(float(v), 2) for v in uv.reshape(2)]
         except Exception:
             return None
+
+
+# ----------------------------------------------------------- board-solve validity
+#: The board solve feeding the aim PLANE is gated by ``PlaneTracker.max_rms_px``
+#: (6.0 px by default).  The pixel-diagnostic column used to take the freshest
+#: ``/state`` board solve with no quality gate at all: in the 2026-11-27b aim
+#: sweep a 1597.8 px two-tag solve projected a3's centre to v = -337.8 and a
+#: 942.2 px solve put a4 at v = 1202.3, producing 611 / 1046 px "measurements"
+#: while the same legs' millimetre columns stayed normal (4.94 / 4.88 mm).
+#: Same gate for the same evidence: a solve unfit to steer is unfit to quote.
+BOARD_SOLVE_MAX_RMS_PX = 6.0
+MIN_BOARD_IDS = 2
+
+
+def marker_solve_valid(board: dict) -> tuple[bool, str]:
+    """Named reason why a marker board solve cannot serve as pixel truth."""
+    rms = board.get("rms_px")
+    if rms is None:
+        return False, "board solve has no rms_px"
+    try:
+        value = float(rms)
+    except (TypeError, ValueError):
+        return False, f"board solve rms {rms!r} is not a number"
+    if not np.isfinite(value):
+        return False, "board solve rms is not finite"
+    ids = board.get("ids") or []
+    if len(ids) < MIN_BOARD_IDS:
+        return False, (f"board solve has {len(ids)} marker id(s); "
+                       f"needs {MIN_BOARD_IDS}+")
+    if value > BOARD_SOLVE_MAX_RMS_PX:
+        return False, (f"board solve rms {value:.3f} px > "
+                       f"{BOARD_SOLVE_MAX_RMS_PX:.1f} px gate")
+    return True, ""
+
+
+def projected_in_frame(uv, width: int, height: int) -> bool:
+    """A centre outside the camera image is not a usable pixel measurement."""
+    if not uv or len(uv) != 2:
+        return False
+    try:
+        u, v = float(uv[0]), float(uv[1])
+    except (TypeError, ValueError):
+        return False
+    return (np.isfinite(u) and np.isfinite(v)
+            and 0.0 <= u < float(width) and 0.0 <= v < float(height))
 
 
 # ------------------------------------------------------------- plane freshness
@@ -373,7 +422,10 @@ def measure(api: Api, ctx: Context, target_xy, samples: int = 3,
                        for name in NAMES} if joints else None,
         "board_ids": None,
         "board_rms_px": None,
-        "square_uv": None,          # marker-visible views only
+        "board_age_s": None,
+        "square_uv": None,          # marker-visible, quality-gated views only
+        "square_uv_raw": None,      # the rejected projection, kept as evidence
+        "pixel_reason": None,       # why the PnP pixel column is invalid here
         "pixel_delta": None,        # vs the marker-projected centre
         "pixel_delta_uv": None,
         "square_uv_cfg": None,      # configured board frame, every view
@@ -418,7 +470,18 @@ def measure(api: Api, ctx: Context, target_xy, samples: int = 3,
         out["board_rms_px"] = (None if board.get("rms_px") is None
                                else round(float(board["rms_px"]), 3))
         out["board_age_s"] = round(float(age), 2)
-        out["square_uv"] = ctx.project_markers(board, target_xy)
+        uv = ctx.project_markers(board, target_xy)
+        out["square_uv_raw"] = uv
+        valid, reason = marker_solve_valid(board)
+        if not valid:
+            out["pixel_reason"] = reason
+        elif uv is None:
+            out["pixel_reason"] = "board projection returned no uv"
+        elif not projected_in_frame(uv, ctx.width, ctx.height):
+            out["pixel_reason"] = (f"projected centre {uv} is outside "
+                                   f"{ctx.width}x{ctx.height} image")
+        else:
+            out["square_uv"] = uv
 
     if out["square_uv"] and out["aim_pixel"]:
         du = float(out["aim_pixel"][0] - out["square_uv"][0])
