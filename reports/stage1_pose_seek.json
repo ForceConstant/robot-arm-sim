@@ -1,0 +1,149 @@
+{
+  "schema": "stage1-pose-seek/1",
+  "rows": [
+    {
+      "label": "e5-hover60",
+      "freeze_roll": false,
+      "target_mm": [
+        14.0,
+        14.0,
+        60.0
+      ],
+      "position_error_mm": 0.02,
+      "approach_error_deg": 0.001,
+      "joints_deg": {
+        "shoulder_pan": -9.99,
+        "shoulder_lift": -31.93,
+        "elbow_flex": 48.75,
+        "wrist_flex": 73.18,
+        "wrist_roll": 0.09,
+        "gripper": 50.29
+      },
+      "clearance": {
+        "clear": true,
+        "violations": 0,
+        "worst": {
+          "x": 18.7,
+          "y": 22.6,
+          "zmin": 60.0
+        },
+        "samples": 23
+      },
+      "margins": {
+        "shoulder_pan": 99.0,
+        "shoulder_lift": 75.12,
+        "elbow_flex": 46.0,
+        "wrist_flex": 25.61,
+        "wrist_roll": 89.98
+      }
+    },
+    {
+      "label": "e5-hover45",
+      "freeze_roll": false,
+      "target_mm": [
+        14.0,
+        14.0,
+        45.0
+      ],
+      "position_error_mm": 0.05,
+      "approach_error_deg": 0.0,
+      "joints_deg": {
+        "shoulder_pan": -9.99,
+        "shoulder_lift": -29.09,
+        "elbow_flex": 53.36,
+        "wrist_flex": 65.73,
+        "wrist_roll": 0.09,
+        "gripper": 50.29
+      },
+      "clearance": {
+        "clear": true,
+        "violations": 0,
+        "worst": {
+          "x": 18.7,
+          "y": 22.6,
+          "zmin": 45.0
+        },
+        "samples": 25
+      },
+      "margins": {
+        "shoulder_pan": 99.0,
+        "shoulder_lift": 77.96,
+        "elbow_flex": 41.39,
+        "wrist_flex": 33.06,
+        "wrist_roll": 89.98
+      }
+    },
+    {
+      "label": "e5-hover80",
+      "freeze_roll": false,
+      "target_mm": [
+        14.0,
+        14.0,
+        80.0
+      ],
+      "position_error_mm": 0.35,
+      "approach_error_deg": 0.08,
+      "joints_deg": {
+        "shoulder_pan": -9.96,
+        "shoulder_lift": -33.61,
+        "elbow_flex": 41.25,
+        "wrist_flex": 82.44,
+        "wrist_roll": 0.09,
+        "gripper": 50.29
+      },
+      "clearance": {
+        "clear": true,
+        "violations": 0,
+        "worst": {
+          "x": 18.7,
+          "y": 22.6,
+          "zmin": 80.1
+        },
+        "samples": 19
+      },
+      "margins": {
+        "shoulder_pan": 99.03,
+        "shoulder_lift": 73.44,
+        "elbow_flex": 53.5,
+        "wrist_flex": 16.35,
+        "wrist_roll": 89.98
+      }
+    },
+    {
+      "label": "centre-hover60",
+      "freeze_roll": false,
+      "target_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "position_error_mm": 0.01,
+      "approach_error_deg": 0.002,
+      "joints_deg": {
+        "shoulder_pan": -4.75,
+        "shoulder_lift": -23.4,
+        "elbow_flex": 42.0,
+        "wrist_flex": 71.39,
+        "wrist_roll": 0.09,
+        "gripper": 50.29
+      },
+      "clearance": {
+        "clear": true,
+        "violations": 0,
+        "worst": {
+          "x": 18.7,
+          "y": 22.6,
+          "zmin": 60.0
+        },
+        "samples": 19
+      },
+      "margins": {
+        "shoulder_pan": 104.24,
+        "shoulder_lift": 83.65,
+        "elbow_flex": 52.75,
+        "wrist_flex": 27.4,
+        "wrist_roll": 89.98
+      }
+    }
+  ]
+}

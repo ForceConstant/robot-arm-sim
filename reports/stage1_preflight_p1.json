@@ -1,0 +1,384 @@
+{
+  "schema": "p1-perception/1",
+  "captured_at": "2026-11-28T11:26:38-0500",
+  "bridge": {
+    "url": "http://192.168.1.167:8100",
+    "state_mode": "REMOTE",
+    "state_armed": true,
+    "joints_source": "follower",
+    "joints_age_s": 0.03,
+    "capture_joints": {
+      "shoulder_pan": -12.66,
+      "shoulder_lift": -12.88,
+      "elbow_flex": 6.29,
+      "wrist_flex": 98.07,
+      "wrist_roll": 0.09,
+      "gripper": 50.29
+    }
+  },
+  "intrinsics_file": ".private/phase11d/calibration.json",
+  "intrinsics": [
+    831.897,
+    833.014,
+    320.0,
+    240.0
+  ],
+  "board_pose_applied": {
+    "x_mm": -11.5,
+    "y_mm": -37.72,
+    "z_mm": 423.77,
+    "yaw_deg": -165.5
+  },
+  "markers": {
+    "ids": [
+      18,
+      19,
+      22,
+      23,
+      26,
+      27,
+      35
+    ],
+    "n_corners": 28,
+    "rms_px": 1.338,
+    "max_px": 2.151,
+    "per_marker_px": {
+      "18": 1.457,
+      "19": 1.299,
+      "22": 1.366,
+      "23": 1.177,
+      "26": 1.044,
+      "27": 1.35,
+      "35": 1.033
+    }
+  },
+  "camera_in_board_mm": [
+    23.5,
+    -67.5,
+    206.9
+  ],
+  "range_mm": 218.9,
+  "squares_in_view": [
+    {
+      "square": "c4",
+      "col": 2,
+      "rank": 3,
+      "parity": "light",
+      "centre_mm": [
+        -42.0,
+        -14.0
+      ],
+      "ncc": 0.4,
+      "mean": 149.5,
+      "std": 76.3
+    },
+    {
+      "square": "d4",
+      "col": 3,
+      "rank": 3,
+      "parity": "dark",
+      "centre_mm": [
+        -14.0,
+        -14.0
+      ],
+      "ncc": 0.0,
+      "mean": 70.5,
+      "std": 3.9
+    },
+    {
+      "square": "e4",
+      "col": 4,
+      "rank": 3,
+      "parity": "light",
+      "centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "ncc": 0.777,
+      "mean": 154.9,
+      "std": 81.6
+    },
+    {
+      "square": "f4",
+      "col": 5,
+      "rank": 3,
+      "parity": "dark",
+      "centre_mm": [
+        42.0,
+        -14.0
+      ],
+      "ncc": 0.0,
+      "mean": 65.1,
+      "std": 4.4
+    },
+    {
+      "square": "c5",
+      "col": 2,
+      "rank": 4,
+      "parity": "dark",
+      "centre_mm": [
+        -42.0,
+        14.0
+      ],
+      "ncc": 0.0,
+      "mean": 75.1,
+      "std": 3.5
+    },
+    {
+      "square": "d5",
+      "col": 3,
+      "rank": 4,
+      "parity": "light",
+      "centre_mm": [
+        -14.0,
+        14.0
+      ],
+      "ncc": 0.637,
+      "mean": 147.6,
+      "std": 78.5
+    },
+    {
+      "square": "e5",
+      "col": 4,
+      "rank": 4,
+      "parity": "dark",
+      "centre_mm": [
+        14.0,
+        14.0
+      ],
+      "ncc": 0.0,
+      "mean": 70.5,
+      "std": 3.8
+    },
+    {
+      "square": "f5",
+      "col": 5,
+      "rank": 4,
+      "parity": "light",
+      "centre_mm": [
+        42.0,
+        14.0
+      ],
+      "ncc": 0.319,
+      "mean": 142.7,
+      "std": 78.4
+    },
+    {
+      "square": "c6",
+      "col": 2,
+      "rank": 5,
+      "parity": "light",
+      "centre_mm": [
+        -42.0,
+        42.0
+      ],
+      "ncc": 0.183,
+      "mean": 143.7,
+      "std": 76.0
+    },
+    {
+      "square": "d6",
+      "col": 3,
+      "rank": 5,
+      "parity": "dark",
+      "centre_mm": [
+        -14.0,
+        42.0
+      ],
+      "ncc": 0.0,
+      "mean": 77.0,
+      "std": 28.3
+    },
+    {
+      "square": "e6",
+      "col": 4,
+      "rank": 5,
+      "parity": "light",
+      "centre_mm": [
+        14.0,
+        42.0
+      ],
+      "ncc": 0.381,
+      "mean": 137.1,
+      "std": 80.5
+    },
+    {
+      "square": "f6",
+      "col": 5,
+      "rank": 5,
+      "parity": "dark",
+      "centre_mm": [
+        42.0,
+        42.0
+      ],
+      "ncc": 0.0,
+      "mean": 79.1,
+      "std": 19.6
+    },
+    {
+      "square": "c7",
+      "col": 2,
+      "rank": 6,
+      "parity": "dark",
+      "centre_mm": [
+        -42.0,
+        70.0
+      ],
+      "ncc": 0.0,
+      "mean": 92.7,
+      "std": 38.1
+    },
+    {
+      "square": "d7",
+      "col": 3,
+      "rank": 6,
+      "parity": "light",
+      "centre_mm": [
+        -14.0,
+        70.0
+      ],
+      "ncc": 0.049,
+      "mean": 139.7,
+      "std": 81.2
+    },
+    {
+      "square": "e7",
+      "col": 4,
+      "rank": 6,
+      "parity": "dark",
+      "centre_mm": [
+        14.0,
+        70.0
+      ],
+      "ncc": 0.0,
+      "mean": 59.5,
+      "std": 5.6
+    },
+    {
+      "square": "f7",
+      "col": 5,
+      "rank": 6,
+      "parity": "light",
+      "centre_mm": [
+        42.0,
+        70.0
+      ],
+      "ncc": 0.154,
+      "mean": 169.7,
+      "std": 52.2
+    },
+    {
+      "square": "b8",
+      "col": 1,
+      "rank": 7,
+      "parity": "dark",
+      "centre_mm": [
+        -70.0,
+        98.0
+      ],
+      "ncc": 0.159,
+      "mean": 69.1,
+      "std": 5.4
+    },
+    {
+      "square": "c8",
+      "col": 2,
+      "rank": 7,
+      "parity": "light",
+      "centre_mm": [
+        -42.0,
+        98.0
+      ],
+      "ncc": -0.003,
+      "mean": 165.0,
+      "std": 41.6
+    },
+    {
+      "square": "d8",
+      "col": 3,
+      "rank": 7,
+      "parity": "dark",
+      "centre_mm": [
+        -14.0,
+        98.0
+      ],
+      "ncc": 0.151,
+      "mean": 59.5,
+      "std": 14.4
+    },
+    {
+      "square": "e8",
+      "col": 4,
+      "rank": 7,
+      "parity": "light",
+      "centre_mm": [
+        14.0,
+        98.0
+      ],
+      "ncc": -0.038,
+      "mean": 113.0,
+      "std": 81.1
+    },
+    {
+      "square": "f8",
+      "col": 5,
+      "rank": 7,
+      "parity": "dark",
+      "centre_mm": [
+        42.0,
+        98.0
+      ],
+      "ncc": 0.015,
+      "mean": 147.2,
+      "std": 12.5
+    }
+  ],
+  "piece_search": {
+    "criterion_light": "printed-face NCC < 0.55 means the marker is hidden",
+    "criterion_dark": "std > max(45, median+30) or |mean - median| > 55 grey",
+    "light_squares": 10,
+    "dark_squares": 11,
+    "light_ncc_min": -0.038,
+    "light_ncc_median": 0.251,
+    "dark_std_max": 38.1
+  },
+  "piece": {
+    "square": "f8",
+    "rejected": "component area 4548 mm2 outside 157-1176 mm2 (0.2-1.5 square)"
+  },
+  "joints_from_image": {
+    "ok": true,
+    "rms_px": 1.039,
+    "joints_deg": {
+      "shoulder_pan": 7.03,
+      "shoulder_lift": 60.05,
+      "elbow_flex": 61.91,
+      "wrist_flex": -36.21,
+      "wrist_roll": 19.41
+    },
+    "method": "FK fit to detected marker corners (image-derived, not telemetry)"
+  },
+  "repeatability": {
+    "frames": 3,
+    "camera_in_board_mm": {
+      "mean": [
+        23.16,
+        -67.31,
+        207.2
+      ],
+      "std": [
+        0.42,
+        0.3,
+        0.42
+      ],
+      "range": [
+        0.92,
+        0.65,
+        0.92
+      ]
+    },
+    "board_plane_mm_at_principal_point": 0.01,
+    "rms_px": 1.325
+  },
+  "notices": []
+}

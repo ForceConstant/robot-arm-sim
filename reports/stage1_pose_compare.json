@@ -1,0 +1,217 @@
+{
+  "schema": "stage1-pose-compare/1",
+  "joints_deg": {
+    "shoulder_pan": -12.66,
+    "shoulder_lift": -12.88,
+    "elbow_flex": 6.29,
+    "wrist_flex": 98.07,
+    "wrist_roll": 0.09,
+    "gripper": 50.29
+  },
+  "fk_tip_board_mm": [
+    18.66,
+    -22.64,
+    120.36
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27,
+        30
+      ],
+      "rms_px": 4.4,
+      "cam_board_mm": [
+        31.54,
+        -68.07
+      ],
+      "tip_3d_board_mm": [
+        18.66,
+        -22.64,
+        120.36
+      ],
+      "tip_projected_px": [
+        231.0,
+        292.1
+      ],
+      "tip_plane_board_mm": [
+        -0.43,
+        44.73
+      ],
+      "parallax_tip_minus_plane_mm": [
+        19.09,
+        -67.37
+      ],
+      "e5_px": [
+        186.4,
+        187.1
+      ],
+      "calibration_offset_tip_minus_plane_mm": [
+        19.09,
+        -67.37
+      ]
+    },
+    {
+      "i": 1,
+      "ids": [
+        17,
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 545.24,
+      "cam_board_mm": [
+        -99.23,
+        -16.53
+      ],
+      "tip_3d_board_mm": [
+        18.66,
+        -22.64,
+        120.36
+      ],
+      "tip_projected_px": [
+        -67.3,
+        1066.4
+      ],
+      "tip_plane_board_mm": [
+        -99.17,
+        -16.53
+      ],
+      "parallax_tip_minus_plane_mm": [
+        117.84,
+        -6.11
+      ],
+      "e5_px": [
+        377.5,
+        259.1
+      ],
+      "calibration_offset_tip_minus_plane_mm": [
+        117.84,
+        -6.11
+      ]
+    },
+    {
+      "i": 2,
+      "ids": [
+        17,
+        18,
+        22,
+        23,
+        27
+      ],
+      "rms_px": 318.03,
+      "cam_board_mm": [
+        -71.19,
+        -6.15
+      ],
+      "tip_3d_board_mm": [
+        18.66,
+        -22.64,
+        120.36
+      ],
+      "tip_projected_px": [
+        1291.5,
+        299.2
+      ],
+      "tip_plane_board_mm": [
+        -70.33,
+        -6.31
+      ],
+      "parallax_tip_minus_plane_mm": [
+        88.99,
+        -16.33
+      ],
+      "e5_px": [
+        224.5,
+        288.6
+      ],
+      "calibration_offset_tip_minus_plane_mm": [
+        88.99,
+        -16.33
+      ]
+    },
+    {
+      "i": 3,
+      "ids": [
+        18,
+        22,
+        23,
+        27
+      ],
+      "rms_px": 5.04,
+      "cam_board_mm": [
+        4.03,
+        -69.01
+      ],
+      "tip_3d_board_mm": [
+        18.66,
+        -22.64,
+        120.36
+      ],
+      "tip_projected_px": [
+        85.4,
+        287.3
+      ],
+      "tip_plane_board_mm": [
+        39.96,
+        44.82
+      ],
+      "parallax_tip_minus_plane_mm": [
+        -21.29,
+        -67.46
+      ],
+      "e5_px": [
+        184.4,
+        187.2
+      ],
+      "calibration_offset_tip_minus_plane_mm": [
+        -21.29,
+        -67.46
+      ]
+    },
+    {
+      "i": 4,
+      "ids": [
+        22,
+        23,
+        27
+      ],
+      "rms_px": 2.76,
+      "cam_board_mm": [
+        10.04,
+        -56.67
+      ],
+      "tip_3d_board_mm": [
+        18.66,
+        -22.64,
+        120.36
+      ],
+      "tip_projected_px": [
+        122.2,
+        213.3
+      ],
+      "tip_plane_board_mm": [
+        30.02,
+        22.14
+      ],
+      "parallax_tip_minus_plane_mm": [
+        -11.35,
+        -44.79
+      ],
+      "e5_px": [
+        184.5,
+        187.7
+      ],
+      "calibration_offset_tip_minus_plane_mm": [
+        -11.35,
+        -44.79
+      ]
+    }
+  ]
+}

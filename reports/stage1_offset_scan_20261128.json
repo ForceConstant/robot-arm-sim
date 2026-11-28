@@ -1,0 +1,569 @@
+{
+  "rows": [
+    {
+      "i": 0,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.24,
+      "gaze_board_mm": [
+        -23.83,
+        25.39
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        25.42,
+        -66.89
+      ]
+    },
+    {
+      "i": 1,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.73,
+      "gaze_board_mm": [
+        -23.83,
+        25.42
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        25.38,
+        -69.05
+      ]
+    },
+    {
+      "i": 2,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.45,
+      "gaze_board_mm": [
+        -23.8,
+        25.41
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        23.94,
+        -67.87
+      ]
+    },
+    {
+      "i": 3,
+      "ok": false,
+      "reason": "gate: rms 405.92 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 4,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 3.51,
+      "gaze_board_mm": [
+        -23.8,
+        25.43
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        22.2,
+        -70.28
+      ]
+    },
+    {
+      "i": 5,
+      "ok": false,
+      "reason": "gate: rms 408.71 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 6,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.44,
+      "gaze_board_mm": [
+        -23.89,
+        25.47
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        26.75,
+        -68.57
+      ]
+    },
+    {
+      "i": 7,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        30
+      ],
+      "rms_px": 4.02,
+      "gaze_board_mm": [
+        -24.07,
+        25.43
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        28.55,
+        -68.99
+      ]
+    },
+    {
+      "i": 8,
+      "ok": false,
+      "reason": "gate: rms 344.01 > 6.0 or ids 4 < 2"
+    },
+    {
+      "i": 9,
+      "ok": false,
+      "reason": "gate: rms 410.36 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 10,
+      "ok": false,
+      "reason": "gate: rms 122.47 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 11,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 3.09,
+      "gaze_board_mm": [
+        -23.84,
+        25.3
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        22.93,
+        -67.4
+      ]
+    },
+    {
+      "i": 12,
+      "ok": false,
+      "reason": "gate: rms 642.93 > 6.0 or ids 4 < 2"
+    },
+    {
+      "i": 13,
+      "ok": false,
+      "reason": "gate: rms 544.59 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 14,
+      "ok": false,
+      "reason": "gate: rms 404.88 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 15,
+      "ok": false,
+      "reason": "gate: rms 407.83 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 16,
+      "ok": false,
+      "reason": "gate: rms 404.18 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 17,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23
+      ],
+      "rms_px": 2.42,
+      "gaze_board_mm": [
+        -23.25,
+        25.54
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        9.05,
+        -73.24
+      ]
+    },
+    {
+      "i": 18,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 3.69,
+      "gaze_board_mm": [
+        -23.9,
+        25.31
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        22.41,
+        -68.86
+      ]
+    },
+    {
+      "i": 19,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.0,
+      "gaze_board_mm": [
+        -23.73,
+        25.49
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        22.36,
+        -69.63
+      ]
+    },
+    {
+      "i": 20,
+      "ok": false,
+      "reason": "gate: rms 408.30 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 21,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.14,
+      "gaze_board_mm": [
+        -23.81,
+        25.36
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        25.61,
+        -66.38
+      ]
+    },
+    {
+      "i": 22,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.19,
+      "gaze_board_mm": [
+        -23.86,
+        25.53
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        25.02,
+        -69.82
+      ]
+    },
+    {
+      "i": 23,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23
+      ],
+      "rms_px": 2.61,
+      "gaze_board_mm": [
+        -23.19,
+        25.46
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        7.57,
+        -72.46
+      ]
+    },
+    {
+      "i": 24,
+      "ok": false,
+      "reason": "gate: rms 404.86 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 25,
+      "ok": false,
+      "reason": "gate: rms 913.35 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 26,
+      "ok": false,
+      "reason": "gate: rms 122.57 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 27,
+      "ok": false,
+      "reason": "gate: rms 408.32 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 28,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.6,
+      "gaze_board_mm": [
+        -23.79,
+        25.52
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        21.63,
+        -70.31
+      ]
+    },
+    {
+      "i": 29,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 4.12,
+      "gaze_board_mm": [
+        -23.9,
+        25.41
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        27.32,
+        -69.06
+      ]
+    },
+    {
+      "i": 30,
+      "ok": false,
+      "reason": "gate: rms 851.16 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 31,
+      "ok": false,
+      "reason": "gate: rms 406.81 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 32,
+      "ok": false,
+      "reason": "gate: rms 317.05 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 33,
+      "ok": false,
+      "reason": "gate: rms 771.73 > 6.0 or ids 6 < 2"
+    },
+    {
+      "i": 34,
+      "ok": false,
+      "reason": "gate: rms 406.14 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 35,
+      "ok": false,
+      "reason": "gate: rms 409.99 > 6.0 or ids 5 < 2"
+    },
+    {
+      "i": 36,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 4.01,
+      "gaze_board_mm": [
+        -23.87,
+        25.39
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        28.35,
+        -67.78
+      ]
+    },
+    {
+      "i": 37,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26,
+        27
+      ],
+      "rms_px": 3.55,
+      "gaze_board_mm": [
+        -23.82,
+        25.4
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        21.97,
+        -69.29
+      ]
+    },
+    {
+      "i": 38,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.1,
+      "gaze_board_mm": [
+        -23.8,
+        25.37
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        24.53,
+        -66.65
+      ]
+    },
+    {
+      "i": 39,
+      "ok": true,
+      "ids": [
+        18,
+        22,
+        23,
+        26
+      ],
+      "rms_px": 3.26,
+      "gaze_board_mm": [
+        -23.71,
+        25.33
+      ],
+      "tip_board_mm": [
+        17.9,
+        -23.7,
+        120.8
+      ],
+      "camera_board_mm": [
+        24.04,
+        -66.48
+      ]
+    }
+  ]
+}
