@@ -78,6 +78,7 @@ def main() -> int:
         "`tests/test_task27_lift_grading.py` (137 lines), "
         "`live/tests/test_task27_lift_grading_app.py` (206 lines), two tools "
         "(244 + 245 lines).")
+    add("")
     add("| file | function | change |")
     add("| --- | --- | --- |")
     add("| `live/move_grading.py` (new, ~130 lines) | `leg_tolerance`, "
