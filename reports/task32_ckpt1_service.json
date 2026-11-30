@@ -1,0 +1,77 @@
+{
+  "board.grid": [
+    8,
+    8
+  ],
+  "board.square_mm": 28.0,
+  "capture.bench_calibration.distortion": [
+    -0.102251,
+    0.685733,
+    0.001112,
+    0.003239,
+    0.0
+  ],
+  "capture.bench_calibration.intrinsics_px": [
+    831.897,
+    833.014,
+    320.0,
+    240.0
+  ],
+  "capture.camera_in_tool": [
+    [
+      -0.819201914,
+      0.170104732,
+      0.547697548,
+      0.063594053
+    ],
+    [
+      -0.122945961,
+      -0.984886562,
+      0.121994884,
+      0.011100006
+    ],
+    [
+      0.560171862,
+      0.032601241,
+      0.827734646,
+      -0.013148702
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "capture.camera_source": "reference",
+  "capture.focal_px": 551.9622,
+  "capture.fovy_deg": 47.0,
+  "capture.render_size": [
+    1280,
+    960
+  ],
+  "env": {
+    "ROBOT_GRIPPER": "cad_parallel",
+    "ROBOT_GRIPPER_ASSETS": "/home/brian/robot-arm-sim/.private/gripper-assets-5y",
+    "ROBOT_WRIST_CAMERA": null,
+    "ROBOT_WRIST_FOVY": null
+  },
+  "git_head": "13a3d1b8177cca14d898218851bc9ad016af2798",
+  "label": "service env (robot-live)",
+  "motion.move_tolerance_mm": 3.0,
+  "motion.position_d": 32,
+  "motion.position_i": 0,
+  "motion.position_p": 32,
+  "motion.settle_s": 0.6,
+  "motion.speed_scale": 0.3,
+  "motion.take_up_deg": 3.5,
+  "tool.asset_pack": "/home/brian/robot-arm-sim/.private/gripper-assets-5y",
+  "tool.gripper": "cad_parallel",
+  "tool.mount_gap_mm": 158.745,
+  "tool.pack_profile_sha256": "5e43a57bd2fa41ae3d754e7dacf07a679016af800cd4524b8ad9da36b65ff222",
+  "tool.pack_sha256": "d2a11f1d98fb9673c8cf0a3017d695d1ea4f5e1cb6efe26547ec7a3da6076e2e",
+  "tool.pack_source_microversion": "4dca0986f24304c301118aa4",
+  "tool.parked_tip_mm": 84.533,
+  "tool.tip_in_chain_m": 0.11045,
+  "ts": "2026-11-30T12:15:42-0500"
+}

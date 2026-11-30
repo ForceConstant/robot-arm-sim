@@ -1,0 +1,535 @@
+{
+  "component": "tools/rig_check.py",
+  "deep": false,
+  "git": {
+    "dirty": true,
+    "head": "13a3d1b8177cca14d898218851bc9ad016af2798"
+  },
+  "host": "cachyos-x8664",
+  "mismatches": [
+    "tool.gripper",
+    "tool.asset_pack",
+    "tool.pack_sha256"
+  ],
+  "ok": false,
+  "profile": {
+    "canonical_sha256": "544d3f55da2d3febbe1d89c148c7543ba699add61080820c6d773e5063703b45",
+    "declared_static_keys": 28,
+    "file_sha256": "dd872ea62232386e3836bc9459c6551df501d6d7816325d9dee1b83d436c51a4",
+    "name": "bc250-chess-5y-reference",
+    "path": "rig_profile/static.json",
+    "revision": 1
+  },
+  "rows": {
+    "board.border_mm": {
+      "deferred": false,
+      "detail": "10 mm border band; matches the printed 244 mm ChArUco face (Brian, 2026-11-20)",
+      "expected": 10.0,
+      "key": "board.border_mm",
+      "kind": "static",
+      "resolved": 10.0,
+      "source": "file:hardware/product_twin.json (board.border_mm)",
+      "static_ok": true
+    },
+    "board.grid": {
+      "deferred": false,
+      "detail": "",
+      "expected": [
+        8,
+        8
+      ],
+      "key": "board.grid",
+      "kind": "static",
+      "resolved": [
+        8,
+        8
+      ],
+      "source": "python-chess board (64 squares)",
+      "static_ok": true
+    },
+    "board.layout_sha256": {
+      "deferred": false,
+      "detail": "",
+      "expected": "db2537aa0fda235d503355b2b4a9ac93048ec2fb9954e1c246e321845e65bfbb",
+      "key": "board.layout_sha256",
+      "kind": "file_hash",
+      "resolved": "db2537aa0fda235d503355b2b4a9ac93048ec2fb9954e1c246e321845e65bfbb",
+      "source": "file:hardware/current_layout.json",
+      "static_ok": true
+    },
+    "board.plan_sha256": {
+      "deferred": false,
+      "detail": "",
+      "expected": "3ad9ca6f063a70809a6f9ed91a467bd2bc4222e811578203be7b082e94080c37",
+      "key": "board.plan_sha256",
+      "kind": "file_hash",
+      "resolved": "3ad9ca6f063a70809a6f9ed91a467bd2bc4222e811578203be7b082e94080c37",
+      "source": "file:chess_sim/assets/marker_scan_plan_charuco.json",
+      "static_ok": true
+    },
+    "board.square_m": {
+      "deferred": false,
+      "detail": "",
+      "expected": 0.028,
+      "key": "board.square_m",
+      "kind": "static",
+      "resolved": 0.028,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "board.square_mm": {
+      "deferred": false,
+      "detail": "",
+      "expected": 28.0,
+      "key": "board.square_mm",
+      "kind": "static",
+      "resolved": 28.0,
+      "source": "chess_sim/board_target.SQUARE_MM",
+      "static_ok": true
+    },
+    "capture.bench_calibration.distortion": {
+      "deferred": false,
+      "detail": "",
+      "expected": [
+        -0.102251,
+        0.685733,
+        0.001112,
+        0.003239,
+        0.0
+      ],
+      "key": "capture.bench_calibration.distortion",
+      "kind": "static",
+      "resolved": [
+        -0.102251,
+        0.685733,
+        0.001112,
+        0.003239,
+        0.0
+      ],
+      "source": "file:.private/phase11d/calibration.json",
+      "static_ok": true
+    },
+    "capture.bench_calibration.intrinsics_px": {
+      "deferred": false,
+      "detail": "",
+      "expected": [
+        831.897,
+        833.014,
+        320.0,
+        240.0
+      ],
+      "key": "capture.bench_calibration.intrinsics_px",
+      "kind": "static",
+      "resolved": [
+        831.897,
+        833.014,
+        320.0,
+        240.0
+      ],
+      "source": "file:.private/phase11d/calibration.json",
+      "static_ok": true
+    },
+    "capture.bench_calibration.sha256": {
+      "deferred": false,
+      "detail": "",
+      "expected": "70f6c51893d294fdf1512c896f5f7171694b06fce8c888e6c04b00a788b144f4",
+      "key": "capture.bench_calibration.sha256",
+      "kind": "file_hash",
+      "resolved": "70f6c51893d294fdf1512c896f5f7171694b06fce8c888e6c04b00a788b144f4",
+      "source": "file:.private/phase11d/calibration.json",
+      "static_ok": true
+    },
+    "capture.camera_in_tool": {
+      "deferred": false,
+      "detail": "",
+      "expected": [
+        [
+          -0.819201914,
+          0.170104732,
+          0.547697548,
+          0.063594053
+        ],
+        [
+          -0.122945961,
+          -0.984886562,
+          0.121994884,
+          0.011100006
+        ],
+        [
+          0.560171862,
+          0.032601241,
+          0.827734646,
+          -0.013148702
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "key": "capture.camera_in_tool",
+      "kind": "static",
+      "resolved": [
+        [
+          -0.819201914,
+          0.170104732,
+          0.547697548,
+          0.063594053
+        ],
+        [
+          -0.122945961,
+          -0.984886562,
+          0.121994884,
+          0.011100006
+        ],
+        [
+          0.560171862,
+          0.032601241,
+          0.827734646,
+          -0.013148702
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "file:.private/phase11d/calibration.json",
+      "static_ok": true
+    },
+    "capture.camera_source": {
+      "deferred": false,
+      "detail": "ROBOT_WRIST_CAMERA",
+      "expected": "reference",
+      "key": "capture.camera_source",
+      "kind": "static",
+      "resolved": "reference",
+      "source": "chess_sim/scene.py default (reference) - not committed",
+      "static_ok": true
+    },
+    "capture.focal_px": {
+      "deferred": false,
+      "detail": "render focal",
+      "expected": 551.9622,
+      "key": "capture.focal_px",
+      "kind": "static",
+      "resolved": 551.9622,
+      "source": "derived: 240/tan(fovy/2)",
+      "static_ok": true
+    },
+    "capture.fovy_deg": {
+      "deferred": false,
+      "detail": "ROBOT_WRIST_FOVY",
+      "expected": 47.0,
+      "key": "capture.fovy_deg",
+      "kind": "static",
+      "resolved": 47.0,
+      "source": "chess_sim/scene.py WRIST_REFERENCE_FOVY_DEG default - not committed",
+      "static_ok": true
+    },
+    "capture.height": {
+      "deferred": false,
+      "detail": "render resolution",
+      "expected": 480,
+      "key": "capture.height",
+      "kind": "static",
+      "resolved": 480,
+      "source": "chess_sim.config.EnvConfig().control.image_size",
+      "static_ok": true
+    },
+    "capture.mode": {
+      "deferred": false,
+      "detail": "reference lens in a 640x480 landscape frame",
+      "expected": "wrist_reference_640x480",
+      "key": "capture.mode",
+      "kind": "static",
+      "resolved": "wrist_reference_640x480",
+      "source": "derived: camera_source + render size",
+      "static_ok": true
+    },
+    "capture.width": {
+      "deferred": false,
+      "detail": "render resolution",
+      "expected": 640,
+      "key": "capture.width",
+      "kind": "static",
+      "resolved": 640,
+      "source": "chess_sim.config.EnvConfig().control.image_size",
+      "static_ok": true
+    },
+    "motion.max_step_mm": {
+      "deferred": false,
+      "detail": "",
+      "expected": 45.0,
+      "key": "motion.max_step_mm",
+      "kind": "static",
+      "resolved": 45.0,
+      "source": "source scan: live/app.py (/move max_step_mm)",
+      "static_ok": true
+    },
+    "motion.move_tolerance_mm": {
+      "deferred": false,
+      "detail": "",
+      "expected": 3.0,
+      "key": "motion.move_tolerance_mm",
+      "kind": "static",
+      "resolved": 3.0,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "motion.pose_timeout_s": {
+      "deferred": false,
+      "detail": "",
+      "expected": 12.0,
+      "key": "motion.pose_timeout_s",
+      "kind": "static",
+      "resolved": 12.0,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "motion.position_d": {
+      "deferred": false,
+      "detail": "position gains written to all six servos on every bus open",
+      "expected": 32,
+      "key": "motion.position_d",
+      "kind": "static",
+      "resolved": 32,
+      "source": "source scan: live/pi_bridge/app.py (_open_follower)",
+      "static_ok": true
+    },
+    "motion.position_i": {
+      "deferred": false,
+      "detail": "position gains written to all six servos on every bus open",
+      "expected": 0,
+      "key": "motion.position_i",
+      "kind": "static",
+      "resolved": 0,
+      "source": "source scan: live/pi_bridge/app.py (_open_follower)",
+      "static_ok": true
+    },
+    "motion.position_p": {
+      "deferred": false,
+      "detail": "position gains written to all six servos on every bus open",
+      "expected": 32,
+      "key": "motion.position_p",
+      "kind": "static",
+      "resolved": 32,
+      "source": "source scan: live/pi_bridge/app.py (_open_follower)",
+      "static_ok": true
+    },
+    "motion.settle_deadband_deg": {
+      "deferred": false,
+      "detail": "",
+      "expected": 3.5,
+      "key": "motion.settle_deadband_deg",
+      "kind": "static",
+      "resolved": 3.5,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "motion.settle_s": {
+      "deferred": false,
+      "detail": "",
+      "expected": 0.6,
+      "key": "motion.settle_s",
+      "kind": "static",
+      "resolved": 0.6,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "motion.speed_scale": {
+      "deferred": false,
+      "detail": "",
+      "expected": 0.3,
+      "key": "motion.speed_scale",
+      "kind": "static",
+      "resolved": 0.3,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "motion.take_up_deg": {
+      "deferred": false,
+      "detail": "",
+      "expected": 3.5,
+      "key": "motion.take_up_deg",
+      "kind": "static",
+      "resolved": 3.5,
+      "source": "live_config.json",
+      "static_ok": true
+    },
+    "tool.asset_pack": {
+      "deferred": false,
+      "detail": "ROBOT_GRIPPER_ASSETS",
+      "expected": "/home/brian/robot-arm-sim/.private/gripper-assets-5y",
+      "key": "tool.asset_pack",
+      "kind": "static",
+      "resolved": "/home/brian/robot-arm-sim/chess_sim/assets/custom_gripper",
+      "source": "chess_sim/gripper.py silent default (stock assets) - not committed",
+      "static_ok": false
+    },
+    "tool.gripper": {
+      "deferred": false,
+      "detail": "ROBOT_GRIPPER",
+      "expected": "cad_parallel",
+      "key": "tool.gripper",
+      "kind": "static",
+      "resolved": "stock",
+      "source": "chess_sim/gripper.py silent default 'stock' - not committed",
+      "static_ok": false
+    },
+    "tool.mount_gap_mm": {
+      "deferred": true,
+      "detail": "measured from one MuJoCo build",
+      "expected": 158.745,
+      "key": "tool.mount_gap_mm",
+      "kind": "static",
+      "resolved": null,
+      "source": "deferred: deep check (tools/rig_check.py --deep)",
+      "static_ok": null
+    },
+    "tool.pack_sha256": {
+      "deferred": false,
+      "detail": "pack directory missing",
+      "expected": "d2a11f1d98fb9673c8cf0a3017d695d1ea4f5e1cb6efe26547ec7a3da6076e2e",
+      "key": "tool.pack_sha256",
+      "kind": "static",
+      "resolved": null,
+      "source": "content hash of the resolved pack",
+      "static_ok": false
+    },
+    "tool.parked_tip_mm": {
+      "deferred": true,
+      "detail": "measured from one MuJoCo build",
+      "expected": 84.533,
+      "key": "tool.parked_tip_mm",
+      "kind": "static",
+      "resolved": null,
+      "source": "deferred: deep check (tools/rig_check.py --deep)",
+      "static_ok": null
+    },
+    "tool.tip_in_chain_m": {
+      "deferred": false,
+      "detail": "from tool_tip.json",
+      "expected": 0.11045,
+      "key": "tool.tip_in_chain_m",
+      "kind": "static",
+      "resolved": 0.11045,
+      "source": "live/tip_frame.TIP_IN_CHAIN",
+      "static_ok": true
+    },
+    "tool.tool_tip_stamp": {
+      "deferred": false,
+      "detail": "",
+      "expected": {
+        "asset_root": "/home/brian/robot-arm-sim/.private/gripper-assets-5y",
+        "ok": true,
+        "pack": "cad_parallel"
+      },
+      "key": "tool.tool_tip_stamp",
+      "kind": "static",
+      "resolved": {
+        "asset_root": "/home/brian/robot-arm-sim/.private/gripper-assets-5y",
+        "ok": true,
+        "pack": "cad_parallel"
+      },
+      "source": "file:live/tool_tip.json",
+      "static_ok": true
+    }
+  },
+  "schema": "robot-arm-rig-header/1",
+  "session": {
+    "class": "session",
+    "enforced": false,
+    "entries": {
+      "board": {
+        "source": "live/board.json",
+        "value": {
+          "x_mm": -11.5,
+          "y_mm": -37.72,
+          "yaw_deg": -165.5,
+          "z_mm": 423.77
+        }
+      },
+      "board_z_m": {
+        "source": "live_config.json",
+        "value": 0.43135
+      },
+      "camera_yaw": {
+        "source": "live/camera_yaw.json",
+        "value": {
+          "offset_deg": 0.0,
+          "schema": "robot-arm-camera-yaw/1",
+          "source": "reset",
+          "updated": "2026-11-26T09:29:06-0500"
+        }
+      },
+      "home_joints": {
+        "source": "live_config.json",
+        "value": {
+          "elbow_flex": 72.0,
+          "gripper": 38.4,
+          "shoulder_lift": -55.1,
+          "shoulder_pan": 0.1,
+          "wrist_flex": 39.3,
+          "wrist_roll": 22.4
+        }
+      },
+      "wrist_calibration": {
+        "source": "live/wrist_calibration.json",
+        "value": {
+          "calibrated": true,
+          "max_rel_deg": 90.0,
+          "min_rel_deg": -90.0,
+          "model_offset_deg": 0.0,
+          "pan_zero_deg": 0.0,
+          "servo": {
+            "homing_offset": 509,
+            "joint": "wrist_roll",
+            "limits": {
+              "elbow_flex": [
+                -96.68,
+                94.75
+              ],
+              "gripper": [
+                0.0,
+                100.0
+              ],
+              "shoulder_lift": [
+                -107.05,
+                108.64
+              ],
+              "shoulder_pan": [
+                -108.99,
+                121.38
+              ],
+              "wrist_flex": [
+                -104.59,
+                98.79
+              ],
+              "wrist_roll": [
+                -89.98,
+                90.07
+              ]
+            },
+            "ok": true,
+            "old_homing_offset": 509,
+            "path": "/home/pi/.cache/huggingface/lerobot/calibration/robots/so_follower/so-arm-101.json",
+            "range_max": 3072,
+            "range_min": 1024,
+            "raw_before": 2048,
+            "span_deg": 90.0
+          },
+          "updated": "2026-11-26T09:27:48-0500",
+          "zero_deg": 0.0
+        }
+      }
+    }
+  },
+  "ts": "2026-11-30T17:22:08Z",
+  "unverified": [
+    "tool.mount_gap_mm",
+    "tool.parked_tip_mm"
+  ]
+}

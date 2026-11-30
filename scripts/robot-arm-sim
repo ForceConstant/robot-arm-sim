@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Launcher for robot-arm-sim on the BC-250.
+#
+# Defaults come from rig_profile/static.json, never from a literal in this file.
+# The old version exported ROBOT_GRIPPER_ASSETS=.private/gripper-assets (the
+# older mount, gap 141.8 mm / parked tip 96.2 mm) whenever that directory
+# existed, and never set ROBOT_GRIPPER at all - so every `python` run silently
+# rendered the stock tool (fovy 36 deg, f 739 px) against a 552 px metrology
+# lens.  Now the profile is the source, the values are printed, and a rig run
+# that disagrees with it is refused before any code executes.
+set -euo pipefail
+ROOT="$HOME/robot-arm-sim"
+PY311="$(uv python find 3.11)"
+PYTHON311="$PY311" bash "$ROOT/scripts/ensure_venv.sh" >/dev/null
+export MUJOCO_GL=egl
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+
+rig_env_exports() {
+  "$ROOT/.venv/bin/python" "$ROOT/tools/rig_env.py" --export \
+    --keys ROBOT_GRIPPER,ROBOT_GRIPPER_ASSETS,ROBOT_WRIST_CAMERA
+}
+
+# Apply the committed rig for commands that run or measure the arm.  `test`
+# stays hermetic: its modules set their own env with setdefault.
+apply_rig() {
+  local line
+  while IFS= read -r line; do
+    local key="${line%%=*}" value="${line#*=}"
+    if [[ -z "${!key:-}" ]]; then
+      export "$key=$value"
+      printf 'rig: %s=%s (from rig_profile/static.json)\n' "$key" "$value" >&2
+    else
+      printf 'rig: %s=%s (environment override; profile says %s)\n' \
+        "$key" "${!key}" "$value" >&2
+    fi
+  done < <(rig_env_exports)
+}
+
+command="${1:-help}"
+if [[ $# -gt 0 ]]; then shift; fi
+case "$command" in
+  setup)
+    printf 'Ready: %s (Python %s, MuJoCo EGL)\n' "$ROOT" "$($ROOT/.venv/bin/python -c 'import sys; print(sys.version.split()[0])')"
+    ;;
+  test)
+    exec "$ROOT/.venv/bin/python" -m pytest -q "$ROOT/tests" "$@"
+    ;;
+  python)
+    apply_rig
+    exec "$ROOT/.venv/bin/python" "$@"
+    ;;
+  rig)
+    # Resolve the effective static rig against the committed profile and refuse
+    # on any disagreement.  --deep adds the MuJoCo mount-gap measurement.
+    apply_rig
+    exec "$ROOT/.venv/bin/python" "$ROOT/tools/rig_check.py" "$@"
+    ;;
+  help|-h|--help)
+    printf '%s\n' 'Usage: robot-arm-sim {setup|test|python|rig} [extra args]' \
+      '  setup   ensure the Python 3.11 venv and locked dependencies' \
+      '  test    run the project pytest suite with BC-250 EGL configured' \
+      '  python  run a project Python command/script with the committed rig env' \
+      '  rig     resolve the rig against rig_profile/static.json (exit 3 on drift; --deep measures the mount gap)' \
+      '' \
+      'Rig defaults come from rig_profile/static.json.  An exported ROBOT_GRIPPER /' \
+      'ROBOT_GRIPPER_ASSETS overrides the profile and is reported as an override.'
+    ;;
+  *)
+    printf 'Unknown command: %s\n' "$command" >&2
+    exit 2
+    ;;
+esac

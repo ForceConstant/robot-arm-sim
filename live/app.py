@@ -2585,6 +2585,27 @@ class Live:
 
 
 live = Live()
+
+# --- committed rig profile gate (task 32) -----------------------------------
+# The static half of the rig is committed in rig_profile/static.json (schema,
+# values, SHA-256 manifest).  This resolves every entry against it at startup and
+# prints one machine-readable line carrying the static and session classes with
+# source and hash:
+#
+#     RIG_PROFILE {"schema": "robot-arm-rig-header/1", ...}
+#
+# A fallback is still possible (chess_sim/gripper.py defaults to stock) but it is
+# labelled and counts as a mismatch.  Import-time mode is `warn` so an inspector
+# or a test can import this module; the service path below re-checks with
+# `enforce` and refuses to serve.  RIG_GATE=off disables both.
+try:
+    import rig_profile as _rig_profile
+    _RIG_HEADER = _rig_profile.enforce(
+        mode=os.environ.get("RIG_GATE", "warn"), component="live/app.py")
+except Exception as _rig_exc:  # noqa: BLE001 - record, then refuse in __main__
+    _RIG_HEADER = {"ok": False, "refusal": str(_rig_exc)}
+    print(f"rig profile: {_rig_exc}", file=sys.stderr)
+
 app = FastAPI(title="Robot arm live", version="0.1.0", docs_url=None, redoc_url=None)
 
 
@@ -4326,6 +4347,12 @@ def focus_page():
 
 if __name__ == "__main__":
     import uvicorn
+
+    # The service path: refuse rather than serve a rig that disagrees with the
+    # committed profile (the import-time pass above only warns).
+    if os.environ.get("RIG_GATE", "enforce") != "off" and _RIG_HEADER.get("ok") is not True:
+        import rig_profile as _rig_profile
+        _RIG_HEADER = _rig_profile.enforce(mode="enforce", component="live/app.py")
 
     uvicorn.run(app, host="0.0.0.0", port=int(live.config.get("port", 8080)),
                 log_level="info")

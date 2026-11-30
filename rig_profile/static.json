@@ -1,0 +1,263 @@
+{
+  "schema": "robot-arm-rig-profile/1",
+  "name": "bc250-chess-5y-reference",
+  "revision": 1,
+  "created": "2026-11-30T17:16:12Z",
+  "authored_at_git": {
+    "head": "13a3d1b8177cca14d898218851bc9ad016af2798",
+    "branch": "main"
+  },
+  "purpose": "The static half of the chess-arm rig, committed so no process can silently fall back to the stock tool or the older asset mount. live/rig_profile.py resolves each entry and refuses on disagreement.",
+  "capture": {
+    "mode": "wrist_reference_640x480",
+    "width": 640,
+    "height": 480,
+    "camera_source": "reference",
+    "fovy_deg": 47.0,
+    "focal_px": 551.9622,
+    "cx_px": 320.0,
+    "cy_px": 240.0,
+    "distortion_render": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "render_model": "pinhole, zero distortion (tools/stage4_grid_metrology_common.py)",
+    "bench_calibration": {
+      "path": ".private/phase11d/calibration.json",
+      "sha256": "70f6c51893d294fdf1512c896f5f7171694b06fce8c888e6c04b00a788b144f4",
+      "calibration_id": "handeye-2026-11-18T11-block4c",
+      "width": 640,
+      "height": 480,
+      "intrinsics_px": [
+        831.897,
+        833.014,
+        320.0,
+        240.0
+      ],
+      "distortion": [
+        -0.102251,
+        0.685733,
+        0.001112,
+        0.003239,
+        0.0
+      ]
+    },
+    "camera_in_tool": [
+      [
+        -0.819201914,
+        0.170104732,
+        0.547697548,
+        0.063594053
+      ],
+      [
+        -0.122945961,
+        -0.984886562,
+        0.121994884,
+        0.011100006
+      ],
+      [
+        0.560171862,
+        0.032601241,
+        0.827734646,
+        -0.013148702
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "tool": {
+    "gripper": "cad_parallel",
+    "asset_pack": ".private/gripper-assets-5y",
+    "pack_sha256": "d2a11f1d98fb9673c8cf0a3017d695d1ea4f5e1cb6efe26547ec7a3da6076e2e",
+    "pack_bytes": 4686309,
+    "pack_profile_sha256": "5e43a57bd2fa41ae3d754e7dacf07a679016af800cd4524b8ad9da36b65ff222",
+    "pack_name": "NormaCore \u00b7 custom PLA",
+    "source_microversion": "4dca0986f24304c301118aa4",
+    "tip_in_chain_m": 0.11045,
+    "mount_gap_mm": 158.745,
+    "mount_delta_tool_mm": [
+      -150.3039,
+      49.2426,
+      13.5633
+    ],
+    "parked_tip_mm": 84.533,
+    "geometry_source": "measured: one MuJoCo build, stage3 reference_constants arithmetic",
+    "tool_tip_stamp": {
+      "path": "live/tool_tip.json",
+      "sha256": "942187e66f43b463e7e50b64e08dd3d7a2169fc97744ec0092ce19948fd2037f",
+      "pack": "cad_parallel",
+      "ok": true,
+      "asset_root": "/home/brian/robot-arm-sim/.private/gripper-assets-5y"
+    },
+    "tool_frame_table": {
+      "chain_tool_body": "so101:gripper",
+      "tip_site": "gripperframe",
+      "tcp_position_m": [
+        0.0,
+        0.0,
+        -0.11045
+      ],
+      "tip_reach_m": 0.0,
+      "mount_position_m": [
+        0.009462492872,
+        0.023429161181,
+        -0.06257690676747059
+      ],
+      "mount_rotation": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stock_tip_m": 0.104425
+    },
+    "note": "asset_pack_5y is the only pack whose mount matches the Stage 3/4/5 receipts; .private/gripper-assets is the older mount (gap 141.8 mm, parked tip 96.2 mm)"
+  },
+  "board": {
+    "square_m": 0.028,
+    "square_mm": 28.0,
+    "grid": [
+      8,
+      8
+    ],
+    "playing_field_mm": 224.0,
+    "overall_mm": 244.0,
+    "previous_face_mm": 254.0,
+    "border_mm": 10.0,
+    "thickness_mm": 3.2,
+    "layout": "charuco",
+    "layout_kind": "charuco",
+    "layout_offset_mm": 152.0,
+    "board_half_mm": 122.0,
+    "plan_path": "chess_sim/assets/marker_scan_plan_charuco.json",
+    "plan_sha256": "3ad9ca6f063a70809a6f9ed91a467bd2bc4222e811578203be7b082e94080c37",
+    "plan_schema": "robot-arm-marker-scan-plan/1",
+    "marker_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "min_markers": 3,
+    "layout_path": "hardware/current_layout.json",
+    "layout_sha256": "db2537aa0fda235d503355b2b4a9ac93048ec2fb9954e1c246e321845e65bfbb"
+  },
+  "motion": {
+    "control_hz": 30,
+    "position_p": 32,
+    "position_i": 0,
+    "position_d": 32,
+    "servo_limits_path": "live/pi_bridge/app.py (_open_follower)",
+    "take_up_deg": 3.5,
+    "settle_s": 0.6,
+    "settle_deadband_deg": 3.5,
+    "move_tolerance_mm": 3.0,
+    "max_step_mm": 45.0,
+    "speed_scale": 0.3,
+    "max_speed_scale": 0.3,
+    "pose_timeout_s": 12.0
+  },
+  "classes": {
+    "static": [
+      "capture.mode",
+      "capture.camera_source",
+      "capture.fovy_deg",
+      "capture.focal_px",
+      "capture.width",
+      "capture.height",
+      "capture.bench_calibration.intrinsics_px",
+      "capture.bench_calibration.distortion",
+      "capture.camera_in_tool",
+      "tool.gripper",
+      "tool.asset_pack",
+      "tool.pack_sha256",
+      "tool.tip_in_chain_m",
+      "tool.mount_gap_mm",
+      "tool.parked_tip_mm",
+      "board.square_mm",
+      "board.grid",
+      "board.border_mm",
+      "board.plan_sha256",
+      "board.layout_sha256",
+      "motion.position_p",
+      "motion.position_i",
+      "motion.position_d",
+      "motion.take_up_deg",
+      "motion.settle_s",
+      "motion.move_tolerance_mm",
+      "motion.max_step_mm",
+      "motion.speed_scale"
+    ],
+    "session_record_only": {
+      "note": "recorded in the run header, never enforced against the profile",
+      "entries": {
+        "board_pose": [
+          "board_x_m",
+          "board_y_m",
+          "board_z_m",
+          "board_yaw_deg"
+        ],
+        "wrist_roll": [
+          "zero_deg",
+          "window_deg"
+        ],
+        "home_pose": [
+          "home_joints",
+          "recovery_joints"
+        ],
+        "measured_per_run": [
+          "drift_mm",
+          "focus",
+          "exposure",
+          "offsets_mm"
+        ]
+      }
+    }
+  }
+}
