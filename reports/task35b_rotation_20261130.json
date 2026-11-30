@@ -1,0 +1,1184 @@
+{
+  "schema": "task35b-rotation/1",
+  "started": "2026-11-30T17:36:02-0500",
+  "rotation": {
+    "deg": 90,
+    "op": "cv2.ROTATE_90_CLOCKWISE",
+    "mapping": "(u, v) -> (H - 1 - v, u), H = landscape height 480",
+    "source": "live/live_config.json",
+    "applied": "once, to the image and to every overlay point together"
+  },
+  "pairing": {
+    "projection_mount": "the render camera measured from the model (Rig.cit_sim)",
+    "position_gap_mm": 0.0,
+    "angle_gap_deg": 0.0,
+    "previous_film_mount": "CameraMount.from_calibration = camera_in_tool, 80.80 mm / 162.90 deg from the render camera"
+  },
+  "rig": {
+    "fovy_deg": 32.1445,
+    "camera": "wrist_landscape (the C270 raw-frame replica), rotated 90 deg CW",
+    "focal_px": 833.014,
+    "wrist_panel_hw": [
+      480,
+      640
+    ],
+    "oriented_panel_hw": [
+      640,
+      480
+    ],
+    "square_mm": 28.0,
+    "square_half_mm": 14.0,
+    "assert_heights_mm": [
+      120.0,
+      60.0,
+      10.0
+    ],
+    "mount_gap_vs_calibration": {
+      "position_mm": 80.8,
+      "angle_deg": 162.9
+    }
+  },
+  "assertions": {
+    "120.0": {
+      "z_mm": 120.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.74,
+      "pairing_reproj_max_px": 1.18,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.2,
+          125.4
+        ]
+      },
+      "a1_quad_centre": [
+        236.6,
+        124.9
+      ],
+      "a1_marker19_centre_offset_px": 0.79,
+      "a1_quad_diag_px": 158.7,
+      "a2_quad_w_px": 111.45,
+      "a2_quad_h_px": 112.98,
+      "a2_ratio": 0.9865,
+      "a2_marker19_ratio": 0.985,
+      "a2_ratio_delta_vs_marker19": 0.0015,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.3,
+        126.1
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.6,
+        -269.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.63,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.03,
+        -14.01
+      ],
+      "aim_physical_error_mm": 0.22,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    "60.0": {
+      "z_mm": 60.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        15,
+        18,
+        19,
+        21
+      ],
+      "pairing_reproj_mean_px": 1.05,
+      "pairing_reproj_max_px": 6.4,
+      "pairing_reproj_n": 20,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.7,
+          210.4
+        ]
+      },
+      "a1_quad_centre": [
+        236.0,
+        209.4
+      ],
+      "a1_marker19_centre_offset_px": 1.18,
+      "a1_quad_diag_px": 202.55,
+      "a2_quad_w_px": 138.27,
+      "a2_quad_h_px": 148.01,
+      "a2_ratio": 0.9342,
+      "a2_marker19_ratio": 0.9331,
+      "a2_ratio_delta_vs_marker19": 0.0011,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.8,
+        212.1
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.1,
+        -183.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.07,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        13.98,
+        -14.02
+      ],
+      "aim_physical_error_mm": 0.21,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    "10.0": {
+      "z_mm": 10.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        19
+      ],
+      "pairing_reproj_mean_px": 0.77,
+      "pairing_reproj_max_px": 0.89,
+      "pairing_reproj_n": 4,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.0,
+          349.9
+        ]
+      },
+      "a1_quad_centre": [
+        235.5,
+        347.8
+      ],
+      "a1_marker19_centre_offset_px": 2.15,
+      "a1_quad_diag_px": 269.67,
+      "a2_quad_w_px": 174.87,
+      "a2_quad_h_px": 205.29,
+      "a2_ratio": 0.8518,
+      "a2_marker19_ratio": 0.8502,
+      "a2_ratio_delta_vs_marker19": 0.0017,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.0,
+        352.7
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        0.3,
+        -43.1
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.28,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers_one",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        13.98,
+        -13.99
+      ],
+      "aim_physical_error_mm": 0.15,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    }
+  },
+  "ladder": [
+    {
+      "z_mm": 120.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.74,
+      "pairing_reproj_max_px": 1.18,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.2,
+          125.4
+        ]
+      },
+      "a1_quad_centre": [
+        236.6,
+        124.9
+      ],
+      "a1_marker19_centre_offset_px": 0.79,
+      "a1_quad_diag_px": 158.7,
+      "a2_quad_w_px": 111.45,
+      "a2_quad_h_px": 112.98,
+      "a2_ratio": 0.9865,
+      "a2_marker19_ratio": 0.985,
+      "a2_ratio_delta_vs_marker19": 0.0015,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.3,
+        126.1
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.6,
+        -269.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.63,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.03,
+        -14.01
+      ],
+      "aim_physical_error_mm": 0.22,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 110.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.75,
+      "pairing_reproj_max_px": 1.17,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.1,
+          134.1
+        ]
+      },
+      "a1_quad_centre": [
+        236.7,
+        133.7
+      ],
+      "a1_marker19_centre_offset_px": 0.58,
+      "a1_quad_diag_px": 163.29,
+      "a2_quad_w_px": 114.27,
+      "a2_quad_h_px": 116.64,
+      "a2_ratio": 0.9796,
+      "a2_marker19_ratio": 0.9776,
+      "a2_ratio_delta_vs_marker19": 0.002,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.3,
+        135.0
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.6,
+        -260.8
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.55,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.03,
+        -14.01
+      ],
+      "aim_physical_error_mm": 0.21,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 100.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.72,
+      "pairing_reproj_max_px": 1.1,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.1,
+          147.6
+        ]
+      },
+      "a1_quad_centre": [
+        236.7,
+        147.1
+      ],
+      "a1_marker19_centre_offset_px": 0.64,
+      "a1_quad_diag_px": 170.23,
+      "a2_quad_w_px": 118.62,
+      "a2_quad_h_px": 122.09,
+      "a2_ratio": 0.9716,
+      "a2_marker19_ratio": 0.9677,
+      "a2_ratio_delta_vs_marker19": 0.0039,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.2,
+        148.6
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.5,
+        -247.2
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.48,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.0,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.19,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 90.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.91,
+      "pairing_reproj_max_px": 5.15,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.0,
+          160.3
+        ]
+      },
+      "a1_quad_centre": [
+        236.5,
+        159.7
+      ],
+      "a1_marker19_centre_offset_px": 0.76,
+      "a1_quad_diag_px": 177.14,
+      "a2_quad_w_px": 122.95,
+      "a2_quad_h_px": 127.53,
+      "a2_ratio": 0.964,
+      "a2_marker19_ratio": 0.9637,
+      "a2_ratio_delta_vs_marker19": 0.0003,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.1,
+        161.6
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.4,
+        -234.2
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.42,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.01,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.24,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 80.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "pairing_reproj_mean_px": 0.92,
+      "pairing_reproj_max_px": 4.16,
+      "pairing_reproj_n": 28,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          237.0,
+          175.2
+        ]
+      },
+      "a1_quad_centre": [
+        236.4,
+        174.2
+      ],
+      "a1_marker19_centre_offset_px": 1.15,
+      "a1_quad_diag_px": 184.71,
+      "a2_quad_w_px": 127.59,
+      "a2_quad_h_px": 133.56,
+      "a2_ratio": 0.9553,
+      "a2_marker19_ratio": 0.9516,
+      "a2_ratio_delta_vs_marker19": 0.0037,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        237.1,
+        176.3
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.3,
+        -219.5
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.33,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.04,
+        -13.98
+      ],
+      "aim_physical_error_mm": 0.27,
+      "a2_pass": true,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 70.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        17,
+        18,
+        19,
+        21
+      ],
+      "pairing_reproj_mean_px": 1.0,
+      "pairing_reproj_max_px": 6.39,
+      "pairing_reproj_n": 20,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.6,
+          191.5
+        ]
+      },
+      "a1_quad_centre": [
+        236.1,
+        190.7
+      ],
+      "a1_marker19_centre_offset_px": 0.97,
+      "a1_quad_diag_px": 193.13,
+      "a2_quad_w_px": 132.68,
+      "a2_quad_h_px": 140.34,
+      "a2_ratio": 0.9454,
+      "a2_marker19_ratio": 0.9432,
+      "a2_ratio_delta_vs_marker19": 0.0023,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.9,
+        193.0
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.2,
+        -202.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.22,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.04,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.29,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 60.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        15,
+        18,
+        19,
+        21
+      ],
+      "pairing_reproj_mean_px": 1.05,
+      "pairing_reproj_max_px": 6.4,
+      "pairing_reproj_n": 20,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.7,
+          210.4
+        ]
+      },
+      "a1_quad_centre": [
+        236.0,
+        209.4
+      ],
+      "a1_marker19_centre_offset_px": 1.18,
+      "a1_quad_diag_px": 202.55,
+      "a2_quad_w_px": 138.27,
+      "a2_quad_h_px": 148.01,
+      "a2_ratio": 0.9342,
+      "a2_marker19_ratio": 0.9331,
+      "a2_ratio_delta_vs_marker19": 0.0011,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.8,
+        212.1
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.1,
+        -183.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 1.07,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        13.98,
+        -14.02
+      ],
+      "aim_physical_error_mm": 0.21,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 50.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        13,
+        18,
+        19,
+        21
+      ],
+      "pairing_reproj_mean_px": 1.31,
+      "pairing_reproj_max_px": 8.26,
+      "pairing_reproj_n": 16,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.6,
+          231.1
+        ]
+      },
+      "a1_quad_centre": [
+        235.9,
+        230.0
+      ],
+      "a1_marker19_centre_offset_px": 1.32,
+      "a1_quad_diag_px": 213.26,
+      "a2_quad_w_px": 144.56,
+      "a2_quad_h_px": 156.8,
+      "a2_ratio": 0.9219,
+      "a2_marker19_ratio": 0.9208,
+      "a2_ratio_delta_vs_marker19": 0.0011,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.7,
+        233.2
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        1.0,
+        -162.6
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.96,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.03,
+        -13.99
+      ],
+      "aim_physical_error_mm": 0.35,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 40.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        18,
+        19
+      ],
+      "pairing_reproj_mean_px": 0.82,
+      "pairing_reproj_max_px": 1.11,
+      "pairing_reproj_n": 8,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.5,
+          256.3
+        ]
+      },
+      "a1_quad_centre": [
+        235.9,
+        254.9
+      ],
+      "a1_marker19_centre_offset_px": 1.51,
+      "a1_quad_diag_px": 224.94,
+      "a2_quad_w_px": 151.13,
+      "a2_quad_h_px": 166.61,
+      "a2_ratio": 0.9071,
+      "a2_marker19_ratio": 0.9045,
+      "a2_ratio_delta_vs_marker19": 0.0026,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.5,
+        258.0
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        0.8,
+        -137.8
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.82,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.03,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.15,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 30.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        18,
+        19
+      ],
+      "pairing_reproj_mean_px": 0.73,
+      "pairing_reproj_max_px": 0.96,
+      "pairing_reproj_n": 8,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.3,
+          283.5
+        ]
+      },
+      "a1_quad_centre": [
+        235.9,
+        282.0
+      ],
+      "a1_marker19_centre_offset_px": 1.53,
+      "a1_quad_diag_px": 238.11,
+      "a2_quad_w_px": 158.39,
+      "a2_quad_h_px": 177.78,
+      "a2_ratio": 0.8909,
+      "a2_marker19_ratio": 0.8925,
+      "a2_ratio_delta_vs_marker19": -0.0016,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.4,
+        285.8
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        0.6,
+        -110.0
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.64,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        13.97,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.1,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 20.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        18,
+        19
+      ],
+      "pairing_reproj_mean_px": 0.75,
+      "pairing_reproj_max_px": 1.08,
+      "pairing_reproj_n": 8,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.2,
+          314.7
+        ]
+      },
+      "a1_quad_centre": [
+        235.6,
+        312.8
+      ],
+      "a1_marker19_centre_offset_px": 1.95,
+      "a1_quad_diag_px": 252.84,
+      "a2_quad_w_px": 166.24,
+      "a2_quad_h_px": 190.51,
+      "a2_ratio": 0.8726,
+      "a2_marker19_ratio": 0.8736,
+      "a2_ratio_delta_vs_marker19": -0.001,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.2,
+        317.0
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        0.5,
+        -78.7
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.49,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        14.02,
+        -14.0
+      ],
+      "aim_physical_error_mm": 0.11,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    },
+    {
+      "z_mm": 10.0,
+      "wrist_panel_hw": [
+        480,
+        640
+      ],
+      "oriented_panel_hw": [
+        640,
+        480
+      ],
+      "oriented_ratio_wh": 0.75,
+      "detected_ids": [
+        19
+      ],
+      "pairing_reproj_mean_px": 0.77,
+      "pairing_reproj_max_px": 0.89,
+      "pairing_reproj_n": 4,
+      "a1_marker19_inside": true,
+      "a1_inside_ids": [
+        19
+      ],
+      "a1_inside_centres": {
+        "19": [
+          236.0,
+          349.9
+        ]
+      },
+      "a1_quad_centre": [
+        235.5,
+        347.8
+      ],
+      "a1_marker19_centre_offset_px": 2.15,
+      "a1_quad_diag_px": 269.67,
+      "a2_quad_w_px": 174.87,
+      "a2_quad_h_px": 205.29,
+      "a2_ratio": 0.8518,
+      "a2_marker19_ratio": 0.8502,
+      "a2_ratio_delta_vs_marker19": 0.0017,
+      "a3_jaw_left_px": 19754,
+      "a3_jaw_right_px": 0,
+      "a4_aim_px": [
+        236.0,
+        352.7
+      ],
+      "a4_tip_px": [
+        235.7,
+        395.8
+      ],
+      "a4_aim_minus_tip": [
+        0.3,
+        -43.1
+      ],
+      "a4_axis": "y",
+      "a4_perp_px": 0.28,
+      "a5_panel": [
+        480,
+        640
+      ],
+      "a5_panel_ratio_wh": 0.75,
+      "frame_source": "markers_one",
+      "frame_age_s": 0.0,
+      "aim_board_mm": [
+        13.98,
+        -13.99
+      ],
+      "aim_physical_error_mm": 0.15,
+      "a2_pass": false,
+      "a3_pass": false,
+      "a4_pass": true,
+      "a1_pass": true,
+      "a5_pass": true
+    }
+  ],
+  "all_assertions_pass": false,
+  "home": {
+    "detected_ids": []
+  },
+  "gif": null
+}
