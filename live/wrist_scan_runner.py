@@ -23,6 +23,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 
+from chess_sim import rig
 from chess_sim.charuco_face import CharucoLayout
 from chess_sim.config import WRIST_ROLL_ZERO_SIM_DEG
 from chess_sim.fiducials import MarkerLayout
@@ -85,7 +86,7 @@ def load_config(config_path: str | Path = CONFIG_PATH) -> dict:
 
 def layout_for(config: Mapping[str, Any]) -> MarkerLayout | CharucoLayout:
     """The board's fiducial layout, chosen the way the live app chooses it."""
-    square_mm = float(config.get("square_m", 0.028)) * 1000.0
+    square_mm = float(config.get("square_m", rig.square_m())) * 1000.0
     if str(config.get("layout_kind", "mat")) == "charuco":
         return CharucoLayout(square_mm=square_mm)
     return MarkerLayout(offset_mm=float(config["layout_offset_mm"]))
@@ -106,7 +107,7 @@ def load_inputs(config_path: str | Path = CONFIG_PATH,
         calibration=calibration,
         poses=tuple(load_plan(plan_path)),
         model=PerceptionModel.load(model_path),
-        square=float(config.get("square_m", 0.028)),
+        square=float(config.get("square_m", rig.square_m())),
         board_z=float(config["board_z_m"]),
         marker_z=float(config.get("marker_z_m", config["board_z_m"])),
         layout=layout_for(config),

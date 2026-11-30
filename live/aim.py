@@ -58,7 +58,7 @@ TIP_GRIPPER_M = np.array([0.0, 0.0, -0.1106])
 GL_TO_CV = np.diag([1.0, -1.0, -1.0])
 
 #: Board half-size used to decide whether an aim lands on the board.
-DEFAULT_BOARD_HALF_MM = 122.0
+DEFAULT_BOARD_HALF_MM = __import__("chess_sim.rig", fromlist=["x"]).board_half_mm()
 #: Below this |axis . normal| the ray grazes the plane and the intersection is
 #: not worth reporting (0.12 ~= 7 deg).
 MIN_RAY_COS = 0.12

@@ -2,9 +2,9 @@
   "schema": "robot-arm-rig-profile/1",
   "name": "bc250-chess-5y-reference",
   "revision": 1,
-  "created": "2026-11-30T17:16:12Z",
+  "created": "2026-11-30T17:36:36Z",
   "authored_at_git": {
-    "head": "13a3d1b8177cca14d898218851bc9ad016af2798",
+    "head": "b869649323ca26a1894edf36ae44b06fec0de50f",
     "branch": "main"
   },
   "purpose": "The static half of the chess-arm rig, committed so no process can silently fall back to the stock tool or the older asset mount. live/rig_profile.py resolves each entry and refuses on disagreement.",
@@ -25,6 +25,7 @@
       0.0
     ],
     "render_model": "pinhole, zero distortion (tools/stage4_grid_metrology_common.py)",
+    "comparison_fovy_deg": 35.6995,
     "bench_calibration": {
       "path": ".private/phase11d/calibration.json",
       "sha256": "70f6c51893d294fdf1512c896f5f7171694b06fce8c888e6c04b00a788b144f4",
@@ -43,7 +44,8 @@
         0.001112,
         0.003239,
         0.0
-      ]
+      ],
+      "fovy_model_deg": 32.1445
     },
     "camera_in_tool": [
       [

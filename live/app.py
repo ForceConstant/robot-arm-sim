@@ -52,6 +52,7 @@ from chess_sim.marker_scan import (MarkerLayout, MarkerScanPlan, PoseCoverage,
                                    board_offset, load_plan, marker_corners_world)
 from chess_sim.product import current_layout
 from chess_sim.wrist_calibration import WristCalibration
+from chess_sim import rig as _rig
 from chess_sim.wrist_scan import load_plan as load_wrist_poses
 
 
@@ -115,11 +116,13 @@ DEFAULTS = {
     "token_file": "live/bridge_token.txt",
     "calibration": ".private/phase11d/calibration.json",
     "plan": "chess_sim/assets/marker_scan_plan.json",
-    "board_half_mm": 122.0,
-    "square_m": 0.028,
+    # Board geometry defaults come from the committed rig profile (#25), not
+    # from a literal that can drift from chess_sim.BoardConfig.
+    "board_half_mm": _rig.board_half_mm(),
+    "square_m": _rig.square_m(),
     "board_z_m": 0.4337,
     "marker_z_m": 0.43056,
-    "layout_offset_mm": 152.0,
+    "layout_offset_mm": _rig.layout_offset_mm(),
     # "mat" = the four border tags, "charuco" = the printed calibration face.
     "layout_kind": "mat",
     # Target overlay on the camera view: the P1 perception path (printed-face
@@ -1938,7 +1941,7 @@ class Live:
             raise BridgeError("aim_point needs x_mm and y_mm")
         tolerance = float(body.get("tolerance_mm", 5.0))
         iterations = max(1, min(6, int(body.get("iterations", 4))))
-        step_cap = float(body.get("max_step_mm", 45.0))
+        step_cap = float(body.get("max_step_mm", _rig.motion("max_step_mm")))
         dry = bool(body.get("dry_run"))
         # Wrist roll does not move the aim — the jaw origin and the tip both sit
         # on the rolled axis (tip-center.md §1) — so holding roll is a preference.
@@ -2783,6 +2786,9 @@ def metrics():
     lap = cv2.Laplacian(gray, cv2.CV_64F)
     detections = fiducials.detect_markers(oriented)
     markers = []
+    # NOT routed: 690 is a legacy overlay scale guess, 138 px from the
+    # committed 552.0 px render focal. Routing it would move pixels; #29 must
+    # decide between the guess and the profile (finding F-07).
     focal = float(live.config.get("assumed_focal_px", 690.0))
     for detection in detections:
         edges = [float(np.linalg.norm(detection.corners[i] - detection.corners[(i + 1) % 4]))

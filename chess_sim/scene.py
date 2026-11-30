@@ -15,7 +15,7 @@ import chess
 import mujoco
 import numpy as np
 
-from . import assets, gripper, tool_reference
+from . import assets, gripper, rig, tool_reference
 from .assets import (ASSET_DIR, DEFAULT_SET, SET_COUNTS, PieceGeometry, piece_asset_name,
                      piece_geometry, piece_obj_path, piece_texture_path, piece_tint)
 from . import fiducials
@@ -82,15 +82,15 @@ WRIST_CAMERA_MEASURED = CameraMountMeasured(
     pos=(0.067656, -0.002916, -0.010885),
     xyaxes=(-0.845366, 0.155227, 0.511136,
             -0.218268, -0.973702, -0.065290),
-    fovy=32.1445)
+    fovy=rig.fovy_model_deg())
 
 # Wrist camera source.  "reference" is the accepted B5 arrangement frozen at
 # 37e7232 (tool_reference.py maps its tool_mount frame into the gripper body);
 # "4c" is the calibrated bench mount solved on the old tool.  Both stay
 # available; the active choice is printed at import and reported by /api/status.
-CAMERA_SOURCE = os.environ.get("ROBOT_WRIST_CAMERA", "reference")
-if CAMERA_SOURCE not in ("reference", "4c"):
-    raise ValueError("ROBOT_WRIST_CAMERA must be 'reference' or '4c'")
+# Which mount compiles: resolved through chess_sim.rig, which reads the
+# committed profile and labels an env override instead of inventing one.
+CAMERA_SOURCE = rig.camera_source()["value"]
 
 # Measured 2026-11-19: the render FOV that reproduces the real C270's image
 # scale from the same joint vector.  Sweeping fovy with the lens pose untouched
@@ -98,7 +98,7 @@ if CAMERA_SOURCE not in ("reference", "4c"):
 # the IRL frame (receipt: reports/sim_vs_irl_fovfit.json); the old 42.0283 deg
 # portrait value rendered the same markers 13% too large.  Portrait 480x640 is
 # the render orientation that matches the sensor (mounted 90 deg to the model).
-WRIST_REFERENCE_FOVY_DEG = float(os.environ.get("ROBOT_WRIST_FOVY", "47.0"))
+WRIST_REFERENCE_FOVY_DEG = rig.fovy_reference_deg()
 
 # Vertical FOV for the landscape *comparison* camera only.
 #
@@ -111,7 +111,7 @@ WRIST_REFERENCE_FOVY_DEG = float(os.environ.get("ROBOT_WRIST_FOVY", "47.0"))
 # This is a comparison-render scale correction, not a lens property: `fovy_deg()`
 # still derives the true lens value from fy for product receipts, and the
 # perception camera (`wrist`) is untouched.
-WRIST_COMPARISON_FOVY_DEG = 35.6995
+WRIST_COMPARISON_FOVY_DEG = rig.comparison_fovy_deg()
 
 def wrist_camera_fovy() -> float:
     """The fovy the built model will actually carry for the wrist camera.

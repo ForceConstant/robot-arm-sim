@@ -23,6 +23,8 @@ import chess
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import rig
+
 START_FEN = chess.STARTING_BOARD_FEN
 FILES = "abcdefgh"
 
@@ -129,9 +131,9 @@ class BoardConfig(Config):
     side nearest the arm is the side the arm plays: black.
     """
 
-    square: float = 0.028          # square edge (mini set: SO-101 reach is ~33 cm)
-    border: float = 0.010          # printed border band; matches the 244 mm ChArUco print (2026-11-20)
-    thickness: float = 0.0032      # measured printed board slab (Brian, 2026-11-02)
+    square: float = rig.square_m()  # square edge, committed profile board.square_m
+    border: float = rig.border_m()  # printed border band, committed profile
+    thickness: float = rig.thickness_m()  # managed printed board slab
     mat: float = 0.0               # printed fiducial mat under the slab (Phase 9)
     marker_plane: str = "mat"      # where the markers print: "mat" or "board"
     # "charuco" prints the ArUco ChArUco face into the surface itself (ids

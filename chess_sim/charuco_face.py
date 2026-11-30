@@ -18,9 +18,12 @@ import os
 import cv2
 import numpy as np
 
+from . import rig
+
 DICTIONARY = cv2.aruco.DICT_4X4_50
 FIRST_ID = 5              # never collides with the mat tags 0..3 or centre tag 4
-MARKER_RATIO = 20.0 / 28.0
+MARKER_MM = 20.0                  # printed marker edge (244 mm ChArUco print)
+MARKER_RATIO = MARKER_MM / rig.square_mm()
 MODULES = 6
 FILES = "abcdefgh"
 
@@ -50,9 +53,11 @@ def square_of(marker_id: int) -> tuple[int, int] | None:
     return None
 
 
-def corners_mm(marker_id: int, square_mm: float = 28.0,
-               marker_mm: float = 28.0 * MARKER_RATIO):
+def corners_mm(marker_id: int, square_mm: float | None = None,
+               marker_mm: float | None = None):
     """Four marker corners in board-frame millimetres, top-left first."""
+    square_mm = rig.square_mm() if square_mm is None else square_mm
+    marker_mm = square_mm * MARKER_RATIO if marker_mm is None else marker_mm
     square = square_of(marker_id)
     if square is None:
         raise ValueError(f"marker {marker_id} is not on the ChArUco face")
@@ -72,7 +77,9 @@ class CharucoLayout:
     need.
     """
 
-    def __init__(self, square_mm: float = 28.0, marker_mm: float | None = None) -> None:
+    def __init__(self, square_mm: float | None = None,
+                 marker_mm: float | None = None) -> None:
+        square_mm = rig.square_mm() if square_mm is None else square_mm
         self.square_mm = float(square_mm)
         self.size_mm = float(marker_mm or square_mm * MARKER_RATIO)
 

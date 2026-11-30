@@ -1,0 +1,78 @@
+{
+  "pose": {
+    "above_mm": 60.0,
+    "ik_target_m": [
+      -0.012575358,
+      -0.004806532,
+      0.574028737
+    ],
+    "joints_rad": [
+      -0.075608115825,
+      -0.471007047071,
+      0.140717572898,
+      1.67184945911,
+      0.0
+    ],
+    "site_m": [
+      -0.012601281,
+      -0.004462725,
+      0.57362539
+    ],
+    "square": "e4",
+    "tip_above_board_mm": 59.5967,
+    "tip_m": [
+      -0.014025923,
+      0.014343806,
+      0.492796653
+    ],
+    "tip_xy_vs_square_mm": [
+      -0.0259,
+      0.3438
+    ]
+  },
+  "pose_reused": true,
+  "rig": {
+    "canonical_sha256": "a6d300925700e01891cd6cd8e47ba6958159138383f669a17ba8cfc8ea9ed9c8",
+    "file_sha256": "86b10b819edce86eb8fadcd0c361a2d65cd1b2e58c5c647638fb4639be3ec199",
+    "manifest_canonical_sha256": "a6d300925700e01891cd6cd8e47ba6958159138383f669a17ba8cfc8ea9ed9c8",
+    "profile_id": "bc250-chess-5y-reference",
+    "revision": 1
+  },
+  "size": [
+    640,
+    480
+  ],
+  "tag": "after",
+  "views": {
+    "external": {
+      "bytes": 173414,
+      "path": "reports/task25_view_after/external.png",
+      "sha256": "169c04f7a066b6006492083720bb545fe7f350b8f28ad6f2075560d88c1bae3b",
+      "shape": [
+        480,
+        640,
+        3
+      ]
+    },
+    "orbit": {
+      "bytes": 188001,
+      "path": "reports/task25_view_after/orbit.png",
+      "sha256": "f8b1f07ad1ebd737b03359b84a47c171f9a083507d9747c843bc7e40c6c5a205",
+      "shape": [
+        480,
+        640,
+        3
+      ]
+    },
+    "wrist": {
+      "bytes": 74429,
+      "path": "reports/task25_view_after/wrist.png",
+      "sha256": "1a8136ebadc55fbdfa52438c4bdb8dab4d3d295633dc638854689c6d62dae869",
+      "shape": [
+        480,
+        640,
+        3
+      ]
+    }
+  }
+}

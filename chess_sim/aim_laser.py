@@ -19,6 +19,7 @@ import numpy as np
 
 import mujoco
 
+from . import rig
 from .config import BoardConfig
 from .scene import ARM_PREFIX
 
@@ -121,4 +122,4 @@ def update(model: mujoco.MjModel, data: mujoco.MjData, *,
 
 def board_side(board_z: float) -> float:
     """Board width in metres (procedural 8x8 board, square 28 mm + 10 mm border)."""
-    return 8 * 0.028 + 2 * 0.010
+    return 8 * rig.square_m() + 2 * rig.border_m()

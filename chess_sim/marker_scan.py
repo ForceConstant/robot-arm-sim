@@ -25,6 +25,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import json
+
+from . import rig
 import math
 from pathlib import Path
 
@@ -79,7 +81,7 @@ class PoseCoverage:
 class MarkerScanPlan:
     poses: tuple[PoseCoverage, ...]
     min_views: int = 2
-    layout_offset_mm: float = 152.0
+    layout_offset_mm: float = rig.layout_offset_mm()
     note: str = ""
     # Per-marker fallback pose, keyed by marker id: {"name", "joints", "edge_px"}.
     recovery: dict[int, dict] = field(default_factory=dict)
@@ -266,11 +268,13 @@ def select_poses(candidates: list[PoseCoverage], *,
 def plan_from_observations(entries: list[tuple[str, tuple[float, ...],
                                                dict[int, MarkerObservation]]], *,
                            min_views: int = 2,
-                           layout_offset_mm: float = 152.0,
+                           layout_offset_mm: float | None = None,
                            positions: dict[str, tuple[float, float, float]] | None = None,
                            min_separation_m: float = 0.025,
                            marker_ids: tuple[int, ...] | None = None) -> MarkerScanPlan:
     """Build a plan from already-scored poses (the offline tool's output)."""
+    if layout_offset_mm is None:
+        layout_offset_mm = rig.layout_offset_mm()
     positions = positions or {}
     expected = tuple(marker_ids) if marker_ids else MARKER_IDS
     coverages = [
@@ -382,7 +386,8 @@ def load_plan(path: str | Path) -> MarkerScanPlan:
     recovery = {int(key): value
                 for key, value in (data.get("recovery") or {}).items()}
     return MarkerScanPlan(poses=tuple(poses), min_views=int(data.get("min_views", 2)),
-                          layout_offset_mm=float(data.get("layout_offset_mm", 152.0)),
+                          layout_offset_mm=float(data.get("layout_offset_mm",
+                                                      rig.layout_offset_mm())),
                           note=str(data.get("note", "")), recovery=recovery,
                           marker_ids=(tuple(int(v) for v in data["marker_ids"])
                                       if data.get("marker_ids") else None))

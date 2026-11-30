@@ -30,7 +30,7 @@ from scipy.spatial.transform import Rotation
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex",
           "wrist_flex", "wrist_roll", "gripper")
 ARM_JOINTS = JOINTS[:5]
-SQUARE_MM = 28.0
+SQUARE_MM = __import__("chess_sim.rig", fromlist=["x"]).square_mm()
 FILES = "abcdefgh"
 # Rotational error is folded into the position residual with this length, so a
 # 1 radian error costs about 250 mm and the two terms stay comparable.

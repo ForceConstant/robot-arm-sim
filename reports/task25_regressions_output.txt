@@ -1,0 +1,53 @@
+wrist camera: reference, tool cad_parallel, resolved fovy 47.0000 deg (B5 reference 37e7232, measured vs IRL 95.8 px)
+rig bc250-chess-5y-reference sha a6d300925700e018
+
+==============================================================================
+R1 rendered mount swapped to 4c: INTENDED FAILURE
+==============================================================================
+Traceback (most recent call last):
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 51, in _fail
+    fn()
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 67, in r1_mount_4c
+    assert got[i] == ref[i], (
+           ^^^^^^^^^^^^^^^^
+AssertionError: compiled 4c mount is 93.21 mm from the declared reference mount (x 67.656/0.415  y -2.916/60.343  z -10.885/-23.740)
+
+==============================================================================
+R2 47 deg restored against measured optics: INTENDED FAILURE
+==============================================================================
+Traceback (most recent call last):
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 51, in _fail
+    fn()
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 78, in r2_fovy_47
+    assert worst <= 1.0, (
+           ^^^^^^^^^^^^
+AssertionError: worst off-axis projection error 98.37 px (47 deg f=551.96 px vs compiled f=833.01 px)
+
+==============================================================================
+R3 printed face rotated 180 deg: INTENDED FAILURE
+==============================================================================
+Traceback (most recent call last):
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 51, in _fail
+    fn()
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 87, in r3_face_180
+    assert FACE.CF.square_of(ident) == (col, rank), \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: marker 5: face says (6, 7), layout says (1, 0)
+
+==============================================================================
+R4 chain/site transform dropped: INTENDED FAILURE
+==============================================================================
+Traceback (most recent call last):
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 51, in _fail
+    fn()
+  File "/home/brian/robot-arm-sim/tools/task25_regressions.py", line 96, in r4_drop_site_transform
+    assert a == b
+           ^^^^^^
+AssertionError
+
+==============================================================================
+R5 incompatible camera mode: INTENDED FAILURE
+==============================================================================
+ValueError: ROBOT_WRIST_CAMERA must be one of ('reference', '4c'), got '4X'
+
+5/5 injectures failed as intended

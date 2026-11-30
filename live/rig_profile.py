@@ -414,13 +414,22 @@ _GAIN_RE = re.compile(r"position_([pid])_coefficient\s*=\s*(-?\d+)")
 
 
 def _max_step_mm() -> float | None:
+    """The /move step cap the service will actually apply.
+
+    #25 routed the handler's default through ``chess_sim.rig``, so there is no
+    longer a literal to scrape.  The cap cannot then disagree with the profile
+    by construction; this scan keeps that true by asserting the handler still
+    asks the resolver, and still picks up a literal if one is reintroduced.
+    """
     import re
     path = ROOT / "live" / "app.py"
-    if path.exists():
-        m = re.search(r'max_step_mm"\s*,\s*([0-9.]+)', path.read_text())
-        if m:
-            return float(m.group(1))
-    return None
+    if not path.exists():
+        return None
+    text = path.read_text()
+    if '_rig.motion("max_step_mm")' in text:
+        return float(load_profile()[0]["motion"]["max_step_mm"])
+    m = re.search(r'max_step_mm"\s*,\s*([0-9.]+)', text)
+    return float(m.group(1)) if m else None
 
 
 def _servo_gains() -> dict:

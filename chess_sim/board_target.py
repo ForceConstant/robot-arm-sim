@@ -21,11 +21,11 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
-from chess_sim import fiducials
+from chess_sim import fiducials, rig
 from chess_sim.charuco_face import CharucoLayout
 from chess_sim.projection import FLIP, pnp_tool_frame
 
-SQUARE_MM = 28.0
+SQUARE_MM = rig.square_mm()   # committed profile board.square_mm
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex",
           "wrist_flex", "wrist_roll", "gripper")
 

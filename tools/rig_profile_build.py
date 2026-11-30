@@ -179,6 +179,10 @@ def build(deep: bool) -> dict:
             "cy_px": 240.0,
             "distortion_render": [0.0, 0.0, 0.0, 0.0, 0.0],
             "render_model": "pinhole, zero distortion (tools/stage4_grid_metrology_common.py)",
+            # The two derived fovys scenes compile with, declared so no module
+            # keeps its own copy (#25): the calibrated 32.1445 deg mount lens and
+            # the 35.6995 deg landscape comparison scale correction.
+            "comparison_fovy_deg": 35.6995,
             "bench_calibration": {
                 "path": _rel(cal_path),
                 "sha256": sha256_file(cal_path),
@@ -187,6 +191,9 @@ def build(deep: bool) -> dict:
                 "height": cal.get("height"),
                 "intrinsics_px": cal.get("intrinsics"),
                 "distortion": cal.get("distortion"),
+                # 2*atan(240 / fy) rounded to the value scene.py compiled with;
+                # chess_sim.rig cross-checks it against the intrinsics.
+                "fovy_model_deg": 32.1445,
             },
             "camera_in_tool": cal.get("camera_in_tool"),
         },

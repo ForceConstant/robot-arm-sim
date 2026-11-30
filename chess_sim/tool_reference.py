@@ -41,6 +41,8 @@ import math
 
 import numpy as np
 
+from . import rig
+
 # --- verbatim from reports/b5_reference_config.json ----------------------
 MOUNT_FACE_OFFSET_MM = 13.25
 TIP_PLANE_Z_MM = -110.6
@@ -103,8 +105,9 @@ CAMERA = {
                  [-1.0, 0.0, 0.0],
                  [0.0, -0.4944839849556766, 0.8691867397874603]],
     "roll_deg": 180.0,
-    "intrinsics": {"fx": 831.897, "fy": 833.014, "cx": 320.0, "cy": 240.0,
-                   "width": 640, "height": 480},
+    "intrinsics": dict(zip(("fx", "fy", "cx", "cy"), rig.bench_intrinsics()),
+                       **{"width": rig.render_size()[0],
+                          "height": rig.render_size()[1]}),
     "calibrated_pose": {
         "position_mm": [67.656, -2.916, -10.885],
         "rotation": [[-0.845366, -0.218268, 0.48756],
@@ -114,7 +117,8 @@ CAMERA = {
     },
 }
 
-ASPECT = {"width": 640, "height": 480, "orientation": "landscape",
+ASPECT = {"width": rig.render_size()[0], "height": rig.render_size()[1],
+          "orientation": "landscape",
           "fovy_from": "fy", "roll_deg": 180.0,
           "fov_y_deg": 32.14448310040661, "fov_x_deg": 42.0797756766466}
 

@@ -12,13 +12,14 @@ import os
 from pathlib import Path
 import numpy as np
 
+from . import rig
 from .config import Config
 
-KIND = os.environ.get('ROBOT_GRIPPER', 'stock')
-if KIND not in ('stock', 'cad_parallel'):
-    raise ValueError('ROBOT_GRIPPER must be stock or cad_parallel')
+# Resolved through chess_sim.rig: the profile selects the tool, and an
+# unset env is reported as the labelled stock fallback, not a silent one.
+KIND = rig.gripper_kind()['value']
 CUSTOM = KIND == 'cad_parallel'
-ASSET_ROOT = Path(os.environ.get('ROBOT_GRIPPER_ASSETS', Path(__file__).parent / 'assets' / 'custom_gripper')).resolve()
+ASSET_ROOT = rig.asset_pack()['path']
 PROFILE = json.loads((ASSET_ROOT / 'profile.json').read_text()) if CUSTOM else {}
 
 # Jaw gap at the fingertips as a function of the gripper joint angle (rad):
