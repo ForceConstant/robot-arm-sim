@@ -35,7 +35,10 @@ from starlette.concurrency import run_in_threadpool
 import camera_yaw
 import move_grading
 from aim import (CameraMount, PlaneTracker, aim_translation,
-                 evaluate as aim_evaluate, plane_from_solution)
+                 evaluate as aim_evaluate, evaluate_frame as aim_evaluate_frame,
+                 plane_from_solution)
+from chess_sim.board_authority import BoardAuthority, bind as bind_board_authority, \
+    AuthorityError
 from bridge_client import BridgeError, HttpBridge, HttpFrames
 from kinematics import JOINTS, SQUARE_MM, ArmKinematics, square_xy
 from solver import MoveSolver
@@ -364,6 +367,14 @@ class Live:
         # chess_sim/tool_reference.py is a 90 deg reconstruction and is not it
         # (tools/aim_validate.py: plane tilt 4.5 vs 62 deg).
         self.mount = CameraMount.from_calibration(self.calibration)
+        # One board pose for the whole process: camera-derived while markers are
+        # visible, board.json only as a boot seed (task #35).  Every consumer
+        # below reads this object; none reads a second frame.
+        self.board_authority = BoardAuthority(
+            (self.calibration.intrinsics), list(self.calibration.distortion),
+            self._board_frame(), source_name=str(self.board_path.name))
+        bind_board_authority(self.board_authority)
+        self._last_camera_pose = None
         self.plane_tracker = PlaneTracker(
             window=int(self.config.get("aim_plane_window", 9)))
         self.aim_lock = threading.Lock()
@@ -398,6 +409,10 @@ class Live:
             except Exception as exc:      # a broken overlay must not stop the view
                 self.last_error = (f"target overlay off: "
                                    f"{type(exc).__name__}: {exc}")
+            if self.overlay is not None:
+                # The overlay draws the authority's board pose (task #35), not
+                # its own solve: one frame for the grid and the aim.
+                self.overlay.pose_provider = self.overlay_board_pose
 
     # ------------------------------------------------------------------ board
     def _board_frame(self):
@@ -430,7 +445,8 @@ class Live:
             if len(joints) != 6:
                 return None
             values = [float(joints[name]) for name in JOINTS]
-            return np.linalg.inv(self._board_frame()) @ self.kinematics.fk(values)
+            frame = self.board_authority.pose().transform
+            return np.linalg.inv(frame) @ self.kinematics.fk(values)
         except Exception:
             return None
 
@@ -448,8 +464,9 @@ class Live:
             if len(joints) != 6:
                 return None, None, None
             values = [float(joints[name]) for name in JOINTS]
-            board_frame = self.kinematics.board
             flange = self.kinematics.fk(values)
+            self._last_camera_pose = self.kinematics.camera_pose(values)
+            board_frame = self.board_authority.pose().transform
             tip = (flange @ self.jaw_frame())[:3, 3]
             tip_mm = self.kinematics.to_board(tip) * 1000.0
             return (np.linalg.inv(board_frame) @ flange,
@@ -1858,25 +1875,48 @@ class Live:
 
     # ------------------------------------------------------- the aim ray
     def feed_aim_plane(self, snap: dict) -> bool:
-        """Add one marker board solve to the running plane estimate.
+        """One frame of marker corners -> the one board-pose authority.
 
-        The plane must be carried into the base frame with the tool pose that
-        was current *when the frame was solved* — the arm moves between solves,
-        so pairing a fresh pose with an old board solve would tilt the plane.
+        The camera pose is the calibrated FK pose captured with that frame (the
+        arm moves between frames, so a fresh pose would tilt the solve).  This
+        replaces the old "plane for the aim, board.json for the millimetres"
+        split: there is one pose and every consumer reads it.
         """
-        board = ((snap.get("result") or {}).get("board")) or {}
-        pose = snap.get("tool_at_solve")
-        key = snap.get("solve_key")
-        if not board or pose is None or key is None:
+        result = snap.get("result") or {}
+        markers = result.get("markers") or []
+        camera = self._last_camera_pose
+        if camera is None or not markers:
             return False
-        normal, point, _info = plane_from_solution(board, pose, self.mount,
-                                                   self.kinematics.board)
-        if normal is None:
+        try:
+            pose = self.board_authority.observe(
+                camera, [(int(m["id"]), m["corners"]) for m in markers],
+                ts=float(result.get("ts") or time.time()))
+        except AuthorityError as exc:
+            self.last_error = f"board authority: {exc}"
             return False
-        with self.aim_lock:
-            return self.plane_tracker.add(normal, point, key=key,
-                                          rms_px=board.get("rms_px"),
-                                          ids=len(board.get("ids") or []))
+        if pose is None:
+            return False
+        self.apply_authority_frame()
+        return True
+
+    def overlay_board_pose(self, camera_pose) -> dict | None:
+        """The overlay's board pose, from the one authority (task #35)."""
+        if camera_pose is None:
+            return None
+        pose = self.board_authority.pose()
+        if str(pose.source).startswith("seed:") or pose.stale:
+            return None
+        return pose.solution_for(camera_pose)
+
+    def apply_authority_frame(self) -> None:
+        """Point the planning frame at the measured board (one source)."""
+        pose = self.board_authority.pose()
+        if str(pose.source).startswith("seed:"):
+            return
+        T = pose.transform
+        yaw = math.degrees(math.atan2(float(T[1, 0]), float(T[0, 0])))
+        self.kinematics.set_board(float(T[0, 3]) * 1000.0, float(T[1, 3]) * 1000.0,
+                                  float(T[2, 3]) * 1000.0, yaw)
 
     def aim_readout(self, pose=None, joints_deg=None, *,
                     plane_max_age_s: float | None = None) -> dict:
@@ -1891,11 +1931,9 @@ class Live:
                 state = self.bridge.state()
                 joints_deg = [float(state["joints"][name]) for name in JOINTS]
             pose = self.kinematics.fk(joints_deg)
-        with self.aim_lock:
-            plane = self.plane_tracker.plane()
-        readout = aim_evaluate(
-            pose, self.mount, plane,
-            board_frame=self.kinematics.board,
+        board_pose = self.board_authority.pose()
+        readout = aim_evaluate_frame(
+            pose, self.mount, board_pose,
             board_half_mm=float(self.config.get("board_half_mm", 122.0)),
             square_mm=self.aim_square_mm,
             plane_max_age_s=float(self.config.get("aim_plane_max_age_s", 30.0)
@@ -1993,9 +2031,14 @@ class Live:
                 stalled = True
                 break
             previous_error = error
-            with self.aim_lock:
-                plane = self.plane_tracker.plane()
-            delta = aim_translation(pose, plane, target_xy, self.kinematics.board)
+            board_pose = self.board_authority.pose()
+            world, reason = board_pose.intersect(pose[:3, 3], -pose[:3, 2])
+            if world is None:
+                raise BridgeError("aim_point: " + reason)
+            local = board_pose.to_board(world)
+            delta_board = np.array([float(target_xy[0]) - local[0],
+                                    float(target_xy[1]) - local[1], 0.0])
+            delta = board_pose.transform[:3, :3] @ (delta_board / 1000.0)
             length = float(np.linalg.norm(delta)) * 1000.0
             if length > step_cap:
                 delta = delta * (step_cap / length)
@@ -2531,7 +2574,8 @@ class Live:
         snap = {"result": None}
         if self.overlay is not None:
             tool_now, tip_board, flange = self.tool_and_tip()
-            self.overlay.submit(raw.copy(), time.time(), tool_now)
+            self.overlay.submit(raw.copy(), time.time(), tool_now,
+                                camera_pose=self._last_camera_pose)
             self.overlay.set_aim(self.aim_tuple())
             # Draw on the undistorted frame: the detector solves pose there, so
             # corners and centroid only line up on the same geometry.

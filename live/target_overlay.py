@@ -21,6 +21,7 @@ from collections import deque
 import cv2
 import numpy as np
 
+from chess_sim import fiducials
 from chess_sim.board_target import TargetDetector
 
 # Saturated on purpose: the stream is JPEG at quality 75 with chroma
@@ -78,6 +79,11 @@ class TargetOverlay:
         self._stop = False
         self.enabled = True
         self.aim = None          # (x_mm, y_mm, z_mm, label) set per grasp run
+        # The board pose provider: when set, this overlay draws the *authority's*
+        # frame (task #35) instead of solving its own.  A second board pose here
+        # is exactly what made the grid and the aim disagree.
+        self.pose_provider = None
+        self._camera_pose = None
         self.thread = threading.Thread(target=self._loop, name="target-detect",
                                        daemon=True)
         self.thread.start()
@@ -88,7 +94,8 @@ class TargetOverlay:
         return self.detector.board.rectify(image_bgr)
 
     def submit(self, image_bgr: np.ndarray, capture_ts: float,
-               tool_pose: np.ndarray | None = None) -> None:
+               tool_pose: np.ndarray | None = None,
+               camera_pose: np.ndarray | None = None) -> None:
         """Hand the newest frame over, with the arm's tool pose for that frame."""
         if not self.enabled:
             return
@@ -96,7 +103,17 @@ class TargetOverlay:
             self._frame = image_bgr
             self._frame_ts = capture_ts
             self._tool_pose = tool_pose
+            self._camera_pose = camera_pose
             self.submitted += 1
+
+    def _pose_solution(self) -> dict | None:
+        """The board pose from the one authority, in the current camera frame."""
+        if self.pose_provider is None:
+            return None
+        try:
+            return self.pose_provider(self._camera_pose)
+        except Exception:
+            return None
 
     def propagated(self, tool_now: np.ndarray | None) -> dict | None:
         """Project the board->camera pose forward from the last solve plus FK.
@@ -144,7 +161,8 @@ class TargetOverlay:
                 self._frame = None
             if frame is not None and self.enabled:
                 try:
-                    result = self.detector.detect(frame, aim_xy=self.aim)
+                    result = self.detector.detect(frame, aim_xy=self.aim,
+                                                  pose_solution=self._pose_solution())
                     result["frame_ts"] = ts
                     with self.lock:
                         self.result = result

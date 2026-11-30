@@ -1,0 +1,1659 @@
+{
+  "schema": "task35-aim-continuity/1",
+  "started": "2026-11-30T16:55:34-0500",
+  "square": "e4",
+  "target_mm": [
+    14.0,
+    -14.0
+  ],
+  "ladder_mm": [
+    120.0,
+    110.0,
+    100.0,
+    90.0,
+    80.0,
+    70.0,
+    60.0,
+    50.0,
+    40.0,
+    30.0,
+    20.0,
+    10.0
+  ],
+  "rig": {
+    "fovy_deg": 32.1445,
+    "focal_px_render": 833.014,
+    "focal_px_solver": 833.014,
+    "intrinsics": [
+      831.897,
+      833.014,
+      320.0,
+      240.0
+    ],
+    "mount": "committed reference mount (validated baseline); lens narrowed by ROBOT_WRIST_FOVY",
+    "camera_model_fovy_deg": 32.1445,
+    "mount_gap_vs_calibration": {
+      "position_mm": 80.8,
+      "angle_deg": 162.9
+    },
+    "frame_orientation": "raw sensor landscape (validated baseline); no rotation applied",
+    "chain_base_offset_mm": [
+      -0.0,
+      5.0,
+      0.0
+    ],
+    "seed_offset_mm": [
+      12.0,
+      -13.0,
+      0.0
+    ],
+    "seed_yaw_deg": 2.0,
+    "seed_error_at_centre_mm": 17.74,
+    "true_e4_mm": [
+      -14.0,
+      14.0,
+      433.2
+    ]
+  },
+  "before": {
+    "rows": [
+      {
+        "z_mm": 120.0,
+        "n_markers": 7,
+        "ids": [
+          10,
+          14,
+          17,
+          18,
+          21,
+          22,
+          26
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.4,
+          403.5
+        ],
+        "aim_physical_error_mm": 34.63,
+        "aim_model_error_mm": 0.1,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -13.9,
+          -29.7
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 110.0,
+        "n_markers": 7,
+        "ids": [
+          10,
+          14,
+          17,
+          18,
+          21,
+          22,
+          26
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          403.7
+        ],
+        "aim_physical_error_mm": 34.42,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -29.5
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 100.0,
+        "n_markers": 6,
+        "ids": [
+          14,
+          17,
+          18,
+          21,
+          22,
+          29
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          404.1
+        ],
+        "aim_physical_error_mm": 34.08,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -29.1
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 90.0,
+        "n_markers": 6,
+        "ids": [
+          14,
+          17,
+          18,
+          21,
+          22,
+          29
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          404.5
+        ],
+        "aim_physical_error_mm": 33.74,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -28.7
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 80.0,
+        "n_markers": 4,
+        "ids": [
+          14,
+          18,
+          21,
+          22
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.4,
+          412.6
+        ],
+        "aim_physical_error_mm": 27.23,
+        "aim_model_error_mm": 0.1,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -13.9,
+          -20.6
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 70.0,
+        "n_markers": 6,
+        "ids": [
+          14,
+          18,
+          19,
+          21,
+          22,
+          27
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          414.8
+        ],
+        "aim_physical_error_mm": 25.56,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -18.4
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 60.0,
+        "n_markers": 6,
+        "ids": [
+          14,
+          18,
+          19,
+          21,
+          22,
+          27
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          420.7
+        ],
+        "aim_physical_error_mm": 21.7,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -12.5
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 50.0,
+        "n_markers": 3,
+        "ids": [
+          18,
+          19,
+          22
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.5,
+          422.2
+        ],
+        "aim_physical_error_mm": 20.87,
+        "aim_model_error_mm": 0.0,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -14.0,
+          -11.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 40.0,
+        "n_markers": 3,
+        "ids": [
+          18,
+          19,
+          22
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -2.5,
+          0.4,
+          428.5
+        ],
+        "aim_physical_error_mm": 18.42,
+        "aim_model_error_mm": 0.1,
+        "overlay_px": null,
+        "plane_age_s": 0.0,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          14.0,
+          -13.9,
+          -4.7
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 30.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": false,
+        "target_reason": "1 marker(s): Board.solve needs >=2",
+        "aim_world_mm": [
+          -14.0,
+          13.8,
+          407.9
+        ],
+        "aim_physical_error_mm": 25.3,
+        "aim_model_error_mm": 17.49,
+        "overlay_px": null,
+        "plane_age_s": 0.02,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          25.0,
+          -27.6,
+          -25.3
+        ],
+        "iterations": 0,
+        "steps": 1
+      },
+      {
+        "z_mm": 20.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": false,
+        "target_reason": "1 marker(s): Board.solve needs >=2",
+        "aim_world_mm": [
+          -14.0,
+          13.8,
+          407.8
+        ],
+        "aim_physical_error_mm": 25.4,
+        "aim_model_error_mm": 17.57,
+        "overlay_px": null,
+        "plane_age_s": 0.05,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          25.0,
+          -27.7,
+          -25.4
+        ],
+        "iterations": 0,
+        "steps": 1
+      },
+      {
+        "z_mm": 10.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": false,
+        "target_reason": "1 marker(s): Board.solve needs >=2",
+        "aim_world_mm": [
+          -14.0,
+          13.9,
+          407.8
+        ],
+        "aim_physical_error_mm": 25.4,
+        "aim_model_error_mm": 17.65,
+        "overlay_px": null,
+        "plane_age_s": 0.07,
+        "frame_source": "plane:markers",
+        "aim_board_mm": [
+          25.0,
+          -27.8,
+          -25.4
+        ],
+        "iterations": 0,
+        "steps": 1
+      }
+    ],
+    "physical": {
+      "n": 12,
+      "median": 25.48,
+      "max": 34.63,
+      "min": 18.42,
+      "mean": 27.23
+    },
+    "model": {
+      "n": 12,
+      "median": 0.05,
+      "max": 17.65,
+      "min": 0.0,
+      "mean": 4.42
+    },
+    "coverage": {
+      "present": 9,
+      "total": 12,
+      "missing": [
+        30.0,
+        20.0,
+        10.0
+      ]
+    }
+  },
+  "after": {
+    "rows": [
+      {
+        "z_mm": 120.0,
+        "n_markers": 9,
+        "ids": [
+          5,
+          11,
+          13,
+          14,
+          17,
+          18,
+          19,
+          21,
+          22
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.14,
+          13.89,
+          433.13
+        ],
+        "aim_physical_error_mm": 0.19,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.08,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-e8df54f50397",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.02,
+          -13.99
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 110.0,
+        "n_markers": 9,
+        "ids": [
+          11,
+          13,
+          14,
+          17,
+          18,
+          19,
+          21,
+          22,
+          27
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.09,
+          13.88,
+          433.13
+        ],
+        "aim_physical_error_mm": 0.16,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.11,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-8027a0697fcf",
+        "frame_stale": false,
+        "aim_board_mm": [
+          13.98,
+          -14.01
+        ],
+        "iterations": 2,
+        "steps": 3
+      },
+      {
+        "z_mm": 100.0,
+        "n_markers": 9,
+        "ids": [
+          11,
+          13,
+          14,
+          17,
+          18,
+          19,
+          21,
+          22,
+          27
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.13,
+          13.87,
+          433.16
+        ],
+        "aim_physical_error_mm": 0.19,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.08,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-48a581249616",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.02,
+          -14.01
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 90.0,
+        "n_markers": 8,
+        "ids": [
+          11,
+          13,
+          14,
+          18,
+          19,
+          21,
+          22,
+          27
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.09,
+          13.88,
+          433.23
+        ],
+        "aim_physical_error_mm": 0.15,
+        "aim_model_error_mm": 0.05,
+        "overlay_px": 0.22,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-f5ead0ecd58b",
+        "frame_stale": false,
+        "aim_board_mm": [
+          13.95,
+          -14.01
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 80.0,
+        "n_markers": 6,
+        "ids": [
+          13,
+          14,
+          18,
+          19,
+          21,
+          22
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.87,
+          13.91,
+          432.73
+        ],
+        "aim_physical_error_mm": 0.49,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.1,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-913c317fb9ba",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.02,
+          -14.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 70.0,
+        "n_markers": 4,
+        "ids": [
+          13,
+          18,
+          19,
+          21
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.91,
+          13.94,
+          432.79
+        ],
+        "aim_physical_error_mm": 0.43,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.1,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-5123e3e9db20",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.02,
+          -14.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 60.0,
+        "n_markers": 2,
+        "ids": [
+          18,
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.97,
+          13.91,
+          433.05
+        ],
+        "aim_physical_error_mm": 0.18,
+        "aim_model_error_mm": 0.06,
+        "overlay_px": 0.28,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-cecd44525e7e",
+        "frame_stale": false,
+        "aim_board_mm": [
+          13.94,
+          -14.01
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 50.0,
+        "n_markers": 2,
+        "ids": [
+          18,
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.01,
+          13.92,
+          432.98
+        ],
+        "aim_physical_error_mm": 0.24,
+        "aim_model_error_mm": 0.02,
+        "overlay_px": 0.12,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-85cf2d34c02e",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.02,
+          -14.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 40.0,
+        "n_markers": 2,
+        "ids": [
+          18,
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.99,
+          13.93,
+          433.0
+        ],
+        "aim_physical_error_mm": 0.21,
+        "aim_model_error_mm": 0.01,
+        "overlay_px": 0.04,
+        "frame_source": "markers",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-4a82c770a253",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.0,
+          -13.99
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 30.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.98,
+          13.91,
+          432.93
+        ],
+        "aim_physical_error_mm": 0.28,
+        "aim_model_error_mm": 0.04,
+        "overlay_px": 0.21,
+        "frame_source": "markers_one",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-26969f7c7d22",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.04,
+          -14.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 20.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -14.03,
+          13.93,
+          433.01
+        ],
+        "aim_physical_error_mm": 0.21,
+        "aim_model_error_mm": 0.05,
+        "overlay_px": 0.33,
+        "frame_source": "markers_one",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-a04e95302245",
+        "frame_stale": false,
+        "aim_board_mm": [
+          14.05,
+          -14.0
+        ],
+        "iterations": 1,
+        "steps": 2
+      },
+      {
+        "z_mm": 10.0,
+        "n_markers": 1,
+        "ids": [
+          19
+        ],
+        "target_present": true,
+        "target_reason": "",
+        "aim_world_mm": [
+          -13.99,
+          13.9,
+          433.05
+        ],
+        "aim_physical_error_mm": 0.18,
+        "aim_model_error_mm": 0.03,
+        "overlay_px": 0.19,
+        "frame_source": "markers_one",
+        "frame_age_s": 0.0,
+        "frame_id": "pose-7ddbb79543c7",
+        "frame_stale": false,
+        "aim_board_mm": [
+          13.99,
+          -13.97
+        ],
+        "iterations": 0,
+        "steps": 1
+      }
+    ],
+    "physical": {
+      "n": 12,
+      "median": 0.2,
+      "max": 0.49,
+      "min": 0.15,
+      "mean": 0.24
+    },
+    "model": {
+      "n": 12,
+      "median": 0.02,
+      "max": 0.06,
+      "min": 0.01,
+      "mean": 0.03
+    },
+    "coverage": {
+      "present": 12,
+      "total": 12,
+      "missing": []
+    },
+    "overlay_px": {
+      "median": 0.11,
+      "max": 0.33
+    }
+  },
+  "held": {
+    "before": {
+      "rows": [
+        {
+          "z_mm": 120.0,
+          "n_markers": 8,
+          "aim_physical_error_mm": 26.67,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 110.0,
+          "n_markers": 8,
+          "aim_physical_error_mm": 20.67,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 100.0,
+          "n_markers": 6,
+          "aim_physical_error_mm": 16.64,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 90.0,
+          "n_markers": 6,
+          "aim_physical_error_mm": 26.73,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 80.0,
+          "n_markers": 4,
+          "aim_physical_error_mm": 22.86,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 70.0,
+          "n_markers": 5,
+          "aim_physical_error_mm": 21.71,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 60.0,
+          "n_markers": 6,
+          "aim_physical_error_mm": 20.68,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 50.0,
+          "n_markers": 3,
+          "aim_physical_error_mm": 19.85,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 40.0,
+          "n_markers": 3,
+          "aim_physical_error_mm": 18.73,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 30.0,
+          "n_markers": 3,
+          "aim_physical_error_mm": 18.45,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 20.0,
+          "n_markers": 2,
+          "aim_physical_error_mm": 18.38,
+          "target_present": true,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.0,
+          "overlay_px": null
+        },
+        {
+          "z_mm": 10.0,
+          "n_markers": 1,
+          "aim_physical_error_mm": 18.36,
+          "target_present": false,
+          "frame_source": "plane:markers",
+          "frame_age_s": 0.02,
+          "overlay_px": null
+        }
+      ],
+      "physical": {
+        "n": 12,
+        "median": 20.26,
+        "max": 26.73,
+        "min": 16.64,
+        "mean": 20.81
+      },
+      "coverage": {
+        "present": 11,
+        "total": 12,
+        "missing": [
+          10.0
+        ]
+      }
+    },
+    "after": {
+      "rows": [
+        {
+          "z_mm": 120.0,
+          "n_markers": 10,
+          "aim_physical_error_mm": 4.45,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 17.84045947984794
+        },
+        {
+          "z_mm": 110.0,
+          "n_markers": 9,
+          "aim_physical_error_mm": 3.35,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 13.031582479448103
+        },
+        {
+          "z_mm": 100.0,
+          "n_markers": 9,
+          "aim_physical_error_mm": 4.87,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 19.89248666250203
+        },
+        {
+          "z_mm": 90.0,
+          "n_markers": 6,
+          "aim_physical_error_mm": 5.18,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 21.90562098699118
+        },
+        {
+          "z_mm": 80.0,
+          "n_markers": 7,
+          "aim_physical_error_mm": 5.47,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 24.03903862393193
+        },
+        {
+          "z_mm": 70.0,
+          "n_markers": 6,
+          "aim_physical_error_mm": 5.65,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 25.76857620979878
+        },
+        {
+          "z_mm": 60.0,
+          "n_markers": 3,
+          "aim_physical_error_mm": 5.68,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 26.845224559595433
+        },
+        {
+          "z_mm": 50.0,
+          "n_markers": 2,
+          "aim_physical_error_mm": 5.59,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 27.51581443529078
+        },
+        {
+          "z_mm": 40.0,
+          "n_markers": 2,
+          "aim_physical_error_mm": 5.49,
+          "target_present": true,
+          "frame_source": "markers",
+          "frame_age_s": 0.0,
+          "overlay_px": 28.053090917334345
+        },
+        {
+          "z_mm": 30.0,
+          "n_markers": 1,
+          "aim_physical_error_mm": 5.41,
+          "target_present": true,
+          "frame_source": "markers_one",
+          "frame_age_s": 0.0,
+          "overlay_px": 28.853301326682175
+        },
+        {
+          "z_mm": 20.0,
+          "n_markers": 1,
+          "aim_physical_error_mm": 5.32,
+          "target_present": true,
+          "frame_source": "plane_memory",
+          "frame_age_s": 0.03,
+          "overlay_px": 29.547436331439563
+        },
+        {
+          "z_mm": 10.0,
+          "n_markers": 1,
+          "aim_physical_error_mm": 5.23,
+          "target_present": true,
+          "frame_source": "markers_one",
+          "frame_age_s": 0.0,
+          "overlay_px": 30.329231940078962
+        }
+      ],
+      "physical": {
+        "n": 12,
+        "median": 5.37,
+        "max": 5.68,
+        "min": 3.35,
+        "mean": 5.14
+      },
+      "coverage": {
+        "present": 12,
+        "total": 12,
+        "missing": []
+      }
+    }
+  },
+  "authority_history": [
+    {
+      "ts": 1796075741.195572,
+      "n_markers": 9,
+      "ids": [
+        6,
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        22,
+        26
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "rejections": []
+      }
+    },
+    {
+      "ts": 1796075741.2337387,
+      "n_markers": 9,
+      "ids": [
+        5,
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.1326768336980186,
+        "jump_deg": 0.13611969378195138,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 29.5 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.2683642,
+      "n_markers": 11,
+      "ids": [
+        5,
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        26,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.48880901101882335,
+        "jump_deg": 0.18217188159210787,
+        "rejections": []
+      }
+    },
+    {
+      "ts": 1796075741.2995157,
+      "n_markers": 9,
+      "ids": [
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.1743382048627833,
+        "jump_deg": 0.09725674346711938,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 23.1 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.3307366,
+      "n_markers": 9,
+      "ids": [
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.1632369211977443,
+        "jump_deg": 0.13085543408613623,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 23.0 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.365494,
+      "n_markers": 9,
+      "ids": [
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.20709004155495062,
+        "jump_deg": 0.12931371054974525,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 25.7 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.3954651,
+      "n_markers": 9,
+      "ids": [
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.09691616910971469,
+        "jump_deg": 0.12451576809209793,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 26.2 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.4271905,
+      "n_markers": 8,
+      "ids": [
+        11,
+        13,
+        14,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.04461738908457747,
+        "jump_deg": 0.16374283600656725,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 26.5 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.4593887,
+      "n_markers": 8,
+      "ids": [
+        11,
+        13,
+        14,
+        18,
+        19,
+        21,
+        22,
+        27
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.19487635868231581,
+        "jump_deg": 0.10328946286481007,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 27.8 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.4969504,
+      "n_markers": 6,
+      "ids": [
+        13,
+        14,
+        18,
+        19,
+        21,
+        22
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.7128162405165361,
+        "jump_deg": 0.2960427865388147,
+        "rejections": []
+      }
+    },
+    {
+      "ts": 1796075741.5242963,
+      "n_markers": 6,
+      "ids": [
+        13,
+        14,
+        18,
+        19,
+        21,
+        22
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.26073516843199507,
+        "jump_deg": 0.2362930152883243,
+        "rejections": []
+      }
+    },
+    {
+      "ts": 1796075741.5490804,
+      "n_markers": 4,
+      "ids": [
+        13,
+        18,
+        19,
+        21
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.5702575538321031,
+        "jump_deg": 0.5133618035532294,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "discontinuous: 37.5 mm / 17.9 deg"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.5752347,
+      "n_markers": 4,
+      "ids": [
+        13,
+        18,
+        19,
+        21
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.7458701504055929,
+        "jump_deg": 0.4577765672707533,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "discontinuous: 37.5 mm / 17.6 deg"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.6043591,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.12442226132770753,
+        "jump_deg": 0.036981901313159336,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 25.4 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.6324203,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.02171752563642141,
+        "jump_deg": 0.1852185767547017,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 24.4 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.6602874,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.12680588416197383,
+        "jump_deg": 0.17973338575448866,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 29.0 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.6873245,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.20186698868960115,
+        "jump_deg": 0.1808862484313606,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 28.8 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.7172983,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.174097064290095,
+        "jump_deg": 0.1993375550322238,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 33.6 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.7432253,
+      "n_markers": 2,
+      "ids": [
+        18,
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.07219492069341758,
+        "jump_deg": 0.09449378634909528,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 33.8 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.7724562,
+      "n_markers": 1,
+      "ids": [
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.0504554658272917,
+        "jump_deg": 0.1434837675481101,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 51.2 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.799336,
+      "n_markers": 1,
+      "ids": [
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.018282029158168987,
+        "jump_deg": 0.2549400076514188,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 51.3 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.826856,
+      "n_markers": 1,
+      "ids": [
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.24354200539035584,
+        "jump_deg": 0.2130215981589866,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 55.4 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.8551908,
+      "n_markers": 1,
+      "ids": [
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.08888488031449186,
+        "jump_deg": 0.05773727758195975,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 55.1 deg exceeds 20"
+          }
+        ]
+      }
+    },
+    {
+      "ts": 1796075741.8824573,
+      "n_markers": 1,
+      "ids": [
+        19
+      ],
+      "charuco": 0,
+      "decision": {
+        "decision": "chosen",
+        "branch": 0,
+        "why": "only physically plausible branch (camera-above + level + height + continuity)",
+        "jump_mm": 0.17908870928908097,
+        "jump_deg": 0.3578989481679964,
+        "rejections": [
+          {
+            "branch": 1,
+            "rejected": "board tilt 60.3 deg exceeds 20"
+          }
+        ]
+      }
+    }
+  ]
+}

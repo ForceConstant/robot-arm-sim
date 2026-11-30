@@ -425,3 +425,69 @@ def aim_translation(pose_base_tool, plane: Plane, target_board_xy,
                             float(target_board_xy[1]) - local[1], 0.0])
     rotation = np.asarray(board_frame, float)[:3, :3]
     return rotation @ (delta_board / 1000.0)
+
+
+# --------------------------------------------------------- one-frame authority
+def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
+                   board_half_mm: float = DEFAULT_BOARD_HALF_MM,
+                   square_mm: float = 28.0,
+                   plane_max_age_s: float | None = None) -> dict:
+    """`aim/1` readout from the **one** board pose the authority issued.
+
+    Same output shape as :func:`evaluate`, but the plane and the board
+    millimetres are the same pose -- so ``aim_board_mm`` and the pixel cannot
+    come from two different frames.  The readout always names the frame, its
+    source and its age.
+    """
+    out: dict = {
+        "schema": "aim/2",
+        "ok": False,
+        "reason": "",
+        "tip_pixel": [round(v, 2) for v in mount.tip_pixel()],
+        "tip_pixel_note": "constant of the mount, diagnostic only",
+        "aim_pixel": None,
+        "offset_px": None,
+        "offset_uv": None,
+        "aim_world_mm": None,
+        "aim_board_mm": None,
+        "ray_length_mm": None,
+        "square": None,
+        "visible": False,
+    }
+    if board_pose is None:
+        out["reason"] = "no board frame from the authority"
+        return out
+    out.update(board_pose.readout())
+    out["board_frame"] = board_pose.readout()
+    limit = DEFAULT_PLANE_MAX_AGE_S if plane_max_age_s is None else float(plane_max_age_s)
+    if board_pose.stale or board_pose.age_s > limit:
+        out["reason"] = (f"board frame is stale: last marker solve "
+                         f"{board_pose.age_s:.0f} s ago (limit {limit:.0f} s)")
+    if str(board_pose.source).startswith("seed:"):
+        out["reason"] = ("board frame is the boot seed, not a measurement; "
+                         "the aim will not be issued against a stored placement")
+        return out
+    pose = np.asarray(pose_base_tool, float)
+    world, reason = board_pose.intersect(pose[:3, 3], -pose[:3, 2])
+    if world is None:
+        out["reason"] = out["reason"] or reason
+        return out
+    out["aim_world_mm"] = [round(float(v) * 1000.0, 1) for v in world]
+    out["ray_length_mm"] = round(float(np.linalg.norm(world - pose[:3, 3])) * 1000.0, 1)
+    local = board_pose.to_board(world)
+    out["aim_board_mm"] = [round(float(v), 1) for v in local]
+    out["square"] = square_at(local[0], local[1], square_mm)
+    uv, depth = mount.project(pose, world)
+    if np.isfinite(uv[0]) and depth > 0.0:
+        out["aim_pixel"] = [round(float(uv[0]), 2), round(float(uv[1]), 2)]
+        out["visible"] = mount.in_frame(uv)
+        du, dv, total = tip_offset_px(uv, mount.tip_pixel())
+        out["offset_uv"] = [round(du, 2), round(dv, 2)]
+        out["offset_px"] = round(total, 2)
+    on_board = (abs(out["aim_board_mm"][0]) <= board_half_mm
+                and abs(out["aim_board_mm"][1]) <= board_half_mm)
+    if not on_board:
+        out["reason"] = out["reason"] or "aim is off the board"
+        return out
+    out["ok"] = not out["reason"]
+    return out

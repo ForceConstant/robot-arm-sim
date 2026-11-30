@@ -352,7 +352,8 @@ class TargetDetector:
                                         interpolation=cv2.INTER_AREA)
         return self._expected
 
-    def detect(self, image_bgr: np.ndarray, aim_xy=None) -> dict:
+    def detect(self, image_bgr: np.ndarray, aim_xy=None,
+               pose_solution: dict | None = None) -> dict:
         """One pass over a landscape frame.
 
         ``aim_xy`` is an optional (x_mm, y_mm[, z_mm[, label]]) the caller is
@@ -374,7 +375,15 @@ class TargetDetector:
         }
         rect_frame = self.board.rectify(image_bgr)
         t_solve = time.perf_counter()
-        solution, detections = self.board.solve(rect_frame)
+        if pose_solution is not None:
+            # One board pose (task #35): the authority's, projected through the
+            # current calibrated camera.  This detector does *not* solve its own
+            # pose in that case -- a second source is what broke the aim.
+            detections = fiducials.detect_markers(
+                cv2.cvtColor(rect_frame, cv2.COLOR_BGR2RGB))
+            solution = pose_solution
+        else:
+            solution, detections = self.board.solve(rect_frame)
         result["timing_ms"]["solve"] = round((time.perf_counter() - t_solve) * 1000.0, 2)
         result["markers"] = [
             {"id": int(d.marker_id),
