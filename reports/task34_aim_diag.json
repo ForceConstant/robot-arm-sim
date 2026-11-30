@@ -1,0 +1,2618 @@
+{
+  "schema": "task34/1",
+  "script": "tools/task34_aim_diagnostic.py",
+  "kind": "DIAGNOSTIC film: what the arm homes to (e4 only, one path)",
+  "started": "2026-11-30T15:43:48-0500",
+  "square": "e4",
+  "target_centre_mm": [
+    14.0,
+    -14.0
+  ],
+  "square_half_mm": 14.0,
+  "board_in_use_mm": {
+    "x_mm": -11.5,
+    "y_mm": -37.72,
+    "z_mm": 423.77,
+    "yaw_deg": -165.5
+  },
+  "camera_health_start": [
+    {
+      "mean_gray": 103.03,
+      "markers": [
+        10,
+        13,
+        14,
+        17
+      ]
+    },
+    {
+      "mean_gray": 103.1,
+      "markers": [
+        10,
+        13,
+        14,
+        17
+      ]
+    },
+    {
+      "mean_gray": 103.09,
+      "markers": [
+        10,
+        13,
+        14,
+        17
+      ]
+    }
+  ],
+  "aim_z_mm": 120.0,
+  "floor_z_mm": 10.0,
+  "step_mm": 10.0,
+  "ladder_mm": [
+    110.0,
+    100.0,
+    90.0,
+    80.0,
+    70.0,
+    60.0,
+    50.0,
+    40.0,
+    30.0,
+    20.0,
+    10.0
+  ],
+  "hold_heights_mm": [
+    60.0,
+    30.0,
+    10.0
+  ],
+  "n_legs": 12,
+  "frames": [
+    {
+      "index": 0,
+      "kind": "home",
+      "leg": "\u2013",
+      "label": "HOME (stored pose)",
+      "commanded_z_mm": null,
+      "achieved_z_mm": 64.6,
+      "aim_board_mm": [
+        -31.4,
+        -76.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": -45.4,
+        "dy": -62.1,
+        "d": 76.93
+      },
+      "aim_inside_square": false,
+      "aim_pixel": [
+        113.76,
+        265.75
+      ],
+      "target_centre_pixel": [
+        346.4,
+        593.45
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -49.17,
+        -33.52
+      ],
+      "marker_ids": [
+        10,
+        17
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        10,
+        17
+      ],
+      "rms_px": 1.61,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 169.9,
+      "cam_minus_tip_mm": 112.213,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.22,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "c2",
+      "state": "red",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -0.09,
+        -55.16,
+        72.22,
+        39.6,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 17,
+      "png": "reports/task34_aim_diag_frames/frame_00_home.png"
+    },
+    {
+      "index": 1,
+      "kind": "leg",
+      "leg": "1/12",
+      "label": "e4 aim",
+      "commanded_z_mm": 120.0,
+      "achieved_z_mm": 118.11,
+      "aim_board_mm": [
+        14.4,
+        -15.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.4,
+        "dy": -1.1,
+        "d": 1.17
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        76.41,
+        266.49
+      ],
+      "target_centre_pixel": [
+        26.97,
+        316.15
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -32.34,
+        49.53
+      ],
+      "marker_ids": [
+        18,
+        21,
+        22,
+        25,
+        26,
+        27,
+        34
+      ],
+      "marker_count": 7,
+      "marker_ids_raw": [
+        18,
+        21,
+        22,
+        25,
+        26,
+        34
+      ],
+      "rms_px": 1.17,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 213.81,
+      "cam_minus_tip_mm": 98.42,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.45,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -21.58,
+        15.52,
+        94.9,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 21,
+      "png": "reports/task34_aim_diag_frames/frame_01_leg.png"
+    },
+    {
+      "index": 2,
+      "kind": "leg",
+      "leg": "2/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 110.0,
+      "achieved_z_mm": 105.33,
+      "aim_board_mm": [
+        14.9,
+        -6.9
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 7.1,
+        "d": 7.16
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        93.72,
+        266.15
+      ],
+      "target_centre_pixel": [
+        23.97,
+        310.42
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -29.02,
+        47.34
+      ],
+      "marker_ids": [
+        18,
+        21,
+        22,
+        27,
+        34
+      ],
+      "marker_count": 5,
+      "marker_ids_raw": [
+        18,
+        21,
+        22,
+        27,
+        34
+      ],
+      "rms_px": 1.019,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 199.31,
+      "cam_minus_tip_mm": 95.372,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.0,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -19.12,
+        18.77,
+        92.26,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 20,
+      "png": "reports/task34_aim_diag_frames/frame_02_leg.png"
+    },
+    {
+      "index": 3,
+      "kind": "leg",
+      "leg": "3/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 100.0,
+      "achieved_z_mm": 97.25,
+      "aim_board_mm": [
+        14.8,
+        -9.3
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 4.7,
+        "d": 4.77
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        106.04,
+        265.91
+      ],
+      "target_centre_pixel": [
+        26.03,
+        307.35
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -26.49,
+        44.57
+      ],
+      "marker_ids": [
+        18,
+        21,
+        22,
+        27,
+        34
+      ],
+      "marker_count": 5,
+      "marker_ids_raw": [
+        18,
+        21,
+        22,
+        27,
+        34
+      ],
+      "rms_px": 0.959,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 191.25,
+      "cam_minus_tip_mm": 96.183,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.22,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -19.91,
+        22.9,
+        88.13,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 20,
+      "png": "reports/task34_aim_diag_frames/frame_03_leg.png"
+    },
+    {
+      "index": 4,
+      "kind": "leg",
+      "leg": "4/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 90.0,
+      "achieved_z_mm": 87.1,
+      "aim_board_mm": [
+        14.8,
+        -9.3
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 4.7,
+        "d": 4.77
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        123.81,
+        265.55
+      ],
+      "target_centre_pixel": [
+        29.09,
+        303.64
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -23.43,
+        41.23
+      ],
+      "marker_ids": [
+        18,
+        22,
+        27,
+        34
+      ],
+      "marker_count": 4,
+      "marker_ids_raw": [
+        18,
+        22,
+        27,
+        34
+      ],
+      "rms_px": 1.123,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 181.25,
+      "cam_minus_tip_mm": 96.264,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.0,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -19.91,
+        27.21,
+        83.74,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 20,
+      "png": "reports/task34_aim_diag_frames/frame_04_leg.png"
+    },
+    {
+      "index": 5,
+      "kind": "leg",
+      "leg": "5/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 80.0,
+      "achieved_z_mm": 75.69,
+      "aim_board_mm": [
+        14.8,
+        -8.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 5.9,
+        "d": 5.95
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        144.82,
+        265.14
+      ],
+      "target_centre_pixel": [
+        47.98,
+        300.18
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -19.47,
+        35.14
+      ],
+      "marker_ids": [
+        22,
+        34
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        22,
+        27,
+        34
+      ],
+      "rms_px": 0.781,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 173.92,
+      "cam_minus_tip_mm": 95.641,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.65,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -18.59,
+        30.9,
+        79.34,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 20,
+      "png": "reports/task34_aim_diag_frames/frame_05_leg.png"
+    },
+    {
+      "index": 6,
+      "kind": "leg",
+      "leg": "6/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 70.0,
+      "achieved_z_mm": 66.79,
+      "aim_board_mm": [
+        14.8,
+        -8.7
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 5.3,
+        "d": 5.36
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        156.37,
+        264.91
+      ],
+      "target_centre_pixel": [
+        52.24,
+        296.64
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -16.77,
+        32.01
+      ],
+      "marker_ids": [
+        22,
+        34
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        22,
+        34
+      ],
+      "rms_px": 0.804,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 164.99,
+      "cam_minus_tip_mm": 96.091,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.22,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -18.33,
+        34.51,
+        75.03,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 19,
+      "png": "reports/task34_aim_diag_frames/frame_06_leg.png"
+    },
+    {
+      "index": 7,
+      "kind": "leg",
+      "leg": "7/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 60.0,
+      "achieved_z_mm": 55.76,
+      "aim_board_mm": [
+        14.9,
+        -7.5
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.5,
+        "d": 6.56
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        180.15,
+        264.44
+      ],
+      "target_centre_pixel": [
+        76.17,
+        295.65
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -12.6,
+        25.02
+      ],
+      "marker_ids": [
+        22,
+        34
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        22
+      ],
+      "rms_px": 1.118,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 154.66,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.42,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -16.4,
+        37.58,
+        70.55,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 16,
+      "png": "reports/task34_aim_diag_frames/frame_07_leg.png"
+    },
+    {
+      "index": 8,
+      "kind": "hold",
+      "leg": "7/12",
+      "label": "e4 hold 2/3 @ 60",
+      "commanded_z_mm": 60.0,
+      "achieved_z_mm": 55.76,
+      "aim_board_mm": [
+        14.9,
+        -7.5
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.5,
+        "d": 6.56
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        181.84,
+        264.41
+      ],
+      "target_centre_pixel": [
+        76.18,
+        295.69
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -12.6,
+        25.02
+      ],
+      "marker_ids": [
+        22,
+        34
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        22
+      ],
+      "rms_px": 1.007,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 154.69,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.64,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -16.4,
+        37.58,
+        70.55,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 16,
+      "png": "reports/task34_aim_diag_frames/frame_08_hold.png"
+    },
+    {
+      "index": 9,
+      "kind": "hold",
+      "leg": "7/12",
+      "label": "e4 hold 3/3 @ 60",
+      "commanded_z_mm": 60.0,
+      "achieved_z_mm": 55.76,
+      "aim_board_mm": [
+        14.9,
+        -7.5
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.5,
+        "d": 6.56
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        181.77,
+        264.41
+      ],
+      "target_centre_pixel": [
+        76.21,
+        295.48
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -12.61,
+        25.04
+      ],
+      "marker_ids": [
+        22,
+        34
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        22
+      ],
+      "rms_px": 0.964,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 154.89,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.25,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -16.4,
+        37.58,
+        70.55,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 16,
+      "png": "reports/task34_aim_diag_frames/frame_09_hold.png"
+    },
+    {
+      "index": 10,
+      "kind": "leg",
+      "leg": "8/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 50.0,
+      "achieved_z_mm": 45.63,
+      "aim_board_mm": [
+        14.9,
+        -7.2
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.8,
+        "d": 6.86
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        206.04,
+        263.93
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        22
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        22
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.361,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 2.07,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -14.37,
+        40.22,
+        66.07,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_10_leg.png"
+    },
+    {
+      "index": 11,
+      "kind": "leg",
+      "leg": "9/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 40.0,
+      "achieved_z_mm": 35.36,
+      "aim_board_mm": [
+        14.9,
+        -7.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.9,
+        "d": 6.96
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        234.22,
+        263.37
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.372,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 5.34,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -12.18,
+        42.86,
+        61.23,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_11_leg.png"
+    },
+    {
+      "index": 12,
+      "kind": "leg",
+      "leg": "10/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 30.0,
+      "achieved_z_mm": 25.64,
+      "aim_board_mm": [
+        14.9,
+        -7.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.9,
+        "d": 6.96
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        264.25,
+        262.78
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.372,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 8.47,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -9.54,
+        44.88,
+        56.57,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_12_leg.png"
+    },
+    {
+      "index": 13,
+      "kind": "hold",
+      "leg": "10/12",
+      "label": "e4 hold 2/3 @ 30",
+      "commanded_z_mm": 30.0,
+      "achieved_z_mm": 25.64,
+      "aim_board_mm": [
+        14.9,
+        -7.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.9,
+        "d": 6.96
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        264.25,
+        262.78
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.372,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 9.1,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -9.54,
+        44.88,
+        56.57,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_13_hold.png"
+    },
+    {
+      "index": 14,
+      "kind": "hold",
+      "leg": "10/12",
+      "label": "e4 hold 3/3 @ 30",
+      "commanded_z_mm": 30.0,
+      "achieved_z_mm": 25.64,
+      "aim_board_mm": [
+        14.9,
+        -7.1
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.9,
+        "d": 6.96
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        264.25,
+        262.78
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.372,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 9.75,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -9.54,
+        44.88,
+        56.57,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_14_hold.png"
+    },
+    {
+      "index": 15,
+      "kind": "leg",
+      "leg": "11/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 20.0,
+      "achieved_z_mm": 16.04,
+      "aim_board_mm": [
+        14.9,
+        -7.5
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.9,
+        "dy": 6.5,
+        "d": 6.56
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        297.7,
+        262.11
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.465,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 12.78,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -6.46,
+        46.46,
+        51.82,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_15_leg.png"
+    },
+    {
+      "index": 16,
+      "kind": "leg",
+      "leg": "12/12",
+      "label": "e4 descent",
+      "commanded_z_mm": 10.0,
+      "achieved_z_mm": 6.52,
+      "aim_board_mm": [
+        14.8,
+        -8.0
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 6.0,
+        "d": 6.05
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        335.52,
+        261.37
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 16.29,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -2.95,
+        47.6,
+        47.08,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_16_leg.png"
+    },
+    {
+      "index": 17,
+      "kind": "hold",
+      "leg": "12/12",
+      "label": "e4 hold 2/3 @ 10",
+      "commanded_z_mm": 10.0,
+      "achieved_z_mm": 6.52,
+      "aim_board_mm": [
+        14.8,
+        -8.0
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 6.0,
+        "d": 6.05
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        335.52,
+        261.37
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 17.01,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -2.95,
+        47.6,
+        47.08,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_17_hold.png"
+    },
+    {
+      "index": 18,
+      "kind": "hold",
+      "leg": "12/12",
+      "label": "e4 hold 3/3 @ 10",
+      "commanded_z_mm": 10.0,
+      "achieved_z_mm": 6.52,
+      "aim_board_mm": [
+        14.8,
+        -8.0
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.8,
+        "dy": 6.0,
+        "d": 6.05
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        335.52,
+        261.37
+      ],
+      "target_centre_pixel": null,
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": null,
+      "marker_ids": [
+        19
+      ],
+      "marker_count": 1,
+      "marker_ids_raw": [
+        19
+      ],
+      "rms_px": null,
+      "lattice_ok": false,
+      "lattice_reason": "marker solve needs >=2 markers, 1 visible",
+      "range_mm": null,
+      "cam_minus_tip_mm": 95.558,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 17.78,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "amber",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -2.95,
+        47.6,
+        47.08,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": null,
+      "png": "reports/task34_aim_diag_frames/frame_18_hold.png"
+    },
+    {
+      "index": 19,
+      "kind": "return",
+      "leg": "\u2013",
+      "label": "e4 return lift",
+      "commanded_z_mm": 120.0,
+      "achieved_z_mm": 118.74,
+      "aim_board_mm": [
+        14.4,
+        -15.5
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": 0.4,
+        "dy": -1.5,
+        "d": 1.55
+      },
+      "aim_inside_square": true,
+      "aim_pixel": [
+        70.64,
+        266.61
+      ],
+      "target_centre_pixel": [
+        27.33,
+        314.36
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -32.22,
+        49.88
+      ],
+      "marker_ids": [
+        18,
+        21,
+        22,
+        25,
+        26,
+        34
+      ],
+      "marker_count": 6,
+      "marker_ids_raw": [
+        18,
+        21,
+        22,
+        25,
+        26,
+        27,
+        34
+      ],
+      "rms_px": 1.023,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 215.33,
+      "cam_minus_tip_mm": 98.506,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.26,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "e4",
+      "state": "green",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -10.99,
+        -21.58,
+        15.25,
+        95.08,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 21,
+      "png": "reports/task34_aim_diag_frames/frame_19_return.png"
+    },
+    {
+      "index": 20,
+      "kind": "home_end",
+      "leg": "\u2013",
+      "label": "HOME (returned)",
+      "commanded_z_mm": null,
+      "achieved_z_mm": 62.91,
+      "aim_board_mm": [
+        -31.6,
+        -77.0
+      ],
+      "target_centre_mm": [
+        14.0,
+        -14.0
+      ],
+      "delta_mm": {
+        "dx": -45.6,
+        "dy": -63.0,
+        "d": 77.77
+      },
+      "aim_inside_square": false,
+      "aim_pixel": [
+        105.68,
+        265.91
+      ],
+      "target_centre_pixel": [
+        330.88,
+        592.83
+      ],
+      "tip_pixel": [
+        311.97,
+        261.83
+      ],
+      "tip_as_seen_mm": [
+        -49.38,
+        -31.5
+      ],
+      "marker_ids": [
+        10,
+        17
+      ],
+      "marker_count": 2,
+      "marker_ids_raw": [
+        10,
+        14,
+        17
+      ],
+      "rms_px": 1.076,
+      "lattice_ok": true,
+      "lattice_reason": null,
+      "range_mm": 171.89,
+      "cam_minus_tip_mm": 112.276,
+      "aim_ok": true,
+      "aim_reason": "",
+      "aim_plane_age_s": 0.45,
+      "aim_pose_delta_deg": 0.0,
+      "aim_square_reported": "c2",
+      "state": "red",
+      "refused": false,
+      "refusal": null,
+      "joints_deg": [
+        -0.09,
+        -54.64,
+        72.31,
+        39.6,
+        22.24,
+        38.62
+      ],
+      "labels_drawn": 17,
+      "png": "reports/task34_aim_diag_frames/frame_20_home_end.png"
+    }
+  ],
+  "legs": [
+    {
+      "leg": "HOME-start",
+      "response": {
+        "home_joints": {
+          "shoulder_pan": 0.1,
+          "shoulder_lift": -55.1,
+          "elbow_flex": 72.0,
+          "wrist_flex": 39.3,
+          "wrist_roll": 22.4,
+          "gripper": 38.4
+        },
+        "tool_mm": [
+          -6.1,
+          24.1,
+          157.6
+        ],
+        "inside_zone": true,
+        "executed": true,
+        "settle_deg": 0.3,
+        "pose": {
+          "tool_mm": [
+            -5.5,
+            24.5,
+            156.9
+          ],
+          "camera_mm": [
+            11.6,
+            -35.9,
+            176.8
+          ],
+          "camera_height_mm": 176.8,
+          "view_pitch_deg": 162.4,
+          "jaw_azimuth_deg": 2.0,
+          "tip_mm": [
+            -20.6,
+            -34.3,
+            64.6
+          ],
+          "joints_deg": {
+            "shoulder_pan": -0.09,
+            "shoulder_lift": -55.16,
+            "elbow_flex": 72.22,
+            "wrist_flex": 39.6,
+            "wrist_roll": 22.24,
+            "gripper": 38.62
+          },
+          "board": {
+            "x_mm": -11.5,
+            "y_mm": -37.7,
+            "z_mm": 423.8,
+            "yaw_deg": -165.5
+          }
+        }
+      }
+    },
+    {
+      "leg": "xyz-standoff",
+      "z": 120.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 56.8
+    },
+    {
+      "leg": "aim-dry",
+      "start_aim_mm": [
+        14.4,
+        -15.0,
+        19.3
+      ],
+      "final_error_mm": 1.08,
+      "target_roll": null,
+      "branch_ok": true
+    },
+    {
+      "leg": "2/12",
+      "z": 110.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 2.5,
+      "pose_tip_mm": [
+        14.7,
+        -10.0,
+        105.3
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.526,
+          -0.778,
+          -8.15
+        ],
+        "achieved_mm": [
+          0.182,
+          2.967,
+          -12.775
+        ],
+        "residual_mm": [
+          0.708,
+          3.745,
+          -4.624
+        ],
+        "error_mm": 5.99,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.511,
+        "before_mm": [
+          14.541,
+          -12.957,
+          118.105
+        ],
+        "after_mm": [
+          14.723,
+          -9.989,
+          105.331
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "3/12",
+      "z": 100.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.0,
+      "pose_tip_mm": [
+        14.7,
+        -10.9,
+        97.2
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.73,
+          -3.921,
+          -5.254
+        ],
+        "achieved_mm": [
+          -0.055,
+          -0.893,
+          -8.085
+        ],
+        "residual_mm": [
+          0.676,
+          3.029,
+          -2.831
+        ],
+        "error_mm": 4.2,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.058,
+        "before_mm": [
+          14.723,
+          -9.989,
+          105.331
+        ],
+        "after_mm": [
+          14.668,
+          -10.882,
+          97.246
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "4/12",
+      "z": 90.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.2,
+      "pose_tip_mm": [
+        14.7,
+        -10.6,
+        87.1
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.667,
+          -2.93,
+          -7.205
+        ],
+        "achieved_mm": [
+          0.017,
+          0.28,
+          -10.144
+        ],
+        "residual_mm": [
+          0.684,
+          3.21,
+          -2.939
+        ],
+        "error_mm": 4.41,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.186,
+        "before_mm": [
+          14.668,
+          -10.882,
+          97.246
+        ],
+        "after_mm": [
+          14.686,
+          -10.602,
+          87.102
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "5/12",
+      "z": 80.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.1,
+      "pose_tip_mm": [
+        14.7,
+        -9.9,
+        75.7
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.684,
+          -3.208,
+          -7.057
+        ],
+        "achieved_mm": [
+          0.044,
+          0.724,
+          -11.408
+        ],
+        "residual_mm": [
+          0.728,
+          3.932,
+          -4.351
+        ],
+        "error_mm": 5.91,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.291,
+        "before_mm": [
+          14.686,
+          -10.602,
+          87.102
+        ],
+        "after_mm": [
+          14.73,
+          -9.878,
+          75.694
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "6/12",
+      "z": 70.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.1,
+      "pose_tip_mm": [
+        14.7,
+        -9.8,
+        66.8
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.735,
+          -4.003,
+          -5.602
+        ],
+        "achieved_mm": [
+          0.004,
+          0.059,
+          -8.908
+        ],
+        "residual_mm": [
+          0.739,
+          4.062,
+          -3.306
+        ],
+        "error_mm": 5.29,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.036,
+        "before_mm": [
+          14.73,
+          -9.878,
+          75.694
+        ],
+        "after_mm": [
+          14.734,
+          -9.819,
+          66.786
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "7/12",
+      "z": 60.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.2,
+      "pose_tip_mm": [
+        14.8,
+        -8.8,
+        55.8
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.735,
+          -4.002,
+          -6.722
+        ],
+        "achieved_mm": [
+          0.061,
+          0.994,
+          -11.022
+        ],
+        "residual_mm": [
+          0.796,
+          4.995,
+          -4.3
+        ],
+        "error_mm": 6.64,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.135,
+        "before_mm": [
+          14.734,
+          -9.819,
+          66.786
+        ],
+        "after_mm": [
+          14.795,
+          -8.825,
+          55.763
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "8/12",
+      "z": 50.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.3,
+      "pose_tip_mm": [
+        14.8,
+        -8.4,
+        45.6
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.802,
+          -5.05,
+          -5.656
+        ],
+        "achieved_mm": [
+          0.028,
+          0.457,
+          -10.129
+        ],
+        "residual_mm": [
+          0.83,
+          5.507,
+          -4.473
+        ],
+        "error_mm": 7.14,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.945,
+        "before_mm": [
+          14.795,
+          -8.825,
+          55.763
+        ],
+        "after_mm": [
+          14.823,
+          -8.368,
+          45.635
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "9/12",
+      "z": 40.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.4,
+      "pose_tip_mm": [
+        14.9,
+        -7.8,
+        35.4
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.833,
+          -5.511,
+          -5.507
+        ],
+        "achieved_mm": [
+          0.033,
+          0.533,
+          -10.275
+        ],
+        "residual_mm": [
+          0.866,
+          6.045,
+          -4.768
+        ],
+        "error_mm": 7.75,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.873,
+        "before_mm": [
+          14.823,
+          -8.368,
+          45.635
+        ],
+        "after_mm": [
+          14.855,
+          -7.835,
+          35.359
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "10/12",
+      "z": 30.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.4,
+      "pose_tip_mm": [
+        14.9,
+        -7.6,
+        25.6
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.869,
+          -6.057,
+          -5.247
+        ],
+        "achieved_mm": [
+          0.017,
+          0.284,
+          -9.718
+        ],
+        "residual_mm": [
+          0.887,
+          6.341,
+          -4.471
+        ],
+        "error_mm": 7.81,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.758,
+        "before_mm": [
+          14.855,
+          -7.835,
+          35.359
+        ],
+        "after_mm": [
+          14.873,
+          -7.551,
+          25.641
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "11/12",
+      "z": 20.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.5,
+      "pose_tip_mm": [
+        14.9,
+        -7.7,
+        16.0
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.886,
+          -6.325,
+          -5.542
+        ],
+        "achieved_mm": [
+          -0.006,
+          -0.102,
+          -9.598
+        ],
+        "residual_mm": [
+          0.88,
+          6.223,
+          -4.056
+        ],
+        "error_mm": 7.48,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.753,
+        "before_mm": [
+          14.873,
+          -7.551,
+          25.641
+        ],
+        "after_mm": [
+          14.867,
+          -7.653,
+          16.043
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "12/12",
+      "z": 10.0,
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.6,
+      "pose_tip_mm": [
+        14.9,
+        -7.9,
+        6.5
+      ],
+      "achieved": {
+        "commanded_mm": [
+          -0.878,
+          -6.206,
+          -5.963
+        ],
+        "achieved_mm": [
+          -0.014,
+          -0.224,
+          -9.528
+        ],
+        "residual_mm": [
+          0.865,
+          5.983,
+          -3.565
+        ],
+        "error_mm": 7.02,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.778,
+        "before_mm": [
+          14.867,
+          -7.653,
+          16.043
+        ],
+        "after_mm": [
+          14.853,
+          -7.877,
+          6.515
+        ],
+        "min_dz_frac": null
+      },
+      "roll_after": 22.24
+    },
+    {
+      "leg": "HOME-end",
+      "response": {
+        "home_joints": {
+          "shoulder_pan": 0.1,
+          "shoulder_lift": -55.1,
+          "elbow_flex": 72.0,
+          "wrist_flex": 39.3,
+          "wrist_roll": 22.4,
+          "gripper": 38.4
+        },
+        "tool_mm": [
+          -6.1,
+          24.1,
+          157.6
+        ],
+        "inside_zone": true,
+        "executed": true,
+        "settle_deg": 0.46,
+        "pose": {
+          "tool_mm": [
+            -5.9,
+            23.7,
+            157.8
+          ],
+          "camera_mm": [
+            11.1,
+            -36.7,
+            177.9
+          ],
+          "camera_height_mm": 177.9,
+          "view_pitch_deg": 162.3,
+          "jaw_azimuth_deg": 1.9,
+          "tip_mm": [
+            -21.2,
+            -35.3,
+            65.7
+          ],
+          "joints_deg": {
+            "shoulder_pan": 0.0,
+            "shoulder_lift": -54.64,
+            "elbow_flex": 71.6,
+            "wrist_flex": 39.6,
+            "wrist_roll": 22.24,
+            "gripper": 38.62
+          },
+          "board": {
+            "x_mm": -11.5,
+            "y_mm": -37.7,
+            "z_mm": 423.8,
+            "yaw_deg": -165.5
+          }
+        }
+      }
+    }
+  ],
+  "faults": [],
+  "branch_flips": [],
+  "notes": [
+    "diagnostic only: no code change, no deploy, no push, no gripper",
+    "aim pixel/board mm are read from live /state aim_point",
+    "e4 centre pixel is projected from the marker solve on the same frame",
+    "tip_pixel is a mount constant (diagnostic only)"
+  ],
+  "aim": {
+    "target_mm": [
+      14.0,
+      -14.0
+    ],
+    "start_aim_mm": [
+      14.4,
+      -15.0,
+      19.3
+    ],
+    "final_aim_mm": [
+      14.4,
+      -15.0,
+      19.3
+    ],
+    "final_error_mm": 1.08,
+    "square": "e4",
+    "aim_pixel": [
+      83.6,
+      266.35
+    ],
+    "offset_px": 228.41,
+    "iterations": 1,
+    "stalled": false
+  },
+  "finished": "2026-11-30T15:44:59-0500",
+  "gif": {
+    "path": "reports/task34_aim_diag.gif",
+    "bytes": 6816844,
+    "n_frames_written": 21,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1948,
+          "height": 1002,
+          "avg_frame_rate": "5/6",
+          "duration": "25.200000",
+          "nb_read_frames": "21"
+        }
+      ],
+      "format": {
+        "duration": "25.200000",
+        "size": "6816844"
+      }
+    }
+  },
+  "checks": {
+    "n_frames": 21,
+    "n_descent_frames": 18,
+    "n_legs_captured": 12,
+    "starts_on_home": true,
+    "ends_on_home": true,
+    "first_label": "HOME (stored pose)",
+    "last_label": "HOME (returned)",
+    "max_abs_delta_mm": 7.16,
+    "mean_abs_delta_mm": 6.01,
+    "min_abs_delta_mm": 1.17,
+    "frames_inside_square": 18,
+    "frames_inside_unknown": 0,
+    "frames_delta_known": 18,
+    "per_frame_delta": [
+      {
+        "index": 1,
+        "delta_mm": {
+          "dx": 0.4,
+          "dy": -1.1,
+          "d": 1.17
+        }
+      },
+      {
+        "index": 2,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 7.1,
+          "d": 7.16
+        }
+      },
+      {
+        "index": 3,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 4.7,
+          "d": 4.77
+        }
+      },
+      {
+        "index": 4,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 4.7,
+          "d": 4.77
+        }
+      },
+      {
+        "index": 5,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 5.9,
+          "d": 5.95
+        }
+      },
+      {
+        "index": 6,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 5.3,
+          "d": 5.36
+        }
+      },
+      {
+        "index": 7,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.5,
+          "d": 6.56
+        }
+      },
+      {
+        "index": 8,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.5,
+          "d": 6.56
+        }
+      },
+      {
+        "index": 9,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.5,
+          "d": 6.56
+        }
+      },
+      {
+        "index": 10,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.8,
+          "d": 6.86
+        }
+      },
+      {
+        "index": 11,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.9,
+          "d": 6.96
+        }
+      },
+      {
+        "index": 12,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.9,
+          "d": 6.96
+        }
+      },
+      {
+        "index": 13,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.9,
+          "d": 6.96
+        }
+      },
+      {
+        "index": 14,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.9,
+          "d": 6.96
+        }
+      },
+      {
+        "index": 15,
+        "delta_mm": {
+          "dx": 0.9,
+          "dy": 6.5,
+          "d": 6.56
+        }
+      },
+      {
+        "index": 16,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 6.0,
+          "d": 6.05
+        }
+      },
+      {
+        "index": 17,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 6.0,
+          "d": 6.05
+        }
+      },
+      {
+        "index": 18,
+        "delta_mm": {
+          "dx": 0.8,
+          "dy": 6.0,
+          "d": 6.05
+        }
+      }
+    ],
+    "any_no_solve_frames": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "screen": [
+    {
+      "index": 0,
+      "fk_e4_pixel": [
+        367.3,
+        527.4
+      ],
+      "fk_edge_px": 153.9,
+      "aim_vs_centre_px": 401.9,
+      "aim_vs_centre_mm": 73.1,
+      "fk_vs_marker_px": 69.3,
+      "fk_aim_gap_px": 364.4
+    },
+    {
+      "index": 1,
+      "fk_e4_pixel": [
+        64.7,
+        267.6
+      ],
+      "fk_edge_px": 112.7,
+      "aim_vs_centre_px": 70.1,
+      "aim_vs_centre_mm": 17.4,
+      "fk_vs_marker_px": 61.5,
+      "fk_aim_gap_px": 11.7
+    },
+    {
+      "index": 2,
+      "fk_e4_pixel": [
+        48.9,
+        249.9
+      ],
+      "fk_edge_px": 121.0,
+      "aim_vs_centre_px": 82.6,
+      "aim_vs_centre_mm": 19.1,
+      "fk_vs_marker_px": 65.4,
+      "fk_aim_gap_px": 47.7
+    },
+    {
+      "index": 3,
+      "fk_e4_pixel": [
+        68.2,
+        254.3
+      ],
+      "fk_edge_px": 124.4,
+      "aim_vs_centre_px": 90.1,
+      "aim_vs_centre_mm": 20.3,
+      "fk_vs_marker_px": 67.8,
+      "fk_aim_gap_px": 39.6
+    },
+    {
+      "index": 4,
+      "fk_e4_pixel": [
+        82.4,
+        253.5
+      ],
+      "fk_edge_px": 129.9,
+      "aim_vs_centre_px": 102.1,
+      "aim_vs_centre_mm": 22.0,
+      "fk_vs_marker_px": 73.1,
+      "fk_aim_gap_px": 43.1
+    },
+    {
+      "index": 5,
+      "fk_e4_pixel": [
+        94.5,
+        249.5
+      ],
+      "fk_edge_px": 137.3,
+      "aim_vs_centre_px": 103.0,
+      "aim_vs_centre_mm": 21.0,
+      "fk_vs_marker_px": 68.8,
+      "fk_aim_gap_px": 52.7
+    },
+    {
+      "index": 6,
+      "fk_e4_pixel": [
+        112.1,
+        250.2
+      ],
+      "fk_edge_px": 142.9,
+      "aim_vs_centre_px": 108.9,
+      "aim_vs_centre_mm": 21.3,
+      "fk_vs_marker_px": 75.8,
+      "fk_aim_gap_px": 46.7
+    },
+    {
+      "index": 7,
+      "fk_e4_pixel": [
+        126.9,
+        245.7
+      ],
+      "fk_edge_px": 151.6,
+      "aim_vs_centre_px": 108.6,
+      "aim_vs_centre_mm": 20.0,
+      "fk_vs_marker_px": 71.2,
+      "fk_aim_gap_px": 56.4
+    },
+    {
+      "index": 8,
+      "fk_e4_pixel": [
+        126.9,
+        245.7
+      ],
+      "fk_edge_px": 151.6,
+      "aim_vs_centre_px": 110.2,
+      "aim_vs_centre_mm": 20.3,
+      "fk_vs_marker_px": 71.3,
+      "fk_aim_gap_px": 58.0
+    },
+    {
+      "index": 9,
+      "fk_e4_pixel": [
+        126.9,
+        245.7
+      ],
+      "fk_edge_px": 151.6,
+      "aim_vs_centre_px": 110.0,
+      "aim_vs_centre_mm": 20.3,
+      "fk_vs_marker_px": 71.1,
+      "fk_aim_gap_px": 57.9
+    },
+    {
+      "index": 10,
+      "fk_e4_pixel": [
+        146.1,
+        243.4
+      ],
+      "fk_edge_px": 160.2,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 11,
+      "fk_e4_pixel": [
+        168.5,
+        241.1
+      ],
+      "fk_edge_px": 169.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 12,
+      "fk_e4_pixel": [
+        193.3,
+        239.3
+      ],
+      "fk_edge_px": 179.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 13,
+      "fk_e4_pixel": [
+        193.3,
+        239.3
+      ],
+      "fk_edge_px": 179.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 14,
+      "fk_e4_pixel": [
+        193.3,
+        239.3
+      ],
+      "fk_edge_px": 179.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 15,
+      "fk_e4_pixel": [
+        223.0,
+        238.6
+      ],
+      "fk_edge_px": 190.7,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 16,
+      "fk_e4_pixel": [
+        256.7,
+        238.2
+      ],
+      "fk_edge_px": 202.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 17,
+      "fk_e4_pixel": [
+        256.7,
+        238.2
+      ],
+      "fk_edge_px": 202.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 18,
+      "fk_e4_pixel": [
+        256.7,
+        238.2
+      ],
+      "fk_edge_px": 202.8,
+      "aim_vs_centre_px": null,
+      "aim_vs_centre_mm": null,
+      "fk_vs_marker_px": null
+    },
+    {
+      "index": 19,
+      "fk_e4_pixel": [
+        65.2,
+        268.3
+      ],
+      "fk_edge_px": 112.3,
+      "aim_vs_centre_px": 64.5,
+      "aim_vs_centre_mm": 16.1,
+      "fk_vs_marker_px": 59.6,
+      "fk_aim_gap_px": 5.7
+    },
+    {
+      "index": 20,
+      "fk_e4_pixel": [
+        360.0,
+        524.0
+      ],
+      "fk_edge_px": 154.9,
+      "aim_vs_centre_px": 397.0,
+      "aim_vs_centre_mm": 71.7,
+      "fk_vs_marker_px": 74.8,
+      "fk_aim_gap_px": 362.3
+    }
+  ],
+  "geometry": {
+    "camera_perp_off_axis_mm": 64.56,
+    "camera_z_in_tool_mm": -13.15,
+    "cam_axis_vs_tool_axis_deg": 34.13,
+    "note": "tool axis = +z of the flange through the jaw tip; camera axis is the optical axis in the same frame"
+  }
+}
