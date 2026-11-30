@@ -166,8 +166,8 @@ roles, not two rigs.
 | `rig_profile/static.json` + manifest | two declared derived fovys added; regenerated with the project's own builder. |
 | `tools/rig_profile_build.py` | declares those two fovys so `--write` reproduces the profile. |
 
-Diff summary (tracked files, before the new files are counted):
-`16 files changed, 92 insertions(+), 47 deletions(-)`; new files
+Diff summary: the commit is `41 files changed, 3502 insertions(+), 47 deletions(-)`
+— of the tracked files, `16 changed, +92/-47`; the rest is new. New files
 `chess_sim/rig.py`, six `tests/test_*_contract.py`, `tests/_rigprobe.py`,
 `tools/rig_consumer_map.py`, `tools/task25_regressions.py`,
 `tools/task25_config_map.py`, `tools/rig_viewset.py`.
