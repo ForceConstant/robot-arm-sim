@@ -1,0 +1,3769 @@
+{
+ "task": 27,
+ "title": "rel dz legs: commanded vs achieved, legacy vs graded rule",
+ "date": "2026-11-30T11:09:01-0500",
+ "head": "8d384f65290c8a661f20bfd5dd6dacb8bded87cb",
+ "sim": "MuJoCo printed scene; scene position actuators advance the physics per command; Live move path in-process",
+ "command": "rel dz_mm (board-frame +z); achieved = FK tip after - before",
+ "settle_periods": 36,
+ "rules": {
+  "legacy": {},
+  "new": {
+   "tolerance_mm": 1.0,
+   "min_dz_frac": 0.75
+  }
+ },
+ "profiles": {
+  "physics": {
+   "deadband_deg": 0.0
+  },
+  "physics_deadband25": {
+   "deadband_deg": 2.5
+  }
+ },
+ "poses": {
+  "home": {
+   "goal_joints_deg": [
+    0.1,
+    -55.1,
+    72.0,
+    39.3,
+    22.4,
+    38.4
+   ],
+   "held_joints_deg": [
+    0.1,
+    -55.09,
+    72.03,
+    39.31,
+    0.9,
+    -0.08
+   ],
+   "tip_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ]
+  },
+  "centre_0_0": {
+   "goal_joints_deg": [
+    -4.75,
+    -25.91,
+    33.25,
+    82.67,
+    22.4,
+    38.4
+   ],
+   "held_joints_deg": [
+    -4.75,
+    -25.89,
+    33.27,
+    82.67,
+    1.09,
+    -0.08
+   ],
+   "tip_mm": [
+    0.0,
+    0.2,
+    85.0
+   ]
+  },
+  "corner_115": {
+   "goal_joints_deg": [
+    -89.92,
+    -51.35,
+    60.3,
+    81.05,
+    22.4,
+    38.4
+   ],
+   "held_joints_deg": [
+    -89.92,
+    -51.35,
+    60.33,
+    81.05,
+    1.24,
+    -0.08
+   ],
+   "tip_mm": [
+    114.9,
+    115.0,
+    59.9
+   ]
+  }
+ },
+ "trials": [
+  {
+   "trial": 0,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -35.0,
+    66.9
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.077,
+     0.294,
+     1.304
+    ],
+    "residual_mm": [
+     0.077,
+     0.294,
+     -0.696
+    ],
+    "error_mm": 0.76,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.652,
+    "before_mm": [
+     -21.506,
+     -35.263,
+     65.625
+    ],
+    "after_mm": [
+     -21.43,
+     -34.97,
+     66.929
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 11
+  },
+  {
+   "trial": 1,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -35.0,
+    66.9
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 65% of the commanded dz (+1.30 of +2.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.076,
+     0.293,
+     1.305
+    ],
+    "residual_mm": [
+     0.076,
+     0.293,
+     -0.695
+    ],
+    "error_mm": 0.76,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.652,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.43,
+     -34.971,
+     66.93
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": 0.1,
+      "shoulder_lift": -58.92,
+      "elbow_flex": 67.86,
+      "wrist_flex": 43.81,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.25,
+     "overshoot_commands": 6,
+     "final_commands": 5
+    }
+   }
+  },
+  {
+   "trial": 2,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.7,
+    67.2
+   ],
+   "achieved_dz_mm": 1.6,
+   "frac_dz": 0.533,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.155,
+     0.592,
+     1.574
+    ],
+    "residual_mm": [
+     0.155,
+     0.592,
+     -1.426
+    ],
+    "error_mm": 1.55,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.525,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.352,
+     -34.671,
+     67.199
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 12
+  },
+  {
+   "trial": 3,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.7,
+    67.2
+   ],
+   "achieved_dz_mm": 1.6,
+   "frac_dz": 0.533,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 52% of the commanded dz (+1.57 of +3.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.155,
+     0.592,
+     1.574
+    ],
+    "residual_mm": [
+     0.155,
+     0.592,
+     -1.426
+    ],
+    "error_mm": 1.55,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.525,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.352,
+     -34.671,
+     67.199
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": 0.1,
+      "shoulder_lift": -59.08,
+      "elbow_flex": 67.52,
+      "wrist_flex": 44.3,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.03,
+     "overshoot_commands": 7,
+     "final_commands": 5
+    }
+   }
+  },
+  {
+   "trial": 4,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.8,
+    69.2
+   ],
+   "achieved_dz_mm": 3.6,
+   "frac_dz": 0.72,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.3,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.13,
+     0.499,
+     3.609
+    ],
+    "residual_mm": [
+     0.13,
+     0.499,
+     -1.391
+    ],
+    "error_mm": 1.48,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.722,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.376,
+     -34.765,
+     69.235
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 13
+  },
+  {
+   "trial": 5,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.8,
+    69.2
+   ],
+   "achieved_dz_mm": 3.6,
+   "frac_dz": 0.72,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 72% of the commanded dz (+3.61 of +5.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.3,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.13,
+     0.499,
+     3.609
+    ],
+    "residual_mm": [
+     0.13,
+     0.499,
+     -1.391
+    ],
+    "error_mm": 1.48,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.722,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.376,
+     -34.765,
+     69.235
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": 0.1,
+      "shoulder_lift": -59.37,
+      "elbow_flex": 66.83,
+      "wrist_flex": 45.27,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.37,
+     "overshoot_commands": 8,
+     "final_commands": 5
+    }
+   }
+  },
+  {
+   "trial": 6,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.8,
+    71.9
+   ],
+   "achieved_dz_mm": 6.3,
+   "frac_dz": 0.787,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.5,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     0.127,
+     0.489,
+     6.23
+    ],
+    "residual_mm": [
+     0.127,
+     0.489,
+     -1.77
+    ],
+    "error_mm": 1.84,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.779,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.379,
+     -34.775,
+     71.856
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.6,
+   "take_up_applied": true,
+   "commands": 15
+  },
+  {
+   "trial": 7,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.4,
+    -34.8,
+    71.9
+   ],
+   "achieved_dz_mm": 6.3,
+   "frac_dz": 0.787,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.5,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     0.127,
+     0.489,
+     6.23
+    ],
+    "residual_mm": [
+     0.127,
+     0.489,
+     -1.77
+    ],
+    "error_mm": 1.84,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.779,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.379,
+     -34.775,
+     71.856
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.6,
+   "take_up_applied": true,
+   "commands": 15
+  },
+  {
+   "trial": 8,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.5,
+    -35.1,
+    75.6
+   ],
+   "achieved_dz_mm": 10.0,
+   "frac_dz": 0.833,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.8,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.051,
+     0.194,
+     9.936
+    ],
+    "residual_mm": [
+     0.051,
+     0.194,
+     -2.064
+    ],
+    "error_mm": 2.07,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.828,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.455,
+     -35.069,
+     75.562
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.9,
+   "take_up_applied": true,
+   "commands": 18
+  },
+  {
+   "trial": 9,
+   "profile": "physics",
+   "pose": "home",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.5,
+    -35.1,
+    75.6
+   ],
+   "achieved_dz_mm": 10.0,
+   "frac_dz": 0.833,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.8,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.051,
+     0.194,
+     9.936
+    ],
+    "residual_mm": [
+     0.051,
+     0.194,
+     -2.064
+    ],
+    "error_mm": 2.07,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.828,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.455,
+     -35.069,
+     75.562
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.9,
+   "take_up_applied": true,
+   "commands": 18
+  },
+  {
+   "trial": 10,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.3,
+    86.5
+   ],
+   "achieved_dz_mm": 1.5,
+   "frac_dz": 0.75,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.02,
+     0.114,
+     1.451
+    ],
+    "residual_mm": [
+     0.02,
+     0.114,
+     -0.549
+    ],
+    "error_mm": 0.56,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.726,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.047,
+     0.281,
+     86.458
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.1,
+   "take_up_applied": true,
+   "commands": 11
+  },
+  {
+   "trial": 11,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.3,
+    86.5
+   ],
+   "achieved_dz_mm": 1.5,
+   "frac_dz": 0.75,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 73% of the commanded dz (+1.45 of +2.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.02,
+     0.114,
+     1.451
+    ],
+    "residual_mm": [
+     0.02,
+     0.114,
+     -0.549
+    ],
+    "error_mm": 0.56,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.726,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.047,
+     0.281,
+     86.458
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": -4.75,
+      "shoulder_lift": -25.99,
+      "elbow_flex": 29.05,
+      "wrist_flex": 86.98,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.09,
+     "overshoot_commands": 6,
+     "final_commands": 5
+    }
+   }
+  },
+  {
+   "trial": 12,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.2,
+    88.0
+   ],
+   "achieved_dz_mm": 3.0,
+   "frac_dz": 1.0,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.013,
+     0.073,
+     2.986
+    ],
+    "residual_mm": [
+     0.013,
+     0.073,
+     -0.014
+    ],
+    "error_mm": 0.08,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.995,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.04,
+     0.239,
+     87.992
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 10
+  },
+  {
+   "trial": 13,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.2,
+    88.0
+   ],
+   "achieved_dz_mm": 3.0,
+   "frac_dz": 1.0,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.013,
+     0.073,
+     2.986
+    ],
+    "residual_mm": [
+     0.013,
+     0.073,
+     -0.014
+    ],
+    "error_mm": 0.08,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.995,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.04,
+     0.239,
+     87.992
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 10
+  },
+  {
+   "trial": 14,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.3,
+    89.4
+   ],
+   "achieved_dz_mm": 4.4,
+   "frac_dz": 0.88,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.031,
+     0.177,
+     4.358
+    ],
+    "residual_mm": [
+     0.031,
+     0.177,
+     -0.642
+    ],
+    "error_mm": 0.67,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.872,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.058,
+     0.344,
+     89.365
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": true,
+   "commands": 12
+  },
+  {
+   "trial": 15,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.3,
+    89.4
+   ],
+   "achieved_dz_mm": 4.4,
+   "frac_dz": 0.88,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.031,
+     0.177,
+     4.358
+    ],
+    "residual_mm": [
+     0.031,
+     0.177,
+     -0.642
+    ],
+    "error_mm": 0.67,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.872,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.058,
+     0.344,
+     89.365
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": true,
+   "commands": 12
+  },
+  {
+   "trial": 16,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.4,
+    92.1
+   ],
+   "achieved_dz_mm": 7.1,
+   "frac_dz": 0.887,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.4,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     0.033,
+     0.192,
+     7.115
+    ],
+    "residual_mm": [
+     0.033,
+     0.192,
+     -0.885
+    ],
+    "error_mm": 0.91,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.889,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.061,
+     0.359,
+     92.122
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 14
+  },
+  {
+   "trial": 17,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.4,
+    92.1
+   ],
+   "achieved_dz_mm": 7.1,
+   "frac_dz": 0.887,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.4,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     0.033,
+     0.192,
+     7.115
+    ],
+    "residual_mm": [
+     0.033,
+     0.192,
+     -0.885
+    ],
+    "error_mm": 0.91,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.889,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.061,
+     0.359,
+     92.122
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 14
+  },
+  {
+   "trial": 18,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.5,
+    95.9
+   ],
+   "achieved_dz_mm": 10.9,
+   "frac_dz": 0.908,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.6,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.053,
+     0.31,
+     10.9
+    ],
+    "residual_mm": [
+     0.053,
+     0.31,
+     -1.1
+    ],
+    "error_mm": 1.14,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.908,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.081,
+     0.477,
+     95.907
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": true,
+   "commands": 16
+  },
+  {
+   "trial": 19,
+   "profile": "physics",
+   "pose": "centre_0_0",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.5,
+    95.9
+   ],
+   "achieved_dz_mm": 10.9,
+   "frac_dz": 0.908,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.6,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.053,
+     0.31,
+     10.9
+    ],
+    "residual_mm": [
+     0.053,
+     0.31,
+     -1.1
+    ],
+    "error_mm": 1.14,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.908,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.081,
+     0.477,
+     95.907
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": true,
+   "commands": 16
+  },
+  {
+   "trial": 20,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.7,
+    115.1,
+    61.4
+   ],
+   "achieved_dz_mm": 1.5,
+   "frac_dz": 0.75,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.199,
+     0.052,
+     1.461
+    ],
+    "residual_mm": [
+     -0.199,
+     0.052,
+     -0.539
+    ],
+    "error_mm": 0.58,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.73,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.684,
+     115.082,
+     61.388
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.1,
+   "take_up_applied": true,
+   "commands": 11
+  },
+  {
+   "trial": 21,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.7,
+    115.1,
+    61.4
+   ],
+   "achieved_dz_mm": 1.5,
+   "frac_dz": 0.75,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 73% of the commanded dz (+1.46 of +2.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.199,
+     0.052,
+     1.461
+    ],
+    "residual_mm": [
+     -0.199,
+     0.052,
+     -0.539
+    ],
+    "error_mm": 0.58,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.73,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.684,
+     115.082,
+     61.388
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": -89.92,
+      "shoulder_lift": -51.48,
+      "elbow_flex": 56.09,
+      "wrist_flex": 85.42,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.14,
+     "overshoot_commands": 6,
+     "final_commands": 5
+    }
+   }
+  },
+  {
+   "trial": 22,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.0,
+    115.0,
+    62.9
+   ],
+   "achieved_dz_mm": 3.0,
+   "frac_dz": 1.0,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.151,
+     -0.039,
+     2.958
+    ],
+    "residual_mm": [
+     0.151,
+     -0.039,
+     -0.042
+    ],
+    "error_mm": 0.16,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.986,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.034,
+     114.991,
+     62.886
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 10
+  },
+  {
+   "trial": 23,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.0,
+    115.0,
+    62.9
+   ],
+   "achieved_dz_mm": 3.0,
+   "frac_dz": 1.0,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.151,
+     -0.039,
+     2.958
+    ],
+    "residual_mm": [
+     0.151,
+     -0.039,
+     -0.042
+    ],
+    "error_mm": 0.16,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.986,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.034,
+     114.991,
+     62.886
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 10
+  },
+  {
+   "trial": 24,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.7,
+    114.8,
+    63.7
+   ],
+   "achieved_dz_mm": 3.8,
+   "frac_dz": 0.76,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.866,
+     -0.225,
+     3.782
+    ],
+    "residual_mm": [
+     0.866,
+     -0.225,
+     -1.218
+    ],
+    "error_mm": 1.51,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.756,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.749,
+     114.805,
+     63.709
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": false,
+   "commands": 2
+  },
+  {
+   "trial": 25,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.7,
+    114.8,
+    63.7
+   ],
+   "achieved_dz_mm": 3.8,
+   "frac_dz": 0.76,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.866,
+     -0.225,
+     3.782
+    ],
+    "residual_mm": [
+     0.866,
+     -0.225,
+     -1.218
+    ],
+    "error_mm": 1.51,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.756,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.749,
+     114.805,
+     63.709
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": false,
+   "commands": 2
+  },
+  {
+   "trial": 26,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    116.5,
+    114.6,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 0.925,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.4,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     1.572,
+     -0.409,
+     7.361
+    ],
+    "residual_mm": [
+     1.572,
+     -0.409,
+     -0.639
+    ],
+    "error_mm": 1.75,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.92,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     116.455,
+     114.621,
+     67.289
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.5,
+   "take_up_applied": false,
+   "commands": 4
+  },
+  {
+   "trial": 27,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    116.5,
+    114.6,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 0.925,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.4,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     1.572,
+     -0.409,
+     7.361
+    ],
+    "residual_mm": [
+     1.572,
+     -0.409,
+     -0.639
+    ],
+    "error_mm": 1.75,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.92,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     116.455,
+     114.621,
+     67.289
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.5,
+   "take_up_applied": false,
+   "commands": 4
+  },
+  {
+   "trial": 28,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.5,
+    114.9,
+    71.4
+   ],
+   "achieved_dz_mm": 11.5,
+   "frac_dz": 0.958,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.7,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.61,
+     -0.159,
+     11.482
+    ],
+    "residual_mm": [
+     0.61,
+     -0.159,
+     -0.518
+    ],
+    "error_mm": 0.82,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.957,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.493,
+     114.872,
+     71.41
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": false,
+   "commands": 7
+  },
+  {
+   "trial": 29,
+   "profile": "physics",
+   "pose": "corner_115",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.5,
+    114.9,
+    71.4
+   ],
+   "achieved_dz_mm": 11.5,
+   "frac_dz": 0.958,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.7,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     0.61,
+     -0.159,
+     11.482
+    ],
+    "residual_mm": [
+     0.61,
+     -0.159,
+     -0.518
+    ],
+    "error_mm": 0.82,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.957,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.493,
+     114.872,
+     71.41
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": false,
+   "commands": 7
+  },
+  {
+   "trial": 30,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.6,
+    -35.5,
+    67.3
+   ],
+   "achieved_dz_mm": 1.7,
+   "frac_dz": 0.85,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.074,
+     -0.281,
+     1.712
+    ],
+    "residual_mm": [
+     -0.074,
+     -0.281,
+     -0.288
+    ],
+    "error_mm": 0.41,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.856,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.58,
+     -35.545,
+     67.338
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 26
+  },
+  {
+   "trial": 31,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.6,
+    -35.5,
+    67.3
+   ],
+   "achieved_dz_mm": 1.7,
+   "frac_dz": 0.85,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.074,
+     -0.281,
+     1.712
+    ],
+    "residual_mm": [
+     -0.074,
+     -0.281,
+     -0.288
+    ],
+    "error_mm": 0.41,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.856,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.58,
+     -35.545,
+     67.338
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 26
+  },
+  {
+   "trial": 32,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.6,
+    -35.5,
+    67.8
+   ],
+   "achieved_dz_mm": 2.2,
+   "frac_dz": 0.733,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     -0.06,
+     -0.227,
+     2.143
+    ],
+    "residual_mm": [
+     -0.06,
+     -0.227,
+     -0.857
+    ],
+    "error_mm": 0.89,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.714,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.566,
+     -35.491,
+     67.768
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 26
+  },
+  {
+   "trial": 33,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -21.6,
+    -35.5,
+    67.8
+   ],
+   "achieved_dz_mm": 2.2,
+   "frac_dz": 0.733,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 71% of the commanded dz (+2.14 of +3.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     -0.06,
+     -0.227,
+     2.143
+    ],
+    "residual_mm": [
+     -0.06,
+     -0.227,
+     -0.857
+    ],
+    "error_mm": 0.89,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.714,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -21.566,
+     -35.491,
+     67.768
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": 0.1,
+      "shoulder_lift": -59.08,
+      "elbow_flex": 67.52,
+      "wrist_flex": 44.3,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 2.31,
+     "overshoot_commands": 13,
+     "final_commands": 13
+    }
+   }
+  },
+  {
+   "trial": 34,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -22.4,
+    -38.8,
+    73.2
+   ],
+   "achieved_dz_mm": 7.6,
+   "frac_dz": 1.52,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     -0.926,
+     -3.549,
+     7.539
+    ],
+    "residual_mm": [
+     -0.926,
+     -3.549,
+     2.539
+    ],
+    "error_mm": 4.46,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 1.508,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -22.432,
+     -38.812,
+     73.165
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 28
+  },
+  {
+   "trial": 35,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -22.4,
+    -38.8,
+    73.2
+   ],
+   "achieved_dz_mm": 7.6,
+   "frac_dz": 1.52,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     -0.926,
+     -3.549,
+     7.539
+    ],
+    "residual_mm": [
+     -0.926,
+     -3.549,
+     2.539
+    ],
+    "error_mm": 4.46,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 1.508,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -22.432,
+     -38.812,
+     73.165
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 28
+  },
+  {
+   "trial": 36,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -24.0,
+    -44.8,
+    87.8
+   ],
+   "achieved_dz_mm": 22.2,
+   "frac_dz": 2.775,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -2.475,
+     -9.501,
+     22.174
+    ],
+    "residual_mm": [
+     -2.475,
+     -9.501,
+     14.174
+    ],
+    "error_mm": 17.24,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 2.772,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -23.981,
+     -44.765,
+     87.799
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.6,
+   "take_up_applied": true,
+   "commands": 165
+  },
+  {
+   "trial": 37,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -24.0,
+    -44.8,
+    87.8
+   ],
+   "achieved_dz_mm": 22.2,
+   "frac_dz": 2.775,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -2.475,
+     -9.501,
+     22.174
+    ],
+    "residual_mm": [
+     -2.475,
+     -9.501,
+     14.174
+    ],
+    "error_mm": 17.24,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 2.772,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -23.981,
+     -44.765,
+     87.799
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.6,
+   "take_up_applied": true,
+   "commands": 165
+  },
+  {
+   "trial": 38,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -19.6,
+    -28.1,
+    68.9
+   ],
+   "achieved_dz_mm": 3.3,
+   "frac_dz": 0.275,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.1,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     1.861,
+     7.146,
+     3.297
+    ],
+    "residual_mm": [
+     1.861,
+     7.146,
+     -8.703
+    ],
+    "error_mm": 11.41,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 0.275,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -19.645,
+     -28.118,
+     68.923
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.9,
+   "take_up_applied": true,
+   "commands": 163
+  },
+  {
+   "trial": 39,
+   "profile": "physics_deadband25",
+   "pose": "home",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    -21.5,
+    -35.3,
+    65.6
+   ],
+   "after_mm": [
+    -19.6,
+    -28.1,
+    68.9
+   ],
+   "achieved_dz_mm": 3.3,
+   "frac_dz": 0.275,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 27% of the commanded dz (+3.30 of +12.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 11.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     1.861,
+     7.146,
+     3.297
+    ],
+    "residual_mm": [
+     1.861,
+     7.146,
+     -8.703
+    ],
+    "error_mm": 11.41,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.275,
+    "before_mm": [
+     -21.506,
+     -35.264,
+     65.626
+    ],
+    "after_mm": [
+     -19.645,
+     -28.118,
+     68.923
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": 0.1,
+      "shoulder_lift": -60.21,
+      "elbow_flex": 64.34,
+      "wrist_flex": 48.57,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 0.57,
+     "overshoot_commands": 13,
+     "final_commands": 150
+    }
+   }
+  },
+  {
+   "trial": 40,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.1,
+    86.3
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.011,
+     -0.061,
+     1.263
+    ],
+    "residual_mm": [
+     -0.011,
+     -0.061,
+     -0.737
+    ],
+    "error_mm": 0.74,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.631,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.017,
+     0.106,
+     86.269
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.1,
+   "take_up_applied": true,
+   "commands": 26
+  },
+  {
+   "trial": 41,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.0,
+    0.1,
+    86.3
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 63% of the commanded dz (+1.26 of +2.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     -0.011,
+     -0.061,
+     1.263
+    ],
+    "residual_mm": [
+     -0.011,
+     -0.061,
+     -0.737
+    ],
+    "error_mm": 0.74,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.631,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.017,
+     0.106,
+     86.269
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": -4.75,
+      "shoulder_lift": -25.99,
+      "elbow_flex": 29.05,
+      "wrist_flex": 86.98,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 1.33,
+     "overshoot_commands": 13,
+     "final_commands": 13
+    }
+   }
+  },
+  {
+   "trial": 42,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.8,
+    92.4
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 2.467,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.113,
+     0.658,
+     7.43
+    ],
+    "residual_mm": [
+     0.113,
+     0.658,
+     4.43
+    ],
+    "error_mm": 4.48,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 2.477,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.141,
+     0.825,
+     92.436
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 163
+  },
+  {
+   "trial": 43,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    0.1,
+    0.8,
+    92.4
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 2.467,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     0.113,
+     0.658,
+     7.43
+    ],
+    "residual_mm": [
+     0.113,
+     0.658,
+     4.43
+    ],
+    "error_mm": 4.48,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 2.477,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     0.141,
+     0.825,
+     92.436
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 163
+  },
+  {
+   "trial": 44,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.7,
+    -4.0,
+    92.0
+   ],
+   "achieved_dz_mm": 7.0,
+   "frac_dz": 1.4,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 10.8,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     -0.717,
+     -4.169,
+     6.991
+    ],
+    "residual_mm": [
+     -0.717,
+     -4.169,
+     1.991
+    ],
+    "error_mm": 4.68,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 1.398,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.689,
+     -4.002,
+     91.998
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": true,
+   "commands": 158
+  },
+  {
+   "trial": 45,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.7,
+    -4.0,
+    92.0
+   ],
+   "achieved_dz_mm": 7.0,
+   "frac_dz": 1.4,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 10.8,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     -0.717,
+     -4.169,
+     6.991
+    ],
+    "residual_mm": [
+     -0.717,
+     -4.169,
+     1.991
+    ],
+    "error_mm": 4.68,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 1.398,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.689,
+     -4.002,
+     91.998
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": true,
+   "commands": 158
+  },
+  {
+   "trial": 46,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.7,
+    -3.9,
+    93.2
+   ],
+   "achieved_dz_mm": 8.2,
+   "frac_dz": 1.025,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -0.691,
+     -4.018,
+     8.213
+    ],
+    "residual_mm": [
+     -0.691,
+     -4.018,
+     0.213
+    ],
+    "error_mm": 4.08,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 1.027,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.663,
+     -3.851,
+     93.219
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 29
+  },
+  {
+   "trial": 47,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.7,
+    -3.9,
+    93.2
+   ],
+   "achieved_dz_mm": 8.2,
+   "frac_dz": 1.025,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.2,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -0.691,
+     -4.018,
+     8.213
+    ],
+    "residual_mm": [
+     -0.691,
+     -4.018,
+     0.213
+    ],
+    "error_mm": 4.08,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 1.027,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.663,
+     -3.851,
+     93.219
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.4,
+   "take_up_applied": true,
+   "commands": 29
+  },
+  {
+   "trial": 48,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.0,
+    -0.0,
+    98.8
+   ],
+   "achieved_dz_mm": 13.8,
+   "frac_dz": 1.15,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     -0.036,
+     -0.209,
+     13.832
+    ],
+    "residual_mm": [
+     -0.036,
+     -0.209,
+     1.832
+    ],
+    "error_mm": 1.84,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 1.153,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.008,
+     -0.042,
+     98.838
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": true,
+   "commands": 25
+  },
+  {
+   "trial": 49,
+   "profile": "physics_deadband25",
+   "pose": "centre_0_0",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    0.0,
+    0.2,
+    85.0
+   ],
+   "after_mm": [
+    -0.0,
+    -0.0,
+    98.8
+   ],
+   "achieved_dz_mm": 13.8,
+   "frac_dz": 1.15,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 2.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     -0.036,
+     -0.209,
+     13.832
+    ],
+    "residual_mm": [
+     -0.036,
+     -0.209,
+     1.832
+    ],
+    "error_mm": 1.84,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 1.153,
+    "before_mm": [
+     0.028,
+     0.167,
+     85.006
+    ],
+    "after_mm": [
+     -0.008,
+     -0.042,
+     98.838
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": true,
+   "commands": 25
+  },
+  {
+   "trial": 50,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 2.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.1,
+    115.0,
+    61.2
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.207,
+     -0.054,
+     1.271
+    ],
+    "residual_mm": [
+     0.207,
+     -0.054,
+     -0.729
+    ],
+    "error_mm": 0.76,
+    "tolerance_mm": 3.0,
+    "within_goal": true,
+    "frac_of_command": 0.635,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.09,
+     114.976,
+     61.199
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.1,
+   "take_up_applied": true,
+   "commands": 26
+  },
+  {
+   "trial": 51,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 2.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    115.1,
+    115.0,
+    61.2
+   ],
+   "achieved_dz_mm": 1.3,
+   "frac_dz": 0.65,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 64% of the commanded dz (+1.27 of +2.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "achieved_mm": [
+     0.207,
+     -0.054,
+     1.271
+    ],
+    "residual_mm": [
+     0.207,
+     -0.054,
+     -0.729
+    ],
+    "error_mm": 0.76,
+    "tolerance_mm": 1.0,
+    "within_goal": true,
+    "frac_of_command": 0.635,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     115.09,
+     114.976,
+     61.199
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": -89.92,
+      "shoulder_lift": -51.48,
+      "elbow_flex": 56.09,
+      "wrist_flex": 85.42,
+      "wrist_roll": 2.79,
+      "gripper": -0.08
+     },
+     "overshoot_error_deg": 1.35,
+     "overshoot_commands": 13,
+     "final_commands": 13
+    }
+   }
+  },
+  {
+   "trial": 52,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 3.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.6,
+    115.1,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 2.467,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     -0.296,
+     0.077,
+     7.357
+    ],
+    "residual_mm": [
+     -0.296,
+     0.077,
+     4.357
+    ],
+    "error_mm": 4.37,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 2.452,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.587,
+     115.107,
+     67.285
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 163
+  },
+  {
+   "trial": 53,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 3.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.6,
+    115.1,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 2.467,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 11.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "achieved_mm": [
+     -0.296,
+     0.077,
+     7.357
+    ],
+    "residual_mm": [
+     -0.296,
+     0.077,
+     4.357
+    ],
+    "error_mm": 4.37,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 2.452,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.587,
+     115.107,
+     67.285
+    ],
+    "min_dz_frac": 0.75
+   },
+   "solve_error_mm": 0.2,
+   "take_up_applied": true,
+   "commands": 163
+  },
+  {
+   "trial": 54,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 5.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "achieved_dz_mm": 0.0,
+   "frac_dz": 0.0,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.5,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "residual_mm": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "error_mm": 5.0,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 0.0,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.3,
+   "take_up_applied": false,
+   "commands": 8
+  },
+  {
+   "trial": 55,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 5.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "achieved_dz_mm": 0.0,
+   "frac_dz": 0.0,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 0% of the commanded dz (+0.00 of +5.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 0.5,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "residual_mm": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "error_mm": 5.0,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.0,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": false,
+     "reason": "overshoot keep-in zone: x 120 outside \u00b1118",
+     "moving": []
+    }
+   }
+  },
+  {
+   "trial": 56,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 8.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.1,
+    115.2,
+    62.4
+   ],
+   "achieved_dz_mm": 2.5,
+   "frac_dz": 0.312,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 0.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -0.807,
+     0.21,
+     2.495
+    ],
+    "residual_mm": [
+     -0.807,
+     0.21,
+     -5.505
+    ],
+    "error_mm": 5.57,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 0.312,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.076,
+     115.24,
+     62.423
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.5,
+   "take_up_applied": false,
+   "commands": 12
+  },
+  {
+   "trial": 57,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 8.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    114.1,
+    115.2,
+    62.4
+   ],
+   "achieved_dz_mm": 2.5,
+   "frac_dz": 0.312,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 31% of the commanded dz (+2.50 of +8.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 0.9,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "achieved_mm": [
+     -0.807,
+     0.21,
+     2.495
+    ],
+    "residual_mm": [
+     -0.807,
+     0.21,
+     -5.505
+    ],
+    "error_mm": 5.57,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.312,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     114.076,
+     115.24,
+     62.423
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": false,
+     "reason": "overshoot keep-in zone: x 120 outside \u00b1118",
+     "moving": []
+    }
+   }
+  },
+  {
+   "trial": 58,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 12.0,
+   "rule": "legacy",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    112.6,
+    115.6,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 0.617,
+   "status": "ok",
+   "error_kind": null,
+   "error": null,
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     -2.261,
+     0.588,
+     7.343
+    ],
+    "residual_mm": [
+     -2.261,
+     0.588,
+     -4.657
+    ],
+    "error_mm": 5.21,
+    "tolerance_mm": 3.0,
+    "within_goal": false,
+    "frac_of_command": 0.612,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     112.622,
+     115.619,
+     67.27
+    ],
+    "min_dz_frac": null
+   },
+   "solve_error_mm": 0.7,
+   "take_up_applied": false,
+   "commands": 13
+  },
+  {
+   "trial": 59,
+   "profile": "physics_deadband25",
+   "pose": "corner_115",
+   "dz_mm": 12.0,
+   "rule": "new",
+   "before_mm": [
+    114.9,
+    115.0,
+    59.9
+   ],
+   "after_mm": [
+    112.6,
+    115.6,
+    67.3
+   ],
+   "achieved_dz_mm": 7.4,
+   "frac_dz": 0.617,
+   "status": "refused",
+   "error_kind": "GoalError",
+   "error": "leg achieved 61% of the commanded dz (+7.34 of +12.00 mm), below min_dz_frac 0.75",
+   "elapsed_s": 1.0,
+   "report": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "achieved_mm": [
+     -2.261,
+     0.588,
+     7.343
+    ],
+    "residual_mm": [
+     -2.261,
+     0.588,
+     -4.657
+    ],
+    "error_mm": 5.21,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.612,
+    "before_mm": [
+     114.883,
+     115.03,
+     59.928
+    ],
+    "after_mm": [
+     112.622,
+     115.619,
+     67.27
+    ],
+    "min_dz_frac": 0.75,
+    "take_up": {
+     "deg": 3.5,
+     "applied": false,
+     "reason": "overshoot keep-in zone: x 119 outside \u00b1118",
+     "moving": []
+    }
+   }
+  }
+ ],
+ "tests": {
+  "suite": "robot-arm-sim test (tests/)",
+  "passed": 360,
+  "failed": 1,
+  "skipped": 43,
+  "duration_s": 87.5,
+  "failed_ids": [
+   "tests/test_board_registration.py::test_registration_recovers_the_nominal_board"
+  ],
+  "failed_detail": "edge_score 0.39297 vs > 0.4",
+  "pre_existing": true,
+  "pre_existing_evidence": "identical failure in a detached git worktree at 8d384f6; the module imports only chess_sim",
+  "task27": {
+   "tests/test_task27_lift_grading.py": 13,
+   "live/tests/test_task27_lift_grading_app.py": 6,
+   "result": "19 passed"
+  },
+  "crowded_v3": {
+   "version": "crowded-v3",
+   "cases": 25,
+   "contract_test": "tests/test_incidents.py::test_suite_cases_are_distinct_and_parseable passed",
+   "physical_regressions": "tests/test_dual.py crowded + CAD-knight regressions skipped (private tool pack absent); reported, not re-qualified"
+  },
+  "live_tests_note": "live/tests is outside the launcher's testpaths; the Task 27 app tests were run explicitly with pytest"
+ }
+}

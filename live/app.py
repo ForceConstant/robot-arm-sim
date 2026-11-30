@@ -33,6 +33,7 @@ from fastapi.responses import (HTMLResponse, JSONResponse, RedirectResponse,
 from starlette.concurrency import run_in_threadpool
 
 import camera_yaw
+import move_grading
 from aim import (CameraMount, PlaneTracker, aim_translation,
                  evaluate as aim_evaluate, plane_from_solution)
 from bridge_client import BridgeError, HttpBridge, HttpFrames
@@ -88,6 +89,24 @@ class StuckError(BridgeError):
     request (unknown mode, missing field) stays a plain ``BridgeError`` — it is
     not something driving the arm home would fix.
     """
+
+
+class GoalError(BridgeError):
+    """A leg executed, but achieved less than the caller declared.
+
+    Task 27: the IK gate grades the solution, never the motion, so a 5 mm lift
+    leg could "pass" having gone nowhere or downward.  A caller that says
+    ``min_dz_frac`` gets this instead of a pass, and the grading report rides
+    on the exception so a refused leg is still inspectable.
+
+    Deliberately NOT a ``StuckError``: driving home would not fix a leg that
+    the servo settled short of, and a retry at the same tolerance would fail
+    the same way.  It is a refusal, not a jam.
+    """
+
+    def __init__(self, message: str, report: dict) -> None:
+        super().__init__(message)
+        self.report = report
 
 
 CONFIG_PATH = Path(os.environ.get("LIVE_CONFIG", "live/live_config.json"))
@@ -1602,6 +1621,8 @@ class Live:
         speed-capped path as a jog, so limit and fault guards are unchanged.
         """
         mode = str(body.get("mode") or "xyz").lower()
+        if body.get("min_dz_frac") is not None and mode != "rel":
+            raise ValueError("min_dz_frac only applies to a relative (rel) move")
         if not self.motion.acquire(timeout=5):
             raise BridgeError("another motion is running")
         try:
@@ -1632,6 +1653,7 @@ class Live:
         span = body.get("span_deg")
         span_arg = None if span is None else float(span)
         detail: dict = {"mode": mode}
+        goal_mm: list[float] | None = None
         if mode == "joint":
             wanted = body.get("joints") or {}
             target = [float(wanted.get(name, start[i]))
@@ -1694,15 +1716,22 @@ class Live:
                 goal, start, freeze_roll=bool(body.get("roll_lock", True)))
             # A small nudge near the edge of reach lands a few millimetres
             # short; tolerate that rather than refusing the whole move.
-            allowed = max(5.0, 0.6 * float(np.linalg.norm(delta)) * 1000.0)
+            # Task 27: that default budget is as large as a 5 mm step, so it
+            # grades the SOLVE, not the motion.  A caller that cares passes
+            # tolerance_mm / min_dz_frac; with neither key this is byte-for-byte
+            # today's acceptance.
+            legacy_allowed = max(5.0, 0.6 * float(np.linalg.norm(delta)) * 1000.0)
+            allowed, allow_deg, _explicit = move_grading.leg_tolerance(
+                body, legacy_mm=legacy_allowed, legacy_deg=3.0)
             if (solved["position_error_mm"] > allowed
-                    or solved["approach_error_deg"] > 3.0):
+                    or solved["approach_error_deg"] > allow_deg):
                 raise BridgeError(
                     "no reachable pose: off by "
                     f"{solved['position_error_mm']} mm / "
                     f"{solved['approach_error_deg']} deg")
             target = [float(solved["joints_deg"][name]) for name in JOINTS]
             detail = solved
+            goal_mm = (delta * 1000.0).tolist()
         elif mode in ("xyz", "look_at"):
             x_mm = float(body.get("x_mm", 0.0))
             y_mm = float(body.get("y_mm", 0.0))
@@ -1751,10 +1780,16 @@ class Live:
             raise BridgeError(f"unknown move mode {mode!r}")
         if body.get("jaw") is not None:
             target[5] = float(body["jaw"])
-        return self._execute_target(target, start, body, detail)
+        return self._execute_target(target, start, body, detail, goal_mm=goal_mm)
+
+    def _tip_mm(self, joints_deg) -> list[float]:
+        """Jaw-tip position in board mm - the same frame a ``rel`` asks in."""
+        tip = self.kinematics.fk([float(v) for v in joints_deg]) @ self.jaw_frame()
+        return [float(v) for v in self.kinematics.to_board(tip[:3, 3]) * 1000.0]
 
     def _execute_target(self, target: list[float], start: list[float],
-                        body: dict, detail: dict) -> dict:
+                        body: dict, detail: dict,
+                        goal_mm: list[float] | None = None) -> dict:
         """Guard, then stream to a joint target — the tail of every move.
 
         Split out of ``_move_locked`` so the closed-loop aim controller
@@ -1796,6 +1831,26 @@ class Live:
         settle = float(body.get("settle_deg", 0.7))
         result = self._stream_with_take_up(target, start, tolerance=settle)
         result.update(requested=detail, pose=self.pose_now())
+        # Task 27: grade the leg on FK-measured before/after, not on the solve.
+        # ``origin_deg`` is the first measured pose of the stream; ``joints`` is
+        # the last.  With no explicit command (joint/xyz/aim moves) the command
+        # is the solved target itself, so the residual is the execution shortfall.
+        origin = result.get("origin_deg") or dict(zip(JOINTS, start))
+        before = self._tip_mm([origin[n] for n in JOINTS])
+        after = self._tip_mm([result["joints"][n] for n in JOINTS])
+        if goal_mm is None:
+            goal_mm = [a - b for a, b in zip(self._tip_mm(target), before)]
+        tol_mm = move_grading.leg_tolerance(
+            body, legacy_mm=float(self.config.get("move_tolerance_mm", 20.0)))[0]
+        report = move_grading.grade_leg(goal_mm, before, after, tol_mm)
+        needed_frac = move_grading.min_dz_frac(body)
+        report["min_dz_frac"] = needed_frac
+        result["achieved"] = report
+        problem = move_grading.min_fraction_error(report, needed_frac)
+        if problem:
+            # The arm has already moved; this is a graded refusal, so the
+            # report goes with the error and no recovery is attempted.
+            raise GoalError(problem, dict(report, take_up=result.get("take_up")))
         return result
 
     # ------------------------------------------------------- the aim ray
@@ -2275,6 +2330,9 @@ class Live:
             for i in range(5)), 2)
         result["take_up"] = receipt
         result["commands"] = leg["commands"] + result["commands"]
+        # The final leg's ``origin_deg`` is the post-overshoot approach pose;
+        # grading a whole move needs the pose it actually started from.
+        result["origin_deg"] = origin
         return result
 
     # -------------------------------------------------------------- recovery
@@ -2804,6 +2862,11 @@ async def move(request: Request):
         # Recovery is part of the move path, not a separate operator step: the
         # owner's rule is that a stuck robot resets itself and starts again.
         return await run_in_threadpool(live.move_with_recovery, body)
+    except GoalError as exc:
+        # Graded refusal (Task 27): the leg ran, so return its numbers with
+        # the error instead of a bare message.
+        raise HTTPException(409, {"error": str(exc),
+                                  "achieved": exc.report}) from exc
     except BridgeError as exc:
         raise HTTPException(409, str(exc)) from exc
     except (TypeError, ValueError) as exc:
