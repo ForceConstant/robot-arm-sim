@@ -1,0 +1,61 @@
+{
+  "schema": "review-film/1",
+  "encoder": "tools/review_film.py",
+  "created": "2026-11-30T22:58:55Z",
+  "title": null,
+  "baseline_manifest": "reports/review_baseline/manifest.json",
+  "baseline_manifest_sha256": "59359a541af2fe6e8a5c89aaa36f08e305a60e5224503ab9a6dd149aa77458a1",
+  "baseline": {
+    "camera": "WRIST",
+    "camera_source": "reference",
+    "fovy_deg": 47.0,
+    "rotation": "none",
+    "resolution": [
+      640,
+      480
+    ],
+    "pose": {
+      "square": "e4",
+      "tip_mm": 120.0,
+      "scene": "full"
+    }
+  },
+  "delta": "rotation",
+  "caption": "delta: rotation | console rotation 90 deg CW; anchor unchanged | diff 0 px vs reference",
+  "identity": {
+    "reference_frame": "reports/review_baseline/e4_home.png",
+    "reference_sha256": "218fdcc0c8da70ef72ddb9f6e9decc817d7eccb43f7a9771c461360978269870",
+    "reference_present": true,
+    "reference_png_matches_manifest": true,
+    "rendered_sha256": "218fdcc0c8da70ef72ddb9f6e9decc817d7eccb43f7a9771c461360978269870",
+    "rendered_pixel_sha256": "9290f2948cfa40d7c03321dce96dca0131d6898904728b2df1d263a3c8ceb3f2",
+    "differing_pixels": 0,
+    "total_pixels": 307200,
+    "exact": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "square": "e4",
+      "tip_mm": 120.0,
+      "caption": "delta: rotation | console rotation 90 deg CW; anchor unchanged | diff 0 px vs reference | e4 tip 120 mm [1/1]",
+      "pixel_sha256": "1fd6ee312606b0872af5870dbfab13e195427a0d14da82b21e96ff6361567dfe",
+      "png_sha256": "89e267ce884681002f8c4ae2ec4a01632b6bcc1368f1afde001a8bf34864c302"
+    }
+  ],
+  "stills_only": false,
+  "film": {
+    "path": "reports/task39_declared_rotation.gif",
+    "bytes": 99457,
+    "frames": 1,
+    "sha256": "44404c4f1c2919f178d3fa2bdc49c71c408c1a1aef6de10b9a5ee13d6c88862c",
+    "ffprobe": {
+      "codec_name": "gif",
+      "width": 480,
+      "height": 678,
+      "duration": "1.500000",
+      "nb_frames": "1"
+    }
+  },
+  "written": []
+}

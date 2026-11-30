@@ -1,0 +1,8 @@
+============================= test session starts ==============================
+collecting ... collected 5 items
+tests/test_review_render.py::test_baseline_manifest_matches_reference_frame PASSED [ 20%]
+tests/test_review_render.py::test_baseline_film_reproduces_reference_exactly PASSED [ 40%]
+tests/test_review_render.py::test_two_deltas_are_refused PASSED          [ 60%]
+tests/test_review_render.py::test_undeclared_lens_change_is_refused PASSED [ 80%]
+tests/test_review_render.py::test_caption_contains_the_delta_line PASSED [100%]
+============================== 5 passed in 6.94s ===============================

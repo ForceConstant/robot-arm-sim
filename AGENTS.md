@@ -121,6 +121,22 @@ user; the roadmap is not authorization to implement all future phases at once.
   architecture or measured environment readiness changes. Physical gates remain
   independent of simulator-environment readiness.
 
+## Review films (2026-11-30)
+
+Every review film — any GIF or still sequence offered as evidence — is produced
+only by `tools/review_film.py`, whose camera (`Camera.WRIST`), source
+(`reference`), lens (47.0 deg), rotation (none) and resolution (640x480) come
+from the committed baseline `reports/review_baseline/manifest.json`; callers
+pass square/tip steps and optional overlays and cannot set any of those.
+A film varies exactly one variable, declared with
+`--delta lens|mount|rotation|pose|scene` (two is refused), and that delta is
+written into every frame's caption and into the film manifest. Before encoding,
+the tool re-renders the baseline pose and compares it with
+`reports/review_baseline/e4_home.png`: a no-delta film must be pixel-identical
+(0 differing pixels) and any undeclared visual change is refused before a file
+is written. A film without a caption delta line is not evidence — do not attach
+one and do not cite one.
+
 ## BC-250 CachyOS simulation workstation — mandatory (2026-11-15)
 
 **No robot-arm simulation, render, benchmark, sweep, calibration solve or test
