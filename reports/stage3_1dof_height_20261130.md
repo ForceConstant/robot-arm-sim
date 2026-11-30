@@ -236,7 +236,7 @@ Do **not** make the 1-DOF height path the baseline. On the board the arm actuall
 - `/home/brian/robot-arm-sim/reports/stage3_1dof_height_20261130.json` — every per-square number, the constants, the gates and the verdicts (179 KB)
 - `/home/brian/robot-arm-sim/reports/stage3_1dof_height_20261130.jsonl` — append-only per-chunk receipt written as the sweep ran
 - `reports/stage3_1dof_height_frames/` — 46 annotated PNGs, one per square
-- `reports/stage3_1dof_height_sweep.gif` — 41 frames (40 squares + summary), 480×442, 32.0 s, 2.51 MB, verified with `ffprobe`
+- `reports/stage3_1dof_height_sweep.gif` — 47 frames (46 squares + summary), 480×442, 36.2 s, 3,047,911 B, md5 f8d33c1e22aee60135bd9d421b9eca95, verified with `ffprobe`
 - `tools/stage3_1dof_height.py`, `tools/stage3_1dof_height_common.py`, `tools/stage3_1dof_height_gif.py`, `tests/test_stage3_1dof_height.py`
 
 ### Constants measured once, not per square
