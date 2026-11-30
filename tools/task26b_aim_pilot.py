@@ -873,19 +873,19 @@ def build_report():
              "`position = (63.6, 11.1, −13.2) mm` in the tool frame with a view axis ~34° off "
              "the tool axis (calibration `handeye-2026-11-18T11-block4c`). So aiming the tool "
              "does not aim the camera; it aims the gripper. At 15 mm tip height the camera "
-             "sits ~112 mm above the board and a 36° vertical FOV covers only ~75 mm across, "
-             "i.e. ~2.7 squares. That is the binding constraint at low height — it is field of "
-             "view, not aim, and no translation of the tool adds field of view.")
+             "sits ~112 mm above the board, where a 36° vertical FOV spans ~73 mm high by "
+             "~97 mm wide — about 2.6 x 3.5 squares. That is the binding constraint at low "
+             "height: field of view, not aim. No translation of the tool adds field of view.")
     A.append("")
     A.append("At the corners (`a8`, `h8`) the plane fit still fails on `non_orthogonal_pair` "
-             "or latches a far branch: with the target square at the board edge, only ~9–12 % "
-             "of the frame is board (offline pre-check at the planned poses, from the "
-             "calibrated mount), so the two line families have no support on both sides to "
+             "or latches a far branch: with the target square at the board edge only ~9–12 % "
+             "of the *board* falls inside the frame (offline pre-check at the planned poses, "
+             "from the calibrated mount), so the two line families have no support on both sides to "
              "constrain the vanishing points — unchanged by a 0.2–4 mm translation.")
     A.append("")
     A.append("`e4@15` got **worse** (4/5 → 0/5, `homography only 4 inliers` / "
              "`lattice too small: 4 intersections`): the 6.5 mm aim correction re-centred the "
-             "~75 mm-wide patch on e4 and left only 4 usable intersections, one short of the "
+             "~73 x 97 mm patch on e4 and left only 4 usable intersections, one short of the "
              "estimator's minimum of 6. At 15 mm the estimator is on a knife edge; small pose "
              "changes decide it either way.")
     A.append("")
