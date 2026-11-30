@@ -6,6 +6,7 @@
 
 ## 1. What changed
 
+Diff `8d384f6..b77fa16`: `live/app.py` **+67 / −4** (67 insertions, 4 deletions), new `live/move_grading.py` (130 lines), `tests/test_task27_lift_grading.py` (137 lines), `live/tests/test_task27_lift_grading_app.py` (206 lines), two tools (244 + 245 lines).
 | file | function | change |
 | --- | --- | --- |
 | `live/move_grading.py` (new, ~130 lines) | `leg_tolerance`, `grade_leg`, `min_fraction_error`, `min_dz_frac` | pure arithmetic: the achieved-vs-commanded report and the fraction refusal. No bridge, no MuJoCo. |
