@@ -15,9 +15,9 @@ harness chose its own camera:
 This module makes those four drift modes impossible rather than discouraged:
 
 * callers pass only ``(square, tip_mm)`` steps and an optional overlay
-  callback.  Camera (``Camera.WRIST``), source (``reference``), fovy (47.0),
-  rotation (``none``) and resolution (640x480) come from
-  ``reports/review_baseline/manifest.json`` and cannot be overridden;
+  callback.  Camera (``wrist_landscape``: rolled -90 deg, fovy 35.6995),
+  source (``reference``), rotation (``none``) and resolution (640x480) come
+  from ``reports/review_baseline/manifest.json`` and cannot be overridden;
 * exactly one ``delta`` may be declared per film (``lens``, ``mount``,
   ``rotation``, ``pose``, ``scene``).  Two is a refusal, and the declared
   delta is written into every caption and into the film manifest;
@@ -72,6 +72,17 @@ DELTAS = ("lens", "mount", "rotation", "pose", "scene")
 
 #: The measured bench lens -- failure #4's 32.14 deg, now a *declared* value.
 LENS_DELTA_FOVY_DEG = 32.1445
+
+#: The camera every film is rendered through.
+#:
+#: ``wrist_landscape`` is the model's sim-vs-IRL comparison camera
+#: (``scene._add_wrist_camera``): ``camera_in_gripper()`` rolled -90 deg about
+#: its optical axis at ``WRIST_COMPARISON_FOVY_DEG``.  Brian confirmed it
+#: against a live capture on 2026-11-30 -- it is the frame the rig actually
+#: sees.  The perception camera (``Camera.WRIST``, fovy 47.0, no roll) is a
+#: different view and is not evidence about what the camera sees.
+REFERENCE_CAMERA = "wrist_landscape"
+REFERENCE_CAMERA_ROLL_DEG = -90.0
 
 #: Caption text for a film that varies nothing.  Reviewers grep for this line.
 BASELINE_CAPTION = "render: baseline"
@@ -631,11 +642,14 @@ def build_baseline(force: bool = False) -> dict:
         )
     profile = _pin_reference_rig()
     capture = profile["capture"]
+    from chess_sim import scene as _scene  # after the rig env is pinned
+
     provisional = {
         "schema": SCHEMA_BASELINE,
-        "camera": "WRIST",
+        "camera": REFERENCE_CAMERA,
+        "camera_roll_deg": REFERENCE_CAMERA_ROLL_DEG,
         "camera_source": str(capture["camera_source"]),
-        "fovy_deg": float(capture["fovy_deg"]),
+        "fovy_deg": float(_scene.WRIST_COMPARISON_FOVY_DEG),
         "rotation": "none",
         "resolution": [int(capture["width"]), int(capture["height"])],
         "pose": {"square": "e4", "tip_mm": 120.0, "scene": "full"},
@@ -652,7 +666,7 @@ def build_baseline(force: bool = False) -> dict:
         "reference_sha256": sha256_bytes(blob),
         "reference_pixel_sha256": frame_pixel_sha(raw),
         "reference_bytes": len(blob),
-        "render_call": "env.render(camera=Camera.WRIST)",
+        "render_call": f"env.render(camera={REFERENCE_CAMERA!r})",
         "pose_source": ("So101Ik.solve from the home pose to the e4 square centre "
                         "+120 mm above board top; scene reset to START_FEN"),
         "rig": {
@@ -661,9 +675,12 @@ def build_baseline(force: bool = False) -> dict:
             "gripper_pack_sha256": profile["tool"].get("pack_sha256"),
             "profile": "rig_profile/static.json",
         },
-        "note": ("The accepted render path for stage 3/4/5/5b: reference camera, "
-                 "landscape, no rotation, default fovy 47. The anchor every film "
-                 "is compared against."),
+        "note": ("Re-baselined 2026-11-30 (#39 redo): the comparison camera "
+                 "wrist_landscape -- camera_in_gripper() rolled -90 deg about the "
+                 "optical axis at fovy 35.6995 -- which Brian confirmed against a "
+                 "live capture. The previous anchor used the perception camera "
+                 "(WRIST, 47 deg, no roll), which is a different view. Landscape, "
+                 "no post-rotation. The anchor every film is compared against."),
     })
     BASELINE_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
     return {"manifest": manifest, "path": str(BASELINE_MANIFEST),

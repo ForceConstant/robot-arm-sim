@@ -1,0 +1,11 @@
+{
+ "reference_frame": "reports/review_baseline/e4_home.png",
+ "reference_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
+ "reference_present": true,
+ "reference_png_matches_manifest": true,
+ "rendered_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
+ "rendered_pixel_sha256": "d3bf527b91b1a3440e3ed121c0995c2698314cc4051b42112fac783ae8e7d00f",
+ "differing_pixels": 0,
+ "total_pixels": 307200,
+ "exact": true
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "review-film/1",
+  "encoder": "tools/review_film.py",
+  "created": "2026-11-30T23:49:52Z",
+  "title": null,
+  "baseline_manifest": "reports/review_baseline/manifest.json",
+  "baseline_manifest_sha256": "d80bc733c16da7bb488b72e03fb000fed6ca9441baeeca6ec76b598c16e7144f",
+  "baseline": {
+    "camera": "wrist_landscape",
+    "camera_source": "reference",
+    "fovy_deg": 35.6995,
+    "rotation": "none",
+    "resolution": [
+      640,
+      480
+    ],
+    "pose": {
+      "square": "e4",
+      "tip_mm": 120.0,
+      "scene": "full"
+    }
+  },
+  "delta": "pose",
+  "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference",
+  "identity": {
+    "reference_frame": "reports/review_baseline/e4_home.png",
+    "reference_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
+    "reference_present": true,
+    "reference_png_matches_manifest": true,
+    "rendered_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
+    "rendered_pixel_sha256": "d3bf527b91b1a3440e3ed121c0995c2698314cc4051b42112fac783ae8e7d00f",
+    "differing_pixels": 0,
+    "total_pixels": 307200,
+    "exact": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "square": "e4",
+      "tip_mm": 120.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | e4 tip 120 mm [1/3]",
+      "pixel_sha256": "d0c7fab747d4833838c81ee1cd8dff19d39a8da9dbec9924ea900f085618e098",
+      "png_sha256": "35fea0a526bc72f417a01d5ed00529ddb6f5bdc2a2a69d4807f2a6c9db6a4989",
+      "png": "reports/task39_redo/stills/stills_step01_e4_120mm.png"
+    },
+    {
+      "index": 1,
+      "square": "e4",
+      "tip_mm": 60.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | e4 tip 60 mm [2/3]",
+      "pixel_sha256": "32f2cfd607f7bb6c5c3cb2d0cdbcd2a781b4a71726feccd0e33673de12675bc0",
+      "png_sha256": "ff75e29bff5007e0900ee809fc78c856ce61677ec802cd5b37a01feec795257d",
+      "png": "reports/task39_redo/stills/stills_step02_e4_60mm.png"
+    },
+    {
+      "index": 2,
+      "square": "e4",
+      "tip_mm": 10.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | e4 tip 10 mm [3/3]",
+      "pixel_sha256": "2ab2c8ea21b3a68a941a1ea34bca10c0202ae49fac79561c1d7142b887284e95",
+      "png_sha256": "2e433e4b525f5f9f30a3cf6b010a3b9cef6557260163d8ba90c255d24f9f7a9b",
+      "png": "reports/task39_redo/stills/stills_step03_e4_10mm.png"
+    }
+  ],
+  "stills_only": true,
+  "film": null,
+  "written": [
+    {
+      "path": "reports/task39_redo/stills/stills_step01_e4_120mm.png",
+      "bytes": 120636
+    },
+    {
+      "path": "reports/task39_redo/stills/stills_step02_e4_60mm.png",
+      "bytes": 73393
+    },
+    {
+      "path": "reports/task39_redo/stills/stills_step03_e4_10mm.png",
+      "bytes": 52759
+    }
+  ]
+}

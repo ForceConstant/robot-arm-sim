@@ -1,8 +1,9 @@
 {
   "schema": "review-render/1",
-  "camera": "WRIST",
+  "camera": "wrist_landscape",
+  "camera_roll_deg": -90.0,
   "camera_source": "reference",
-  "fovy_deg": 47.0,
+  "fovy_deg": 35.6995,
   "rotation": "none",
   "resolution": [
     640,
@@ -14,10 +15,10 @@
     "scene": "full"
   },
   "reference_frame": "reports/review_baseline/e4_home.png",
-  "reference_sha256": "218fdcc0c8da70ef72ddb9f6e9decc817d7eccb43f7a9771c461360978269870",
-  "reference_pixel_sha256": "9290f2948cfa40d7c03321dce96dca0131d6898904728b2df1d263a3c8ceb3f2",
-  "reference_bytes": 167738,
-  "render_call": "env.render(camera=Camera.WRIST)",
+  "reference_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
+  "reference_pixel_sha256": "d3bf527b91b1a3440e3ed121c0995c2698314cc4051b42112fac783ae8e7d00f",
+  "reference_bytes": 116897,
+  "render_call": "env.render(camera='wrist_landscape')",
   "pose_source": "So101Ik.solve from the home pose to the e4 square centre +120 mm above board top; scene reset to START_FEN",
   "rig": {
     "gripper": "cad_parallel",
@@ -25,5 +26,5 @@
     "gripper_pack_sha256": "d2a11f1d98fb9673c8cf0a3017d695d1ea4f5e1cb6efe26547ec7a3da6076e2e",
     "profile": "rig_profile/static.json"
   },
-  "note": "The accepted render path for stage 3/4/5/5b: reference camera, landscape, no rotation, default fovy 47. The anchor every film is compared against."
+  "note": "Re-baselined 2026-11-30 (#39 redo): the comparison camera wrist_landscape -- camera_in_gripper() rolled -90 deg about the optical axis at fovy 35.6995 -- which Brian confirmed against a live capture. The previous anchor used the perception camera (WRIST, 47 deg, no roll), which is a different view. Landscape, no post-rotation. The anchor every film is compared against."
 }

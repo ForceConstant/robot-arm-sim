@@ -43,10 +43,16 @@ def manifest() -> dict:
 def test_baseline_manifest_matches_reference_frame(manifest):
     """The committed manifest describes a real frame and the accepted path."""
     assert manifest["schema"] == "review-render/1"
-    assert manifest["camera"] == "WRIST"
+    # Re-baselined 2026-11-30 (#39 redo): the comparison camera, not the
+    # perception camera.  WRIST/47.0/no-roll renders a different view than the
+    # rig; Brian confirmed wrist_landscape against a live capture.
+    assert manifest["camera"] == "wrist_landscape"
+    assert float(manifest["camera_roll_deg"]) == pytest.approx(-90.0)
     assert manifest["camera_source"] == "reference"
-    assert float(manifest["fovy_deg"]) == pytest.approx(47.0)
-    assert manifest["rotation"] == "none"
+    assert float(manifest["fovy_deg"]) == pytest.approx(35.6995, abs=1e-6)
+    assert manifest["rotation"] == "none", (
+        "the -90 roll is baked into the camera, so the frame is not post-rotated"
+    )
     assert [int(v) for v in manifest["resolution"]] == [640, 480]
     assert manifest["pose"]["square"] == "e4"
     assert float(manifest["pose"]["tip_mm"]) == pytest.approx(120.0)
@@ -95,7 +101,7 @@ def test_two_deltas_are_refused(tmp_path):
 
 
 def test_undeclared_lens_change_is_refused(tmp_path):
-    """Failure #4: a quiet 47 -> 32.14 deg lens change must not encode."""
+    """Failure #4: a quiet 35.70 -> 32.14 deg lens change must not encode."""
     broken = rf.ReviewRenderer(_test_lens_override_deg=rf.LENS_DELTA_FOVY_DEG)
     identity = broken.identity()
     assert identity["differing_pixels"] > 0, "the simulated lens change did nothing"
