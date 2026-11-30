@@ -178,7 +178,7 @@ def main() -> int:
     trap = json.loads((REPORTS / "task32_ckpt1_old_mount.json").read_text())
     head = json.loads((REPORTS / "task32_rig_header_deep.json").read_text())
     ref = json.loads((REPORTS / "task32_rig_refusal_stock.json").read_text())
-    head_short = git_head()
+    head_short = f"{git_head()} (base 13a3d1b)"
     stamp = time.strftime("%Y-%m-%d %H:%M %Z")
 
     rows = head["rows"]

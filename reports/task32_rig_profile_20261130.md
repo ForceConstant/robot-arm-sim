@@ -99,13 +99,13 @@ sha, `ok`, `mismatches`, `unverified`, all 34 rows with value + source, and the 
 
 ## Evidence
 
-Numeric verification, not eyeballing (`tools/task32_verify_evidence.py`, `EVIDENCE OK`):
+Numeric verification, not eyeballing (caption names the evidence commit `0b2ec5a`, base `13a3d1b`) (`tools/task32_verify_evidence.py`, `EVIDENCE OK`):
 
 | image | size | bytes | text rows |
 |---|---|---|---|
-| `reports/task32_ckpt1_baseline.png` | 1100×982 | 141 496 | 39 |
-| `reports/task32_ckpt2_resolver.png` | 1100×782 | 131 779 | 30 |
-| `reports/task32_ckpt3_refusal.png` | 1100×716 | 93 929 | 27 |
+| `reports/task32_ckpt1_baseline.png` | 1100×982 | 142,440 | 39 |
+| `reports/task32_ckpt2_resolver.png` | 1100×782 | 132,577 | 30 |
+| `reports/task32_ckpt3_refusal.png` | 1100×716 | 94,726 | 27 |
 
 `ckpt1 == ckpt2 row by row: 21 rows compared, 21 MATCH, 0 DIFF.` ckpt1 was produced by
 `tools/task32_ckpt1_probe.py`, which imports **no** task-32 module — its numbers come from the

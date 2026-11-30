@@ -1,13 +1,13 @@
 {
   "schema": "task32-evidence/1",
-  "commit": "13a3d1b817",
-  "generated": "2026-11-30 12:24 EST",
+  "commit": "0b2ec5a96f (base 13a3d1b)",
+  "generated": "2026-11-30 12:26 EST",
   "images": [
     {
       "path": "reports/task32_ckpt1_baseline.png",
       "width": 1100,
       "height": 982,
-      "bytes": 141496,
+      "bytes": 142440,
       "text_rows": [
         "CKPT 1 - effective rig BEFORE the change (service environment)",
         "values measured by an unchanged-code probe; no task-32 module imported",
@@ -45,7 +45,7 @@
         "tool.asset_pack | .private/gripper-assets | older mount",
         "tool.mount_gap_mm | 141.821 | older mount",
         "tool.parked_tip_mm | 96.16 | older mount",
-        "commit 13a3d1b817   2026-11-30 12:24 EST   host 13a3d1b817",
+        "commit 0b2ec5a96f (base 13a3d1b)   2026-11-30 12:26 EST   host 13a3d1b817",
         "probe reports/task32_ckpt1_service.json  |  reference lens f=551.962 px (fovy 47.0)",
         "this image is the reference: if a later run moves any value here, the rig was silently reverted"
       ]
@@ -54,7 +54,7 @@
       "path": "reports/task32_ckpt2_resolver.png",
       "width": 1100,
       "height": 782,
-      "bytes": 131779,
+      "bytes": 132577,
       "text_rows": [
         "CKPT 2 - resolver output vs the ckpt1 baseline, row by row",
         "left: ckpt1 measured values   right: live/rig_profile.py resolved values",
@@ -82,7 +82,7 @@
         "tool.parked_tip_mm | 84.533 | 84.533 | MATCH | measured: one MuJoCo build (tip s\u2026",
         "tool.tip_in_chain_m | 0.11045 | 0.11045 | MATCH | live/tip_frame.TIP_IN_CHAIN",
         "rows compared 21   MATCH 21   DIFF 0",
-        "commit 13a3d1b817   2026-11-30 12:24 EST",
+        "commit 0b2ec5a96f (base 13a3d1b)   2026-11-30 12:26 EST",
         "profile bc250-chess-5y-reference rev 1  canonical 544d3f55da2d3febbe1d89c148c7543b",
         "deep pass: mount gap 158.745 mm, parked tip 84.533 mm, model fovy 47.0 deg",
         "nothing was changed to make this match: the resolver declares the same numbers the unchanged code produces"
@@ -92,7 +92,7 @@
       "path": "reports/task32_ckpt3_refusal.png",
       "width": 1100,
       "height": 716,
-      "bytes": 93929,
+      "bytes": 94726,
       "text_rows": [
         "CKPT 3 - a mismatch is refused, the committed rig is accepted",
         "top: ROBOT_GRIPPER unset (stock fallback)   bottom: committed env, deep",
@@ -117,7 +117,7 @@
         "tool.mount_gap_mm | 158.745 | measured: one MuJoCo build (env.ik.site vs w\u2026",
         "tool.parked_tip_mm | 84.533 | measured: one MuJoCo build (tip site above b\u2026",
         "tool.tip_in_chain_m | 0.11045 | live/tip_frame.TIP_IN_CHAIN",
-        "commit 13a3d1b817   2026-11-30 12:24 EST",
+        "commit 0b2ec5a96f (base 13a3d1b)   2026-11-30 12:26 EST",
         "clean header: ok=True mismatches=[] rows=34 unverified=[]",
         "canonical 544d3f55da2d3febbe1d89c148c7543ba699add61080820c6d773e5063703b45",
         "refusal text names the expected and the resolved value for every mismatch; nothing silently falls back"
