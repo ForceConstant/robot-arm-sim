@@ -98,6 +98,14 @@ def measure(model, data, pose_deg) -> dict:
     for gid in range(model.ngeom):
         if int(model.geom_bodyid[gid]) not in bodies:
             continue
+        # Task 29: the gripper body carries clearance_proxy_* volumes (contype 0,
+        # group 5).  They are collision-exclusion shapes, not the jaw, and one of
+        # them sits ~2 mm deeper than the real jaw - which made this audit report a
+        # phantom 112.45 mm against a correct 110.45 mm constant.  The real jaw
+        # lives in so101:cad:parallel_jaw_left/right.
+        gname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, gid) or ""
+        if "clearance_proxy" in gname:
+            continue
         verts = geom_vertices(model, gid)
         if not len(verts):
             continue
