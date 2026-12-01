@@ -1,0 +1,26 @@
+{
+ "step_deg": 3.0,
+ "cycles": 5,
+ "joints": {
+  "elbow_flex": {
+   "base_deg": 73.27,
+   "up_delta_deg": [
+    2.55,
+    2.55,
+    2.55,
+    2.55,
+    2.55
+   ],
+   "back_delta_deg": [
+    0.0,
+    0.0,
+    -0.08,
+    0.09,
+    0.09
+   ],
+   "up_spread_deg": 0.0,
+   "back_spread_deg": 0.17,
+   "up_mean_deg": 2.55
+  }
+ }
+}

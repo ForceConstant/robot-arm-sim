@@ -66,3 +66,68 @@ After the play model, `error_deg` in a move result is measured against the
 **compensated command**, not the caller's goal, so it reads ~1.4 deg on the elbow
 where the true landing error is ~0.3 deg. That is a reporting bug, not a motion bug;
 it is recorded here rather than fixed silently.
+
+## The settle lever, tested properly: worth ~0.3 s, and it costs aim headroom
+
+The `unchanged >= 8` settle rule is now `move_settle_ticks` (default 8, so
+unconfigured behaviour is unchanged). Tested by setting it in `live/live_config.json`
+and alternating conditions, because a one-shot comparison was not trustworthy - see
+the measurement-floor note at the end.
+
+**Latency, interleaved, three pairs** (`tools/task33_move_bench.py`, five real moves
+per pass, all latencies in seconds):
+
+| pair | 8 ticks | 4 ticks | saving |
+|---|---|---|---|
+| 1 | 3.25 | 3.03 | 0.22 |
+| 2 | 3.20 | 2.93 | 0.27 |
+| 3 | 3.48 | 2.95 | 0.53 |
+| **median** | **3.25** | **2.95** | **0.30 (9%)** |
+
+**Elbow landing, interleaved, same pairs** (`task36_joint_repeat --step 3 --cycles 4`,
+up-reach of 3.0 commanded):
+
+| pair | 8 ticks | 4 ticks |
+|---|---|---|
+| 1 | 2.46 | 2.55 |
+| 2 | 2.55 | 2.55 |
+| 3 | 2.53 | 2.53 |
+
+No difference beyond 0.09 deg. So the joint probe says "free", and the first
+one-shot reading (2.830 -> 2.496) that made this look expensive was session drift.
+
+**The full ladder is what decides it** (`--frames 3 --aim-iterations 20`):
+
+| | 8 ticks | 4 ticks |
+|---|---|---|
+| coverage | 11/11 | **10/11** (110 refused: roll branch flip) |
+| median | 0.81 mm | **0.95 mm** |
+| max | 1.99 mm | **2.93 mm** |
+| stalls | 0 | **1** (40 mm) |
+
+2.93 mm against a 3.0 mm gate is no headroom, and a stall reappeared. For 0.3 s a
+move - 9% - that is not a trade worth making on the path that aims at the board.
+**Not adopted: the default stays 8.** The knob remains, so the experiment is
+repeatable when something else (the take-up, or `speed_scale`) has cut the larger
+share first.
+
+## Measurement floor: the joint probe drifts as much as its own gate
+
+The elbow's up-reach at 8 ticks measured **2.830** during #45's acceptance and
+**2.46-2.55** in this session, with spreads of 0.0-0.09 deg within a session. Same
+config, same constants, ~0.3 deg apart between sessions.
+
+That does not weaken #45 - 4.274 before the play model against 2.5-2.8 after is a
+1.5-1.8 deg move, far outside this drift - but it does mean a **single absolute
+measurement of this probe cannot resolve a 0.3 deg gate**, which is how #45's
+acceptance criterion was written. Interleaved A/B, or a gate stated as a delta
+against the same-session baseline, is the honest form.
+
+## Config note
+
+`live/live_config.json` is not tracked by git (`git checkout` on it fails with
+"pathspec did not match"). The settle experiment had to be reverted by editing the
+file, not by checkout. Every stored tunable - take-up margin, settle deadband,
+roll window - lives in an unversioned file, so "restore the committed value" is not
+a thing that exists for live config. Worth its own task before someone tunes
+against a value they cannot get back.

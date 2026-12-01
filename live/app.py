@@ -2222,6 +2222,10 @@ class Live:
         stall_lead = (settle_allow if stall_lead_deg is None
                       else float(stall_lead_deg))
         stall_ticks = int(self.config.get("move_stall_ticks", 20))
+        # How long a residual inside the settle band must hold still before the
+        # loop is allowed to stop.  Eight ticks is ~0.73 s of pure waiting per
+        # leg; #33 measured that a move with a 0.4 deg residual still pays it.
+        settle_ticks_required = int(self.config.get("move_settle_ticks", 8))
 
         def read_measured() -> list[float]:
             """One encoder read. Short or empty state is a hard failure."""
@@ -2269,7 +2273,7 @@ class Live:
             # a failure, and the honest residual is what gets reported.
             if error <= settle_allow:
                 clocks["settle_ticks"] += 1
-                if unchanged >= 8:
+                if unchanged >= settle_ticks_required:
                     break
             if time.time() >= deadline:
                 break
