@@ -340,6 +340,11 @@ class Live:
         self.annotated_ts = 0.0
         self.clients = 0
         self.stream_thread: threading.Thread | None = None
+        # Task 46: run the idle detection loop from boot.  The stream worker used
+        # to start only when a browser attached, so with nobody watching there was
+        # no detection, no board frame, and no aim.
+        self._idle_thread = threading.Thread(target=self.stream_loop,
+                                             name="stream-idle", daemon=True)
         self.poses_path = Path(self.config.get("poses_file", "live/poses.json"))
         self.capture_dir = Path(self.config.get("capture_dir", "live/captures"))
         # Must exceed whatever the bridge last accepted, even across restarts:
@@ -2728,6 +2733,7 @@ class Live:
             # wrong, which is exactly what we do not want.
             tip_px = self.tip_center().get("pixel")
             draw_target(image, snap, layout_hw=raw.shape[:2],
+                        draw_piece=bool(self.config.get("overlay_piece", True)),
                         stream_fps=self.stream_fps(),
                         tip_center=tip_px, aim_point=aim_point)
         else:
@@ -2741,9 +2747,16 @@ class Live:
     def stream_loop(self) -> None:
         while True:
             with self.lock:
-                if self.clients <= 0:
-                    self.stream_thread = None
-                    return
+                idle = self.clients <= 0
+            if idle:
+                # Task 46: the loop used to EXIT here, so with no browser open
+                # nothing ran the detector - the board frame went stale and the
+                # aim readout went to None.  That makes the aim depend on someone
+                # watching, which a servo loop cannot.  Keep detecting at a
+                # slower cadence instead; the cost is ~33 ms per cycle.
+                frame = self.annotate()
+                time.sleep(0.35)
+                continue
             frame = self.annotate()
             if frame is not None:
                 with self.lock:
@@ -2754,6 +2767,10 @@ class Live:
     def attach(self) -> None:
         with self.lock:
             self.clients += 1
+            if self.stream_thread is None and not self._idle_thread.is_alive():
+                self._idle_thread = threading.Thread(target=self.stream_loop,
+                                                     name="stream-idle", daemon=True)
+                self._idle_thread.start()
             if self.stream_thread is None:
                 self.stream_thread = threading.Thread(target=self.stream_loop,
                                                       name="stream", daemon=True)
@@ -2765,6 +2782,11 @@ class Live:
 
 
 live = Live()
+# Task 46: keep detection running from boot so the board frame and the aim never
+# depend on a browser being open.  Slow cadence; ~33 ms of work per cycle.
+_idle_thread = threading.Thread(target=live.stream_loop, name="stream-idle",
+                                daemon=True)
+_idle_thread.start()
 
 # --- committed rig profile gate (task 32) -----------------------------------
 # The static half of the rig is committed in rig_profile/static.json (schema,

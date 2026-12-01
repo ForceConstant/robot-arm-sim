@@ -47,6 +47,8 @@ AIM_RAY = (0, 235, 255)
 # red: three colours, three meanings, still separable after JPEG q75 chroma.
 GRID = (255, 120, 60)
 HALO = (18, 18, 18)
+# How old a detection may be and still be drawn on the current frame.
+SYNC_MAX_AGE_S = 0.35
 LABEL_EDGE_MIN_PX = 13.0   # below this a square name is a smudge, not a label
 LABEL_SCALE_MIN = 0.26     # floor: legible over JPEG at 480 px wide
 LABEL_SCALE_MAX = 0.95
@@ -275,7 +277,8 @@ def _draw_grid(canvas: np.ndarray, grid: dict, to_portrait, stats) -> None:
 
 def draw(canvas: np.ndarray, snap: dict, *, layout_hw: tuple[int, int],
          stream_fps: float | None = None, stats: dict | None = None,
-         tip_center=None, aim_point: dict | None = None) -> np.ndarray:
+         tip_center=None, aim_point: dict | None = None,
+         draw_piece: bool = True) -> np.ndarray:
     """Draw the overlay onto a portrait canvas.
 
     ``layout_hw`` is the landscape (height, width) of the frame the detection
@@ -300,14 +303,18 @@ def draw(canvas: np.ndarray, snap: dict, *, layout_hw: tuple[int, int],
     result = snap.get("result")
     age = snap.get("age_s")
     age = 99.0 if age is None else age
-    fresh = age < max(1.5, 3.0)
+    # Task 46: this used to accept geometry up to 2-3 s old, which at ~8 fps is
+    # 15-25 frames behind the image - the drawn quads and the aim belong to a
+    # different moment than the picture.  One frame is ~0.13 s; allow a little
+    # slack for a slow detection cycle and no more.
+    fresh = age < SYNC_MAX_AGE_S
     propagated = bool(snap.get("propagated"))
     colour = AMBER if propagated else (GREEN if fresh else AMBER)
     # Detection only runs while someone is watching, so the first frame after a
     # reconnect carries the previous session's result.  Corner geometry from an
     # older frame drawn on a new one is exactly the wrong thing to show: drop the
     # geometry and say the detection is idle instead.
-    stale = result is not None and age > 2.0 and not propagated
+    stale = result is not None and age > SYNC_MAX_AGE_S and not propagated
 
     if result and not stale:
         for marker in result.get("markers", []):
@@ -321,8 +328,12 @@ def draw(canvas: np.ndarray, snap: dict, *, layout_hw: tuple[int, int],
         if result.get("grid"):
             _draw_grid(canvas, result["grid"], to_portrait, stats)
 
+        # Task 46: the piece detector's "target <square>" label is its own guess
+        # and it can fire on an empty board (a 4778 mm2 blob was rejected at c8).
+        # Drawing it beside the commanded square put two different squares on one
+        # frame.  The grid and the aim stay; only this label is gated.
         piece = result.get("piece") or {}
-        if result.get("status") == "target" and piece.get("uv"):
+        if draw_piece and result.get("status") == "target" and piece.get("uv"):
             u, v = to_portrait(piece["uv"])
             arm = 26
             cv2.line(canvas, (u - arm, v), (u + arm, v), RED, 2, cv2.LINE_AA)

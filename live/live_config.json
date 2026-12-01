@@ -32,5 +32,7 @@
   "backlash_take_up_deg": 3.5,
   "move_settle_deadband_deg": 3.5,
   "move_stall_ticks": 20,
-  "move_transit_speed_deg_s": 21.0
+  "move_transit_speed_deg_s": 21.0,
+  "target_overlay": true,
+  "overlay_piece": false
 }
