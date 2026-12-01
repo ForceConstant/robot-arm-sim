@@ -187,3 +187,56 @@ The 3.2 s in the story brief is a *small* move. A realistic portion of a chess m
 is 6-10 s, and a pick-and-place is several of them, so the total is tens of seconds.
 **By the stated criterion - 3 s for the whole move is fine, per portion is a
 problem - this is a problem.**
+
+## Full speed: blocked at the Pi bridge, and the app-side workaround costs accuracy
+
+Brian asked for full speed. What happened, in order.
+
+**1. `speed_scale 1.0` is refused by two layers.**
+
+* The rig profile pins `motion.speed_scale` to 0.3, so `live/app.py` refuses to
+  start (`RIG PROFILE REFUSAL ... expected 0.3, resolved 1.0`). That guard is
+  correct - it fired before anything moved.
+* Rebuilding the profile with the sanctioned builder (`rig_profile_build.py --write
+  --deep`, `canonical_sha256 1241e13f...`, mount gap and parked tip unchanged at
+  158.745 / 84.533 mm) let the app start, and then **every move answered 409**:
+
+  ```
+  /command -> 409: {"detail":"speed_scale must be within 0..0.3"}
+  ```
+
+  That is `live/pi_bridge/app.py` on the Pi refusing the value itself. The bridge is
+  the hard limit: 35 deg/s x 0.3 = **10.5 deg/s**, and nothing above it is accepted.
+  Reaching it would need the bridge's validator changed on the Pi (192.168.1.167),
+  where SSH is still refused. Reverted: profile and config back to 0.3, verified.
+
+**2. The loop was leaving a third of the allowed speed unused.**
+
+`step = 10.5 * 0.066` assumes a 66 ms tick. Measured ticks are ~92 ms, so the
+command advanced at **7.5 deg/s** against a 10.5 deg/s allowance. Deriving the step
+from the real tick interval is a pure win on paper.
+
+| portion | before | adaptive step |
+|---|---|---|
+| home -> e4@110 | 10.41 s | **9.42 s** |
+| 110 -> 50 descent | 5.61 s | **5.17 s** |
+| e4 -> b7 transit | 6.00 s | 6.37 s (noise) |
+
+About 10%, not the 30% the arithmetic suggests - the arm is not travel-bound in the
+settle-dominated phases.
+
+**3. It broke the goal metric, so it was rejected.**
+
+| | committed | adaptive step |
+|---|---|---|
+| coverage | 11/11 | 10/11 |
+| median | 0.81 mm | 0.79 mm |
+| max | 1.99 mm | **4.60 mm** |
+| stalls | 0 | **2** (110 mm, 30 mm) |
+
+Bigger steps overshoot the final approach; the loop then cannot converge and gives
+up. Reverted to the committed move path (verified: 10.41 s portion, endpoints 200).
+
+**Open blocker for the next attempt:** the ceiling is the bridge's own 0.3, and the
+Pi is not reachable from here. Until that changes, "full speed" is not a code change
+this side can make.
