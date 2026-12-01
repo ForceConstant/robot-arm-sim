@@ -1,12 +1,12 @@
 {
   "schema": "robot-arm-rig-profile-manifest/1",
   "file": "static.json",
-  "file_sha256": "86b10b819edce86eb8fadcd0c361a2d65cd1b2e58c5c647638fb4639be3ec199",
-  "canonical_sha256": "a6d300925700e01891cd6cd8e47ba6958159138383f669a17ba8cfc8ea9ed9c8",
+  "file_sha256": "dc1a4d60a17717f3df1c543bf8f7c2d7ca699669d90ea8dc439b8ab6170cc059",
+  "canonical_sha256": "0c2aa7485dced7ad2fdc152b4e767038a56111d364b88902fbaeedc154820f8d",
   "canonical_form": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=True)",
   "profile_name": "bc250-chess-5y-reference",
   "revision": 1,
-  "written_at": "2026-11-30T17:36:36Z",
-  "git_head": "b869649323ca26a1894edf36ae44b06fec0de50f",
+  "written_at": "2026-12-01T17:16:02Z",
+  "git_head": "979f33daa71254dc0214a2ab58915c7a6ca80a69",
   "deep": true
 }

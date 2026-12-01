@@ -240,3 +240,48 @@ up. Reverted to the committed move path (verified: 10.41 s portion, endpoints 20
 **Open blocker for the next attempt:** the ceiling is the bridge's own 0.3, and the
 Pi is not reachable from here. Until that changes, "full speed" is not a code change
 this side can make.
+
+## Full speed: reached, measured, and set at 21 deg/s
+
+The Pi is reachable from the **agent host** (`pi@192.168.1.167`), just not from the
+BC-250 - the 2026-11-18 note that said "no SSH access" was true of the BC-250 only.
+With access, the cap was lifted properly rather than bypassed:
+
+* `~/so101-bridge/protocol.py`: `MAX_SPEED_SCALE = 0.3` is now
+  `float(os.environ.get("SO101_MAX_SPEED_SCALE", "0.3"))` - default unchanged, so a
+  restart alone cannot raise the speed. Backup kept beside it.
+* `/etc/systemd/system/so101-bridge.service.d/speed-cap.conf`:
+  `Environment=SO101_MAX_SPEED_SCALE=1.0`. **This drop-in exists only on the Pi.**
+  The Pi is not a git checkout; the repo copy of `protocol.py` was matched to it and
+  committed, but the drop-in has no counterpart in the repo.
+* Bridge restarted; `speed_scale` 0.5 and 1.0 accepted where 0.409 came back before.
+
+**In the app, speed is split in two.** Approach keeps 10.5 deg/s - the rate every
+measurement on this rig was taken at - and only the *transit* phase (error > 8 deg)
+uses the higher rate. A single fast step everywhere was already measured to overshoot
+the approach and cost accuracy (max 1.99 -> 4.60 mm); the split exists because of it.
+
+| portion | 10.5 (before) | 21 deg/s | 35 deg/s |
+|---|---|---|---|
+| home -> e4@110 | 10.41 s | **6.70 s** | 5.71 s |
+| 110 -> 50 descent | 5.61 s | **4.08 s** | 3.30 s |
+| e4 -> b7 transit | 6.00 s | **3.60 s** | 2.98 s |
+
+About 35% off the realistic portions at 21 deg/s, 45% at 35.
+
+**The accuracy gate decides which one:**
+
+| | baseline | 21 deg/s (2 runs) | 35 deg/s |
+|---|---|---|---|
+| coverage | 11/11 | 10/11, 11/11 | 11/11 |
+| median | 0.81 mm | 0.93, 1.20 | 1.14 |
+| max | 1.99 mm | 2.52, **1.41** | **7.51** |
+| stalls | 0 | 1, 0 | 0 |
+
+At 35 deg/s the 50 mm pose blew out to **7.51 mm** after six iterations - past the
+3.0 mm gate, with no stall to explain it. At 21 deg/s both runs stay inside the
+gates. **Adopted: `speed_scale 0.6`, transit 21 deg/s**, with the approach untouched
+so the settle and the play model behave exactly as measured.
+
+The 35 deg/s configuration remains one config line away, but it needs a better
+approach-speed split (a ramp rather than a threshold) before it can be trusted.

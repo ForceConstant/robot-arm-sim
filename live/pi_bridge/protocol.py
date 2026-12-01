@@ -8,11 +8,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import os
 
 PROTOCOL_VERSION = 1
 MAX_TTL_MS = 400
 MIN_TTL_MS = 40
-MAX_SPEED_SCALE = 0.3
+# Task 33: the fractional speed limit, previously a literal.  The default is the
+# value every measurement on this rig was taken at; raising it is a deliberate
+# act with its own verification, not a side effect of a restart.
+MAX_SPEED_SCALE = float(os.environ.get("SO101_MAX_SPEED_SCALE", "0.3"))
 
 JOINTS: tuple[str, ...] = ("shoulder_pan", "shoulder_lift", "elbow_flex",
                            "wrist_flex", "wrist_roll", "gripper")

@@ -10,7 +10,7 @@
   "layout_offset_mm": 152.0,
   "settle_s": 0.6,
   "pose_timeout_s": 12.0,
-  "speed_scale": 0.3,
+  "speed_scale": 0.6,
   "port": 8080,
   "assumed_focal_px": 690.0,
   "poses_file": "live/poses.json",
@@ -31,5 +31,6 @@
   "ik_solver": "mink",
   "backlash_take_up_deg": 3.5,
   "move_settle_deadband_deg": 3.5,
-  "move_stall_ticks": 20
+  "move_stall_ticks": 20,
+  "move_transit_speed_deg_s": 21.0
 }

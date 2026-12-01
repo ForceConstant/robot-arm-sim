@@ -2202,7 +2202,20 @@ class Live:
         t_enter = time.perf_counter()
         clocks = {"bridge_read": 0.0, "bridge_cmd": 0.0, "slept": 0.0,
                   "settle_ticks": 0}
-        step = 10.5 * 0.066   # degrees per tick at the conservative 10.5 deg/s
+        # #33: two speeds.  The APPROACH keeps the 10.5 deg/s every measurement
+        # on this rig was taken at, so the final leg and the settle behave
+        # exactly as before.  TRANSIT - while the error is still large - may run
+        # at whatever the bridge allows.  A single fast step everywhere was
+        # measured to overshoot the approach and cost aim accuracy (max 1.99 ->
+        # 4.60 mm); the split is the fix.
+        approach_rate = 10.5
+        bridge_rate = 35.0 * float(self.config.get("speed_scale", 0.3))
+        transit_rate = min(float(self.config.get("move_transit_speed_deg_s",
+                                                 approach_rate)), bridge_rate)
+        transit_above = float(self.config.get("move_transit_above_deg", 8.0))
+        step_approach = approach_rate * 0.066
+        step_transit = max(step_approach, transit_rate * 0.066)
+        step = step_approach
         # The servos have a measured 2-4.4 deg directional deadband: a goal less
         # than that ahead of the present position is ignored outright.  The old
         # loop commanded ``measured + clamp(step)``, i.e. a 0.693 deg lead, which
@@ -2266,6 +2279,7 @@ class Live:
         while True:
             error = max(abs(a - b) for a, b in zip(measured, target))
             last_error = error
+            step = step_transit if error > transit_above else step_approach
             if error <= max(0.15, tolerance):
                 break
             # A residual inside the servo deadband will never shrink: stop
