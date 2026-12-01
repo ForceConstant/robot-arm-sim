@@ -2003,9 +2003,12 @@ class Live:
         base_z = float(base_pose[2, 3])
         previous_error = None
         stalled = False
+        stalls = 0
         for index in range(iterations):
             pose = self.kinematics.fk(measured)
-            readout = self.aim_readout(pose, measured, plane_max_age_s=float("inf"))
+            # A finite sentinel, not inf: the readout rides in /state and inf is
+            # not JSON compliant, which took /state down with a 500.
+            readout = self.aim_readout(pose, measured, plane_max_age_s=1e6)
             if readout.get("aim_board_mm") is None:
                 raise BridgeError("aim_point: " + (readout.get("reason")
                                                    or "no usable board plane"))
@@ -2040,13 +2043,21 @@ class Live:
             if error <= tolerance:
                 step["done"] = True
                 break
+            if previous_error is None or error <= previous_error * 0.9:
+                stalls = 0
             if previous_error is not None and error > previous_error * 0.9:
-                # Two steps without a 10% gain means the servo settle is moving
-                # the tool more than the correction: stop and report the number
-                # rather than grinding the arm sideways for nothing.
-                step["stalled"] = True
-                stalled = True
-                break
+                # A single step without a 10% gain is not evidence of a stall:
+                # the servo settle moves the tool by a similar amount, so one
+                # unlucky iteration proves nothing.  Measured 2026-12-01, the old
+                # single-step rule tripped at 3.91/4.34 = 0.901 - a 9.9% gain read
+                # as a stall - and that pose then reported a 3.91 mm error where a
+                # neighbouring run converged to 0.10 mm.  That is the entire
+                # per-attempt spread the #36 gates were failing on.
+                stalls += 1
+                if stalls >= 2:
+                    step["stalled"] = True
+                    stalled = True
+                    break
             previous_error = error
             board_pose = self.board_authority.pose()
             world, reason = board_pose.intersect(pose[:3, 3], -pose[:3, 2])
@@ -2726,6 +2737,29 @@ def _aim_summary(bridge_state: dict) -> dict | None:
                 "schema": "aim/1"}
 
 
+def _json_safe(obj, path: str = "", _seen=None):
+    """Replace non-finite floats so a readout cannot take the endpoint down.
+
+    JSON has no inf/NaN.  A single one anywhere in /state or /aim-point raised
+    "Out of range float values are not JSON compliant" and returned 500 for the
+    whole payload - measured 2026-12-01, which hid the aim readout entirely.
+    The substitution is logged once per key so the offending field is named
+    rather than silently nulled.
+    """
+    if isinstance(obj, dict):
+        return {k: _json_safe(v, f"{path}.{k}" if path else k) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v, f"{path}[{i}]") for i, v in enumerate(obj)]
+    if isinstance(obj, float) and not math.isfinite(obj):
+        if path not in _NONFINITE_SEEN:
+            _NONFINITE_SEEN.add(path)
+            print(f"NONFINITE {path} = {obj!r} -> None", file=sys.stderr)
+        return None
+    return obj
+
+
+_NONFINITE_SEEN: set = set()
+
 @app.get("/state")
 def state():
     try:
@@ -2737,7 +2771,7 @@ def state():
     target = _target_summary()
     aim_state = _aim_summary(bridge_state)
     with live.lock:
-        return {"bridge": bridge_state,
+        return _json_safe({"bridge": bridge_state,
                 "wrist": live.wrist_state(bridge_state),
                 "camera_yaw": live.camera_yaw_state(),
                 "tool_tip": describe_tip_frame(),
@@ -2754,7 +2788,7 @@ def state():
                 "stream_fps": live._fps_locked(),
                 "frame_cost_ms": round(float(np.mean(live.frame_cost_ms)), 1)
                 if live.frame_cost_ms else None,
-                "target": target}
+                "target": target})
 
 
 @app.post("/scan")
@@ -3213,7 +3247,9 @@ def aim_point_get():
     board mm, and ``ok`` with ``reason`` when there is no usable plane.
     Read-only: no motion state is touched.
     """
-    return live.aim_readout()
+    # NaN is meaningful inside the authority ("unknown, boot seed") but JSON has
+    # no NaN: one of them returned 500 for the whole readout.
+    return _json_safe(live.aim_readout())
 
 
 @app.post("/aim")

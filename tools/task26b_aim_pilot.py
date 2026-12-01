@@ -586,6 +586,13 @@ def main() -> int:
                                            "final_error_mm", "square", "aim_pixel",
                                            "offset_px", "plane", "iterations",
                                            "stalled", "joints_deg", "steps", "pose")}
+                    # Whether the backlash take-up leg actually ran, and why not:
+                    # the aim error at one pose varies 0.2-4.7 mm between attempts,
+                    # and this is the only per-attempt state the app reports.
+                    result["aim"][key]["take_up"] = aim.get("take_up")
+                    entry["aim_take_up"] = aim.get("take_up")
+                    entry["aim_stalled"] = aim.get("stalled")
+                    entry["aim_iterations_used"] = aim.get("iterations")
                     good, br, _ = check_state("aim", roll, cur_roll)
                     if not good:
                         result["faults"].append({"leg": "aim", "key": key, "detail": br})
