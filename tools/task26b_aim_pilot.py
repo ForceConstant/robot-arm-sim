@@ -290,6 +290,7 @@ def move_xyz(x, y, z):
 
 AIM_ITERATIONS = 6
 AIM_TOLERANCE = 1.5
+NO_PRIME = False
 
 
 def aim_body(x, y, dry=False):
@@ -328,14 +329,19 @@ def main() -> int:
                     help="aim loop iteration budget (default 6, the app's own)")
     ap.add_argument("--aim-tolerance", type=float, default=1.5,
                     help="aim loop stop tolerance in mm (default 1.5)")
+    ap.add_argument("--no-prime", action="store_true",
+                    help="do not refresh the app's board frame before each aim: the "
+                         "frame stays frozen at the first solve, which isolates board "
+                         "re-solve noise from arm repeatability")
     ap.add_argument("--report-only", action="store_true",
                     help="build the .md/.png/.gif from the written JSON")
     args = ap.parse_args()
     if args.report_only:
         return build_report()
-    global AIM_ITERATIONS, AIM_TOLERANCE
+    global AIM_ITERATIONS, AIM_TOLERANCE, NO_PRIME
     AIM_ITERATIONS = int(args.aim_iterations)
     AIM_TOLERANCE = float(args.aim_tolerance)
+    NO_PRIME = bool(args.no_prime)
 
     report_dir = REPORT_DIR
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -546,7 +552,8 @@ def main() -> int:
                   f"spread {result['old_pose'][key]['lattice_tip_spread_mm']}")
 
         # ---- the aim path: dry-run, gate, execute
-        prime_app_plane()
+        if not NO_PRIME:
+            prime_app_plane()
         aim_dry = post("/move", aim_body(x, y, dry=True), timeout=60.0)
         if aim_dry.get("_http"):
             msg = aim_dry.get("_body") or json.dumps(aim_dry)
