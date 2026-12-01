@@ -1,0 +1,45 @@
+{
+ "measured_at": "2026-12-01",
+ "joints": {
+  "wrist_flex": {
+   "target_deg": 39.0,
+   "approach_deg": 8.0,
+   "reps": 4,
+   "from_below_deg": [
+    0.43,
+    0.43,
+    0.43,
+    0.43
+   ],
+   "from_above_deg": [
+    -0.19,
+    -0.19,
+    -0.1,
+    -0.19
+   ],
+   "positive": 0.43,
+   "negative": -0.19
+  },
+  "shoulder_pan": {
+   "target_deg": 0.0,
+   "approach_deg": 8.0,
+   "reps": 4,
+   "from_below_deg": [
+    -0.09,
+    0.18,
+    -0.09,
+    0.0
+   ],
+   "from_above_deg": [
+    -0.26,
+    0.0,
+    -0.18,
+    -0.26
+   ],
+   "positive": -0.045,
+   "negative": -0.22
+  }
+ },
+ "approach_deg": 8.0,
+ "reps": 4
+}
