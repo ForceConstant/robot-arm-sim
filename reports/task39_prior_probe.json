@@ -1,0 +1,602 @@
+[
+ {
+  "lmin": 35.0,
+  "yaw_err_deg": 0.0,
+  "covered": 6,
+  "of": 13,
+  "median": 0.2,
+  "max": 0.76,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.29,
+    null
+   ],
+   [
+    "g8@120",
+    -0.76,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=2 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "g8@35",
+    null,
+    "index slip: pitch ratio 0.32"
+   ],
+   [
+    "g8@20",
+    null,
+    "homography only 4 inliers"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.16"
+   ],
+   [
+    "h1@12",
+    -0.1,
+    null
+   ],
+   [
+    "b2@12",
+    -0.37,
+    null
+   ],
+   [
+    "e4@60",
+    0.07,
+    null
+   ],
+   [
+    "d4@60",
+    0.06,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "yaw_err_deg": 0.5,
+  "covered": 6,
+  "of": 13,
+  "median": 0.2,
+  "max": 0.76,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.29,
+    null
+   ],
+   [
+    "g8@120",
+    -0.76,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=3 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.33"
+   ],
+   [
+    "g8@35",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.20"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.15"
+   ],
+   [
+    "h1@12",
+    -0.1,
+    null
+   ],
+   [
+    "b2@12",
+    -0.37,
+    null
+   ],
+   [
+    "e4@60",
+    0.07,
+    null
+   ],
+   [
+    "d4@60",
+    0.06,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "yaw_err_deg": 1.0,
+  "covered": 6,
+  "of": 13,
+  "median": 0.21,
+  "max": 0.76,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.29,
+    null
+   ],
+   [
+    "g8@120",
+    -0.76,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=3 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.33"
+   ],
+   [
+    "g8@35",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.19"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.17"
+   ],
+   [
+    "h1@12",
+    -0.1,
+    null
+   ],
+   [
+    "b2@12",
+    0.27,
+    null
+   ],
+   [
+    "e4@60",
+    0.14,
+    null
+   ],
+   [
+    "d4@60",
+    0.06,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "yaw_err_deg": 2.0,
+  "covered": 5,
+  "of": 13,
+  "median": 0.19,
+  "max": 73.32,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.58,
+    null
+   ],
+   [
+    "g8@120",
+    73.32,
+    null
+   ],
+   [
+    "g8@90",
+    -0.02,
+    null
+   ],
+   [
+    "g8@60",
+    null,
+    "too few lattice lines A=1 B=3"
+   ],
+   [
+    "g8@35",
+    null,
+    "too few lattice lines A=1 B=3"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.20"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.19"
+   ],
+   [
+    "h1@12",
+    0.07,
+    null
+   ],
+   [
+    "b2@12",
+    -0.19,
+    null
+   ],
+   [
+    "e4@60",
+    null,
+    "index slip: pitch ratio 0.60"
+   ],
+   [
+    "d4@60",
+    null,
+    "index slip: pitch ratio 0.59"
+   ]
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "yaw_err_deg": 0.0,
+  "covered": 6,
+  "of": 13,
+  "median": 0.32,
+  "max": 0.85,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.13,
+    null
+   ],
+   [
+    "g8@120",
+    0.29,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=3 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.34"
+   ],
+   [
+    "g8@35",
+    null,
+    "index slip: pitch ratio 0.32"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.32"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.16"
+   ],
+   [
+    "h1@12",
+    -0.85,
+    null
+   ],
+   [
+    "b2@12",
+    0.09,
+    null
+   ],
+   [
+    "e4@60",
+    0.36,
+    null
+   ],
+   [
+    "d4@60",
+    0.35,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "yaw_err_deg": 0.5,
+  "covered": 6,
+  "of": 13,
+  "median": 0.2,
+  "max": 0.85,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.13,
+    null
+   ],
+   [
+    "g8@120",
+    0.26,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=3 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.33"
+   ],
+   [
+    "g8@35",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.20"
+   ],
+   [
+    "g8@12",
+    null,
+    "implausible plane distance 5 mm (outside 10-400)"
+   ],
+   [
+    "h1@12",
+    -0.85,
+    null
+   ],
+   [
+    "b2@12",
+    0.05,
+    null
+   ],
+   [
+    "e4@60",
+    0.36,
+    null
+   ],
+   [
+    "d4@60",
+    0.08,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "yaw_err_deg": 1.0,
+  "covered": 6,
+  "of": 13,
+  "median": 0.39,
+  "max": 2.08,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    -0.13,
+    null
+   ],
+   [
+    "g8@120",
+    -0.58,
+    null
+   ],
+   [
+    "g8@90",
+    null,
+    "too few lattice lines A=2 B=1"
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.33"
+   ],
+   [
+    "g8@35",
+    null,
+    "index slip: pitch ratio 0.32"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.19"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.17"
+   ],
+   [
+    "h1@12",
+    -2.08,
+    null
+   ],
+   [
+    "b2@12",
+    0.27,
+    null
+   ],
+   [
+    "e4@60",
+    0.41,
+    null
+   ],
+   [
+    "d4@60",
+    -0.36,
+    null
+   ]
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "yaw_err_deg": 2.0,
+  "covered": 3,
+  "of": 13,
+  "median": 0.56,
+  "max": 110.33,
+  "per_case": [
+   [
+    "a8@120",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@60",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "a8@35",
+    null,
+    "lattice too small: 4 intersections (<6)"
+   ],
+   [
+    "g8@120",
+    110.33,
+    null
+   ],
+   [
+    "g8@90",
+    0.0,
+    null
+   ],
+   [
+    "g8@60",
+    null,
+    "index slip: pitch ratio 0.31"
+   ],
+   [
+    "g8@35",
+    null,
+    "homography only 4 inliers"
+   ],
+   [
+    "g8@20",
+    null,
+    "index slip: pitch ratio 0.20"
+   ],
+   [
+    "g8@12",
+    null,
+    "index slip: pitch ratio 0.19"
+   ],
+   [
+    "h1@12",
+    -0.56,
+    null
+   ],
+   [
+    "b2@12",
+    null,
+    "index slip: pitch ratio 0.57"
+   ],
+   [
+    "e4@60",
+    null,
+    "index slip: pitch ratio 0.62"
+   ],
+   [
+    "d4@60",
+    null,
+    "index slip: pitch ratio 0.59"
+   ]
+  ]
+ }
+]

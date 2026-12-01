@@ -617,7 +617,8 @@ def measure_grid(gray: np.ndarray, K=None, square_mm=SQUARE_MM,
                  lmin: float = 35.0, merge_tol: float = 6.0,
                  res_tol: float = 6.0, vp_tol_deg: float = 1.5,
                  min_support: float = 0.0, min_points: int = 6,
-                 ortho_tol: float = 0.05, segs=None):
+                 ortho_tol: float = 0.05, segs=None, vp_prior=None,
+                 assign_tol_deg: float = 2.0):
     """Full lattice measurement on one undistorted grayscale frame.
 
     Returns a dict with ``ok``, ``plane_distance_mm``, per-family lattice info,
@@ -628,6 +629,16 @@ def measure_grid(gray: np.ndarray, K=None, square_mm=SQUARE_MM,
     instead of once per combination.  Detection is LSD at full resolution followed
     by a length filter, so filtering a low-``lmin`` detection here reproduces
     ``detect_segments(gray, lmin=...)`` exactly.
+
+    ``vp_prior`` optionally supplies the two board vanishing points, predicted from
+    the known board pose and the camera's orientation (``predicted_vps``), instead
+    of estimating them from this frame.  Orientation is what the VP pair encodes;
+    the *scale* - and therefore the height - is still measured from the lattice
+    pitch, so a prior does not hand the answer back.  Use it where the frame cannot
+    support its own VP estimate: very long standoff (too few lines) and very low,
+    oblique standoff (the two families nearly parallel).  ``assign_tol_deg`` widens
+    the family-assignment gate, which a predicted pair needs because FK orientation
+    is not exact.
     """
     K = camera_matrix(K)
     out = {"ok": False}
@@ -641,14 +652,26 @@ def measure_grid(gray: np.ndarray, K=None, square_mm=SQUARE_MM,
     if len(segs) < 8:
         out["reason"] = f"too few long segments ({len(segs)})"
         return out
-    vp1, vp2, vpinfo = estimate_vps(segs, K, tol_deg=vp_tol_deg,
-                                    ortho_tol=ortho_tol)
-    out["vp"] = vpinfo
+    if vp_prior is not None:
+        vp1, vp2 = (np.asarray(v, float) for v in vp_prior)
+        oc = ortho_cos(vp1, vp2, K)
+        vpinfo = {"status": "prior", "ortho_cos": round(oc, 5),
+                  "n_segments": len(segs)}
+        out["vp"] = vpinfo
+        if oc > 0.5:
+            out["reason"] = (f"vp prior is not an orthogonal pair "
+                             f"(|cos|={oc:.3f}); the board pose or the camera "
+                             f"orientation is wrong")
+            return out
+    else:
+        vp1, vp2, vpinfo = estimate_vps(segs, K, tol_deg=vp_tol_deg,
+                                        ortho_tol=ortho_tol)
+        out["vp"] = vpinfo
     if vp1 is None:
         out["reason"] = vpinfo["status"]
         return out
     # assign every segment by angular residual
-    tol = np.sin(np.radians(2.0))
+    tol = np.sin(np.radians(assign_tol_deg))
     famA, famB, rejected = [], [], []
     for k in range(len(segs)):
         mid, d = _mid_dir(segs[k])
@@ -799,3 +822,59 @@ def naive_median_spacing(gray, K=None, square_mm=SQUARE_MM, lmin=35.0):
     z = f * square_mm / spacing if spacing > 0 else None
     return {"ok": True, "median_spacing_px": round(spacing, 3),
             "plane_distance_mm": round(z, 3) if z else None}
+
+
+# ---------------------------------------------------------- VP prior from pose
+def predicted_vps(K, board_yaw_rad: float, cam_rot: np.ndarray) -> tuple:
+    """The two board vanishing points implied by a known board and camera pose.
+
+    ``cam_rot`` is the camera-to-world rotation (MuJoCo ``cam_xmat``).  The board's
+    square directions are rotated into the world by its yaw, then into the camera
+    frame; each direction is then projected *with the camera's own convention*.
+
+    MuJoCo cameras look down ``-z``, so a point ``(a, b, c)`` in camera axes lands at
+    ``(cx - f*a/c, cy + f*b/c)``.  Projecting with ``K @ d`` instead is correct only
+    up to a reflection about the principal point and puts the VP tens of degrees
+    out - it produced 0/13 coverage until this was fixed.
+
+    Only *orientation* enters.  The camera's standoff is deliberately absent: that
+    is the quantity the lattice is meant to measure.
+    """
+    K = np.asarray(K, float)
+    f, cx, cy = float(K[0, 0]), float(K[0, 2]), float(K[1, 2])
+    c_, s_ = np.cos(board_yaw_rad), np.sin(board_yaw_rad)
+    R_cam_to_world = np.asarray(cam_rot, float).reshape(3, 3)
+    vps = []
+    for d_world in (np.array([c_, s_, 0.0]), np.array([-s_, c_, 0.0])):
+        a, b, c = R_cam_to_world.T @ d_world
+        if abs(c) < 1e-9:
+            vp = np.array([a, -b, 0.0])          # the direction itself, at infinity
+            vp = vp / max(float(np.linalg.norm(vp)), 1e-12)
+        else:
+            vp = np.array([cx - f * a / c, cy + f * b / c, 1.0])
+        if vp[2] < 0:
+            vp = -vp
+        vps.append(vp)
+    return tuple(vps)
+
+
+def pitch_ratio(pitch_px, K, distance_mm: float, square_mm: float = SQUARE_MM) -> float | None:
+    """Observed lattice pitch against the pitch that distance would imply.
+
+    28 mm at ``distance_mm`` projects to ``f * 28 / distance`` pixels.  A ratio near
+    1 means the lattice was indexed at the right spacing; a ratio near 1/3 or 1/7
+    means adjacent detected lines are *not* adjacent squares - an index slip.  That
+    slip is invisible to the homography residual, because the fit is self-consistent
+    with the wrong spacing; it shows up only against an independent distance scale.
+
+    ``distance_mm`` must therefore come from outside the lattice - FK, or a coarse
+    prior.  It only has to be good enough to pick the right integer multiple (say
+    within +-30%), because the pitch itself is still measured.
+    """
+    if pitch_px is None or distance_mm is None or distance_mm <= 0:
+        return None
+    f = float(np.asarray(K, float)[0, 0])
+    expected = f * float(square_mm) / float(distance_mm)
+    if expected <= 0:
+        return None
+    return float(pitch_px) / expected
