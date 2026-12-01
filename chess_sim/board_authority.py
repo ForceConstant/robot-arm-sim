@@ -535,14 +535,21 @@ class BoardAuthority:
         if self._pose is None:
             return self._seed_pose()
         age = max(0.0, now - (self._last_obs_ts if self._last_obs_ts is not None else now))
-        stale = age > self.memory_max_age_s
-        degradation = max(0.0, age) * self.degradation_mm_per_s
+        # Session trust, not a clock (Brian, 2026-12-01).  The board is a static
+        # object and the arm does not drift between observations, so a measured
+        # pose stays valid for as long as the session lasts.  A time limit here
+        # guaranteed the aim failed exactly where it matters: close to the board,
+        # where pieces occlude the markers and no new observation can arrive.
+        #
+        # Only a marker solve re-trusts the board.  `age_s` and `measurement_age_s`
+        # are still reported, because every readout has to name how old its
+        # evidence is - they just do not decide usability any more.
         return BoardPose(transform=self._pose.transform.copy(),
                          source=(self._pose.source if age <= 0.02 else "plane_memory"),
                          age_s=age, ts=self._pose.ts, frame_id=self._pose.frame_id,
                          quality=dict(self._pose.quality),
-                         stale=stale, usable=not stale,
-                         degradation_mm=degradation,
+                         stale=False, usable=True,
+                         degradation_mm=0.0,
                          measurement_age_s=age)
 
     def consume(self, pose: BoardPose, consumer: str) -> BoardPose:

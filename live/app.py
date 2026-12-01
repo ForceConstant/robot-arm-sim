@@ -2005,7 +2005,7 @@ class Live:
         stalled = False
         for index in range(iterations):
             pose = self.kinematics.fk(measured)
-            readout = self.aim_readout(pose, measured, plane_max_age_s=max_age)
+            readout = self.aim_readout(pose, measured, plane_max_age_s=float("inf"))
             if readout.get("aim_board_mm") is None:
                 raise BridgeError("aim_point: " + (readout.get("reason")
                                                    or "no usable board plane"))
@@ -2014,20 +2014,16 @@ class Live:
             # this move path was not, so every aim_point move raised KeyError
             # once that commit was deployed.  Accept either key so an older
             # readout cannot take the service down.
+            # Session trust, not a clock (Brian, 2026-12-01).  A measured board
+            # pose stays valid for the session; only a marker solve re-trusts it.
+            # The previous age gate refused the aim exactly where it matters -
+            # close to the board, where the pieces occlude the markers and no new
+            # observation can arrive.  The readout still reports source and age.
             frame_info = readout.get("board_frame") or readout.get("plane")
-            if frame_info is None:
+            if frame_info is None or not frame_info.get("frame_usable", True):
                 raise BridgeError(
-                    "aim_point: the aim readout carries no board frame; "
-                    "cannot judge its age")
-            age_s = frame_info.get("age_s", frame_info.get("frame_age_s"))
-            if age_s is None:
-                raise BridgeError(
-                    "aim_point: the board frame readout names no age; cannot "
-                    "judge whether the marker solve is fresh")
-            if float(age_s) > max_age:
-                raise BridgeError(
-                    "aim_point needs a fresh marker board solve: last one is "
-                    f"{float(age_s):.0f} s old (limit {max_age:.0f} s)")
+                    "aim_point: no measured board frame this session; run a marker "
+                    "solve first (a stored placement is not a measurement)")
             if first is None:
                 first = readout
             last = readout

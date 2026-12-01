@@ -370,9 +370,9 @@ def evaluate(pose_base_tool, mount: CameraMount, plane: Plane | None, *,
                     "age_s": round(plane.age_s, 2),
                     "rms_px": None if plane.rms_px is None else round(float(plane.rms_px), 3),
                     "ids": plane.ids}
-    if plane.age_s > plane_max_age_s:
+    if plane_max_age_s is not None and plane.age_s > float(plane_max_age_s):
         out["reason"] = (f"board plane is stale: last marker solve "
-                         f"{plane.age_s:.0f} s ago (limit {plane_max_age_s:.0f} s)")
+                         f"{plane.age_s:.0f} s ago (limit {float(plane_max_age_s):.0f} s)")
     world, reason = aim_from_pose(pose_base_tool, plane)
     if world is None:
         out["reason"] = out["reason"] or reason
@@ -459,6 +459,9 @@ def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
         return out
     out.update(board_pose.readout())
     out["board_frame"] = board_pose.readout()
+    # None keeps the default limit; float("inf") is the explicit "no age gate"
+    # a session-scoped caller passes (Brian, 2026-12-01: only a marker solve
+    # re-trusts the board, and the board does not expire between them).
     limit = DEFAULT_PLANE_MAX_AGE_S if plane_max_age_s is None else float(plane_max_age_s)
     if board_pose.stale or board_pose.age_s > limit:
         out["reason"] = (f"board frame is stale: last marker solve "
