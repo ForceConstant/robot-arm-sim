@@ -34,7 +34,6 @@ chess_sim/assets/piece_sets/
 chess_sim/assets/printed_pieces/
 
 # live bench state and captures (machine-specific, never commit)
-live/live_config.json
 live/board.json
 live/bridge_token.txt
 live/captures/

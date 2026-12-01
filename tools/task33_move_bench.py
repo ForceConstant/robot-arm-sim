@@ -55,12 +55,26 @@ def main() -> int:
     post("/home", {})
     base_e = state()["elbow_flex"]
     base_p = state()["shoulder_pan"]
+
+    def park():
+        """Return to the base pose WITHOUT measuring it.
+
+        The first version left the arm where the previous move put it, so
+        "elbow +3 #2" commanded the same absolute target as #1 and measured a
+        no-op.  Every measured move now starts from the same base.
+        """
+        post("/move", {"mode": "joint", "joints": {"elbow_flex": base_e,
+                                                   "shoulder_pan": base_p}})
+
+    moves = [("elbow +3", {"elbow_flex": base_e + 3}),
+             ("elbow +15", {"elbow_flex": base_e + 15}),
+             ("elbow -15", {"elbow_flex": base_e - 15}),
+             ("pan +10", {"shoulder_pan": base_p + 10}),
+             ("pan -10", {"shoulder_pan": base_p - 10})]
     for rep in range(args.reps):
-        rows.append(one({"elbow_flex": base_e + 3}, f"elbow +3 #{rep+1}"))
-        rows.append(one({"elbow_flex": base_e + 15}, f"elbow +15 #{rep+1}"))
-        rows.append(one({"elbow_flex": base_e}, f"elbow back #{rep+1}"))
-        rows.append(one({"shoulder_pan": base_p + 10}, f"pan +10 #{rep+1}"))
-        rows.append(one({"shoulder_pan": base_p}, f"pan back #{rep+1}"))
+        for label, joints in moves:
+            park()
+            rows.append(one(joints, f"{label} #{rep+1}"))
     post("/home", {})
 
     for r in rows:

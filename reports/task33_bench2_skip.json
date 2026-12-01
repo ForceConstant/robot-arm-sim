@@ -1,0 +1,180 @@
+{
+ "reps": 2,
+ "rows": [
+  {
+   "label": "elbow +3 #1",
+   "wall_s": 2.35,
+   "server_s": 2.325,
+   "legs": [
+    {
+     "role": "take-up",
+     "ticks": 8,
+     "total": 0.715,
+     "settle_ticks": 5
+    },
+    {
+     "role": "final",
+     "ticks": 17,
+     "total": 1.591,
+     "settle_ticks": 11
+    }
+   ],
+   "error_deg": 1.36,
+   "needed_deg": 1.28
+  },
+  {
+   "label": "elbow +15 #1",
+   "wall_s": 1.83,
+   "server_s": 1.803,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 20,
+     "total": 1.788,
+     "settle_ticks": 5
+    }
+   ],
+   "error_deg": 0.27,
+   "needed_deg": 13.28
+  },
+  {
+   "label": "elbow -15 #1",
+   "wall_s": 3.09,
+   "server_s": 3.057,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 33,
+     "total": 3.042,
+     "settle_ticks": 12
+    }
+   ],
+   "error_deg": 1.42,
+   "needed_deg": 16.36
+  },
+  {
+   "label": "pan +10 #1",
+   "wall_s": 4.15,
+   "server_s": 4.127,
+   "legs": [
+    {
+     "role": "take-up",
+     "ticks": 30,
+     "total": 2.778,
+     "settle_ticks": 15
+    },
+    {
+     "role": "final",
+     "ticks": 14,
+     "total": 1.328,
+     "settle_ticks": 11
+    }
+   ],
+   "error_deg": 0.79,
+   "needed_deg": 10.0
+  },
+  {
+   "label": "pan -10 #1",
+   "wall_s": 1.46,
+   "server_s": 1.436,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 15,
+     "total": 1.419,
+     "settle_ticks": 5
+    }
+   ],
+   "error_deg": 0.6,
+   "needed_deg": 10.09
+  },
+  {
+   "label": "elbow +3 #2",
+   "wall_s": 2.56,
+   "server_s": 2.524,
+   "legs": [
+    {
+     "role": "take-up",
+     "ticks": 10,
+     "total": 0.965,
+     "settle_ticks": 5
+    },
+    {
+     "role": "final",
+     "ticks": 16,
+     "total": 1.536,
+     "settle_ticks": 10
+    }
+   ],
+   "error_deg": 1.27,
+   "needed_deg": 2.77
+  },
+  {
+   "label": "elbow +15 #2",
+   "wall_s": 1.84,
+   "server_s": 1.813,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 20,
+     "total": 1.797,
+     "settle_ticks": 5
+    }
+   ],
+   "error_deg": 0.17,
+   "needed_deg": 13.28
+  },
+  {
+   "label": "elbow -15 #2",
+   "wall_s": 3.33,
+   "server_s": 3.3,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 34,
+     "total": 3.279,
+     "settle_ticks": 13
+    }
+   ],
+   "error_deg": 1.42,
+   "needed_deg": 16.27
+  },
+  {
+   "label": "pan +10 #2",
+   "wall_s": 1.58,
+   "server_s": 1.551,
+   "legs": [
+    {
+     "role": "direct",
+     "ticks": 16,
+     "total": 1.525,
+     "settle_ticks": 4
+    }
+   ],
+   "error_deg": 0.24,
+   "needed_deg": 10.17
+  },
+  {
+   "label": "pan -10 #2",
+   "wall_s": 2.34,
+   "server_s": 2.322,
+   "legs": [
+    {
+     "role": "take-up",
+     "ticks": 19,
+     "total": 1.746,
+     "settle_ticks": 3
+    },
+    {
+     "role": "final",
+     "ticks": 6,
+     "total": 0.557,
+     "settle_ticks": 2
+    }
+   ],
+   "error_deg": 0.28,
+   "needed_deg": 9.65
+  }
+ ],
+ "median_wall_s": 2.3449999999999998
+}

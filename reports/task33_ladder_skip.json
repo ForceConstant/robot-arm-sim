@@ -1,0 +1,2222 @@
+{
+  "script": "tools/task26b_aim_pilot.py",
+  "kind": "PILOT (four cases, not a sweep)",
+  "started": "2026-12-01T11:39:25-0500",
+  "board_in_use_mm": {
+    "x_mm": -11.5,
+    "y_mm": -37.72,
+    "z_mm": 423.77,
+    "yaw_deg": -165.5
+  },
+  "camera_health_start": [
+    {
+      "mean_gray": 95.68,
+      "markers": [
+        13,
+        14,
+        18
+      ]
+    },
+    {
+      "mean_gray": 97.64,
+      "markers": [
+        10,
+        17
+      ]
+    },
+    {
+      "mean_gray": 97.42,
+      "markers": [
+        10,
+        17
+      ]
+    }
+  ],
+  "aim_path": "POST /move mode=aim_point (tool axis onto the square)",
+  "roll_flip_deg": 45.0,
+  "poses": {
+    "e4@110.0": {
+      "square": "e4",
+      "commanded_tip_z_mm": 110.0,
+      "why": "ladder case e4@110",
+      "pose_tip_mm": [
+        13.8,
+        -12.6,
+        108.9
+      ],
+      "pose_joints": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -18.51,
+        "elbow_flex": 15.52,
+        "wrist_flex": 93.14,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "pose_tool_mm": [
+        13.8,
+        -12.9,
+        219.4
+      ],
+      "pose_camera_mm": [
+        48.6,
+        -67.2,
+        206.1
+      ],
+      "roll": 22.24,
+      "achieved": {
+        "commanded_mm": [
+          48.518,
+          15.579,
+          51.794
+        ],
+        "achieved_mm": [
+          48.276,
+          18.218,
+          48.64
+        ],
+        "residual_mm": [
+          -0.241,
+          2.64,
+          -3.154
+        ],
+        "error_mm": 4.12,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.975,
+        "before_mm": [
+          -34.448,
+          -30.783,
+          60.289
+        ],
+        "after_mm": [
+          13.829,
+          -12.564,
+          108.929
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "aim_take_up": null,
+      "aim_stalled": false,
+      "aim_iterations_used": 2,
+      "roll_after_aim": 22.24,
+      "aim_final_error_mm": 1.1,
+      "aim_readout": {
+        "schema": "aim/2",
+        "ok": true,
+        "reason": "",
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "tip_pixel_note": "constant of the mount, diagnostic only",
+        "aim_pixel": [
+          68.85,
+          266.64
+        ],
+        "offset_px": 243.16,
+        "offset_uv": [
+          -243.12,
+          4.81
+        ],
+        "aim_world_mm": [
+          -43.8,
+          -26.6,
+          426.4
+        ],
+        "aim_board_mm": [
+          14.0,
+          -15.1,
+          0.0
+        ],
+        "ray_length_mm": 220.7,
+        "square": "e4",
+        "visible": true,
+        "frame": "base_board",
+        "frame_source": "plane_memory",
+        "frame_age_s": 19.15,
+        "frame_meas_age_s": 19.15,
+        "frame_id": "pose-98664f3ffb4e",
+        "frame_stale": false,
+        "frame_usable": true,
+        "frame_degradation_mm": 0.0,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 19.15,
+          "frame_meas_age_s": 19.15,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -18.33,
+          "elbow_flex": 14.81,
+          "wrist_flex": 93.14,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        }
+      },
+      "aim_readout_reduced": {
+        "aim_board_mm": [
+          14.0,
+          -15.1,
+          0.0
+        ],
+        "aim_pixel": [
+          68.85,
+          266.64
+        ],
+        "offset_px": 243.16,
+        "square": "e4",
+        "ray_length_mm": 220.7,
+        "plane": null,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 19.15,
+          "frame_meas_age_s": 19.15,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "ok": true,
+        "reason": ""
+      },
+      "aim_pose_tip_mm": [
+        28.5,
+        -18.1,
+        112.8
+      ],
+      "frames": [
+        {
+          "mean_gray": 100.6,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 207.939,
+          "lattice_tip_mm": 110.267,
+          "lattice_pitch_px": 112.0,
+          "lattice_rms_px": 1.083,
+          "lattice_nseg": 119,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 207.939,
+          "stage5_pitch_px": 111.447,
+          "lattice_famA": 55,
+          "lattice_famB": 50,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 209.406,
+          "marker_tip_mm": 111.733,
+          "marker_rms_px": 1.301,
+          "marker_ids": [
+            14,
+            18,
+            19,
+            21,
+            22,
+            25,
+            34
+          ],
+          "marker_count": 7,
+          "charuco_corners": 28,
+          "fk_cam_minus_tip_mm": 97.672,
+          "fk_tip_z_mm": 112.82,
+          "cam_delta_lat_minus_mark_mm": -1.467,
+          "_sol": {
+            "rvec": [
+              1.3221189920798313,
+              2.3146104445677946,
+              0.15440457950733924
+            ],
+            "tvec": [
+              -0.03270930745223955,
+              0.004766730238140601,
+              0.21947169077696302
+            ],
+            "rms_px": 1.3008542573585853,
+            "ids": [
+              14,
+              18,
+              19,
+              21,
+              22,
+              25,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 103.17,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 200.817,
+          "lattice_tip_mm": 103.145,
+          "lattice_pitch_px": 115.5,
+          "lattice_rms_px": 0.937,
+          "lattice_nseg": 117,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 200.817,
+          "stage5_pitch_px": 115.921,
+          "lattice_famA": 56,
+          "lattice_famB": 50,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 200.973,
+          "marker_tip_mm": 103.3,
+          "marker_rms_px": 0.909,
+          "marker_ids": [
+            18,
+            19,
+            21,
+            22,
+            25,
+            27,
+            34
+          ],
+          "marker_count": 7,
+          "charuco_corners": 28,
+          "fk_cam_minus_tip_mm": 97.672,
+          "fk_tip_z_mm": 112.82,
+          "cam_delta_lat_minus_mark_mm": -0.156,
+          "_sol": {
+            "rvec": [
+              1.2985645264348755,
+              2.2935621359203604,
+              0.20297556929639002
+            ],
+            "tvec": [
+              -0.039071753961980746,
+              0.0003820682045727008,
+              0.2097819937940207
+            ],
+            "rms_px": 0.9088192853499544,
+            "ids": [
+              18,
+              19,
+              21,
+              22,
+              25,
+              27,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 102.71,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 200.273,
+          "lattice_tip_mm": 102.601,
+          "lattice_pitch_px": 115.5,
+          "lattice_rms_px": 0.725,
+          "lattice_nseg": 106,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 200.273,
+          "stage5_pitch_px": 115.725,
+          "lattice_famA": 50,
+          "lattice_famB": 45,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 200.421,
+          "marker_tip_mm": 102.748,
+          "marker_rms_px": 0.919,
+          "marker_ids": [
+            18,
+            19,
+            21,
+            22,
+            23,
+            25,
+            27,
+            34
+          ],
+          "marker_count": 8,
+          "charuco_corners": 32,
+          "fk_cam_minus_tip_mm": 97.672,
+          "fk_tip_z_mm": 112.82,
+          "cam_delta_lat_minus_mark_mm": -0.148,
+          "_sol": {
+            "rvec": [
+              1.2980333501745616,
+              2.292235318817331,
+              0.20429199695038205
+            ],
+            "tvec": [
+              -0.03906000938865821,
+              0.0004042219539076116,
+              0.20927254633119877
+            ],
+            "rms_px": 0.9185033943865512,
+            "ids": [
+              18,
+              19,
+              21,
+              22,
+              23,
+              25,
+              27,
+              34
+            ]
+          }
+        }
+      ],
+      "lattice_ok_n": 3,
+      "marker_ge3_n": 3,
+      "n_frames": 3,
+      "lattice_tip_spread_mm": 7.666,
+      "stage5_cam_spread_mm": 7.666,
+      "marker_cam_spread_mm": 8.985,
+      "predicted_view": {
+        "board_coverage_frac": 0.435,
+        "predicted_markers": 11,
+        "predicted_ids": [
+          14,
+          19,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          33,
+          34,
+          35
+        ],
+        "printed_plane_z_mm": 14.61
+      },
+      "plane": {
+        "normal": [
+          -0.0039,
+          0.1077,
+          0.9942
+        ],
+        "offset_mm": 431.81,
+        "samples": 3
+      }
+    },
+    "e4@100.0": {
+      "square": "e4",
+      "commanded_tip_z_mm": 100.0,
+      "why": "ladder case e4@100",
+      "pose_tip_mm": [
+        14.0,
+        -15.8,
+        100.9
+      ],
+      "pose_joints": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -18.33,
+        "elbow_flex": 18.77,
+        "wrist_flex": 88.92,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "pose_tool_mm": [
+        13.9,
+        -14.5,
+        211.3
+      ],
+      "pose_camera_mm": [
+        48.7,
+        -69.1,
+        198.8
+      ],
+      "roll": 22.24,
+      "achieved": {
+        "commanded_mm": [
+          0.323,
+          -4.054,
+          -6.48
+        ],
+        "achieved_mm": [
+          0.079,
+          -1.386,
+          -9.302
+        ],
+        "residual_mm": [
+          -0.245,
+          2.668,
+          -2.822
+        ],
+        "error_mm": 3.89,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 1.126,
+        "before_mm": [
+          13.933,
+          -14.393,
+          110.204
+        ],
+        "after_mm": [
+          14.011,
+          -15.779,
+          100.902
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "aim_take_up": null,
+      "aim_stalled": false,
+      "aim_iterations_used": 4,
+      "roll_after_aim": 22.24,
+      "aim_final_error_mm": 1.22,
+      "aim_readout": {
+        "schema": "aim/2",
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 33 s ago (limit 30 s)",
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "tip_pixel_note": "constant of the mount, diagnostic only",
+        "aim_pixel": [
+          82.3,
+          266.38
+        ],
+        "offset_px": 229.71,
+        "offset_uv": [
+          -229.67,
+          4.54
+        ],
+        "aim_world_mm": [
+          -43.1,
+          -28.8,
+          426.4
+        ],
+        "aim_board_mm": [
+          13.8,
+          -12.8,
+          0.0
+        ],
+        "ray_length_mm": 210.3,
+        "square": "e4",
+        "visible": true,
+        "frame": "base_board",
+        "frame_source": "plane_memory",
+        "frame_age_s": 32.62,
+        "frame_meas_age_s": 32.62,
+        "frame_id": "pose-98664f3ffb4e",
+        "frame_stale": false,
+        "frame_usable": true,
+        "frame_degradation_mm": 0.0,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 32.62,
+          "frame_meas_age_s": 32.62,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -19.74,
+          "elbow_flex": 20.53,
+          "wrist_flex": 88.84,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        }
+      },
+      "aim_readout_reduced": {
+        "aim_board_mm": [
+          13.8,
+          -12.8,
+          0.0
+        ],
+        "aim_pixel": [
+          82.3,
+          266.38
+        ],
+        "offset_px": 229.71,
+        "square": "e4",
+        "ray_length_mm": 210.3,
+        "plane": null,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 32.62,
+          "frame_meas_age_s": 32.62,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 33 s ago (limit 30 s)"
+      },
+      "aim_pose_tip_mm": [
+        28.4,
+        -15.9,
+        102.4
+      ],
+      "frames": [
+        {
+          "mean_gray": 102.68,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 190.397,
+          "lattice_tip_mm": 92.734,
+          "lattice_pitch_px": 122.5,
+          "lattice_rms_px": 1.048,
+          "lattice_nseg": 111,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 190.397,
+          "stage5_pitch_px": 121.409,
+          "lattice_famA": 51,
+          "lattice_famB": 49,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 189.752,
+          "marker_tip_mm": 92.089,
+          "marker_rms_px": 0.995,
+          "marker_ids": [
+            18,
+            19,
+            22,
+            27,
+            34
+          ],
+          "marker_count": 5,
+          "charuco_corners": 20,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 102.44,
+          "cam_delta_lat_minus_mark_mm": 0.645,
+          "_sol": {
+            "rvec": [
+              1.2944331622718215,
+              2.2866323947015323,
+              0.2170661959513563
+            ],
+            "tvec": [
+              -0.03823310804215092,
+              -0.002436910056647936,
+              0.19834682153335217
+            ],
+            "rms_px": 0.9948185015215539,
+            "ids": [
+              18,
+              19,
+              22,
+              27,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 101.88,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 189.761,
+          "lattice_tip_mm": 92.098,
+          "lattice_pitch_px": 122.5,
+          "lattice_rms_px": 1.232,
+          "lattice_nseg": 107,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 189.761,
+          "stage5_pitch_px": 122.593,
+          "lattice_famA": 49,
+          "lattice_famB": 48,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 189.35,
+          "marker_tip_mm": 91.687,
+          "marker_rms_px": 0.988,
+          "marker_ids": [
+            18,
+            19,
+            22,
+            27,
+            34
+          ],
+          "marker_count": 5,
+          "charuco_corners": 20,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 102.44,
+          "cam_delta_lat_minus_mark_mm": 0.411,
+          "_sol": {
+            "rvec": [
+              1.2925999265952919,
+              2.2851506540607014,
+              0.21747620823897026
+            ],
+            "tvec": [
+              -0.03827384320705058,
+              -0.00254108436589284,
+              0.1980441651368973
+            ],
+            "rms_px": 0.9882845785965898,
+            "ids": [
+              18,
+              19,
+              22,
+              27,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 102.59,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 189.174,
+          "lattice_tip_mm": 91.511,
+          "lattice_pitch_px": 122.5,
+          "lattice_rms_px": 0.677,
+          "lattice_nseg": 105,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 189.174,
+          "stage5_pitch_px": 123.118,
+          "lattice_famA": 51,
+          "lattice_famB": 45,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 189.011,
+          "marker_tip_mm": 91.349,
+          "marker_rms_px": 0.939,
+          "marker_ids": [
+            18,
+            19,
+            22,
+            27,
+            34
+          ],
+          "marker_count": 5,
+          "charuco_corners": 20,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 102.44,
+          "cam_delta_lat_minus_mark_mm": 0.163,
+          "_sol": {
+            "rvec": [
+              1.291966987956863,
+              2.2829506485467945,
+              0.21519730033323597
+            ],
+            "tvec": [
+              -0.0382417261812838,
+              -0.00257255404724566,
+              0.19784547754872123
+            ],
+            "rms_px": 0.9393176518333344,
+            "ids": [
+              18,
+              19,
+              22,
+              27,
+              34
+            ]
+          }
+        }
+      ],
+      "lattice_ok_n": 3,
+      "marker_ge3_n": 3,
+      "n_frames": 3,
+      "lattice_tip_spread_mm": 1.223,
+      "stage5_cam_spread_mm": 1.223,
+      "marker_cam_spread_mm": 0.741,
+      "predicted_view": {
+        "board_coverage_frac": 0.422,
+        "predicted_markers": 10,
+        "predicted_ids": [
+          19,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          33,
+          34,
+          35
+        ],
+        "printed_plane_z_mm": 14.8
+      },
+      "plane": {
+        "normal": [
+          0.0016,
+          0.0955,
+          0.9954
+        ],
+        "offset_mm": 432.95,
+        "samples": 3
+      }
+    },
+    "e4@90.0": {
+      "square": "e4",
+      "commanded_tip_z_mm": 90.0,
+      "why": "ladder case e4@90",
+      "pose_tip_mm": [
+        14.0,
+        -15.7,
+        90.4
+      ],
+      "pose_joints": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -18.07,
+        "elbow_flex": 22.99,
+        "wrist_flex": 84.62,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "pose_tool_mm": [
+        14.0,
+        -14.8,
+        200.8
+      ],
+      "pose_camera_mm": [
+        48.7,
+        -69.3,
+        188.1
+      ],
+      "roll": 22.24,
+      "achieved": {
+        "commanded_mm": [
+          0.517,
+          -7.452,
+          -4.101
+        ],
+        "achieved_mm": [
+          0.2,
+          -3.522,
+          -9.435
+        ],
+        "residual_mm": [
+          -0.317,
+          3.93,
+          -5.335
+        ],
+        "error_mm": 6.63,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.896,
+        "before_mm": [
+          13.805,
+          -12.156,
+          99.818
+        ],
+        "after_mm": [
+          14.006,
+          -15.678,
+          90.383
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "aim_take_up": null,
+      "aim_stalled": false,
+      "aim_iterations_used": 4,
+      "roll_after_aim": 22.24,
+      "aim_final_error_mm": 0.22,
+      "aim_readout": {
+        "schema": "aim/2",
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 47 s ago (limit 30 s)",
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "tip_pixel_note": "constant of the mount, diagnostic only",
+        "aim_pixel": [
+          96.75,
+          266.09
+        ],
+        "offset_px": 215.26,
+        "offset_uv": [
+          -215.22,
+          4.26
+        ],
+        "aim_world_mm": [
+          -43.4,
+          -27.8,
+          426.4
+        ],
+        "aim_board_mm": [
+          13.9,
+          -13.8,
+          0.0
+        ],
+        "ray_length_mm": 200.0,
+        "square": "e4",
+        "visible": true,
+        "frame": "base_board",
+        "frame_source": "plane_memory",
+        "frame_age_s": 46.81,
+        "frame_meas_age_s": 46.81,
+        "frame_id": "pose-98664f3ffb4e",
+        "frame_stale": false,
+        "frame_usable": true,
+        "frame_degradation_mm": 0.0,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 46.81,
+          "frame_meas_age_s": 46.81,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -19.12,
+          "elbow_flex": 24.31,
+          "wrist_flex": 84.44,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        }
+      },
+      "aim_readout_reduced": {
+        "aim_board_mm": [
+          13.9,
+          -13.8,
+          0.0
+        ],
+        "aim_pixel": [
+          96.75,
+          266.09
+        ],
+        "offset_px": 215.26,
+        "square": "e4",
+        "ray_length_mm": 200.0,
+        "plane": null,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 46.81,
+          "frame_meas_age_s": 46.81,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 47 s ago (limit 30 s)"
+      },
+      "aim_pose_tip_mm": [
+        28.4,
+        -17.0,
+        92.2
+      ],
+      "frames": [
+        {
+          "mean_gray": 99.78,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 177.877,
+          "lattice_tip_mm": 80.214,
+          "lattice_pitch_px": 129.5,
+          "lattice_rms_px": 1.149,
+          "lattice_nseg": 100,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 177.877,
+          "stage5_pitch_px": 128.6,
+          "lattice_famA": 47,
+          "lattice_famB": 43,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 179.938,
+          "marker_tip_mm": 82.276,
+          "marker_rms_px": 1.021,
+          "marker_ids": [
+            19,
+            22,
+            34
+          ],
+          "marker_count": 3,
+          "charuco_corners": 12,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 92.19,
+          "cam_delta_lat_minus_mark_mm": -2.061,
+          "_sol": {
+            "rvec": [
+              1.2897219977345422,
+              2.290023572334711,
+              0.22776135500889083
+            ],
+            "tvec": [
+              -0.03397158423661364,
+              -0.0038219471581476087,
+              0.18956006243798348
+            ],
+            "rms_px": 1.021051571615073,
+            "ids": [
+              19,
+              22,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 99.28,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 175.166,
+          "lattice_tip_mm": 77.503,
+          "lattice_pitch_px": 133.0,
+          "lattice_rms_px": 1.005,
+          "lattice_nseg": 105,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 173.559,
+          "stage5_pitch_px": 132.863,
+          "lattice_famA": 48,
+          "lattice_famB": 45,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 180.128,
+          "marker_tip_mm": 82.465,
+          "marker_rms_px": 0.967,
+          "marker_ids": [
+            19,
+            22,
+            34
+          ],
+          "marker_count": 3,
+          "charuco_corners": 12,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 92.19,
+          "cam_delta_lat_minus_mark_mm": -4.962,
+          "_sol": {
+            "rvec": [
+              1.289636068491935,
+              2.2916207769079624,
+              0.2296860468344065
+            ],
+            "tvec": [
+              -0.03410738482653275,
+              -0.003917412239660284,
+              0.18961220357203815
+            ],
+            "rms_px": 0.9671974288988602,
+            "ids": [
+              19,
+              22,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 99.36,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 174.367,
+          "lattice_tip_mm": 76.704,
+          "lattice_pitch_px": 133.0,
+          "lattice_rms_px": 1.137,
+          "lattice_nseg": 103,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 177.667,
+          "stage5_pitch_px": 129.889,
+          "lattice_famA": 48,
+          "lattice_famB": 45,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 179.864,
+          "marker_tip_mm": 82.201,
+          "marker_rms_px": 0.971,
+          "marker_ids": [
+            19,
+            22,
+            34
+          ],
+          "marker_count": 3,
+          "charuco_corners": 12,
+          "fk_cam_minus_tip_mm": 97.663,
+          "fk_tip_z_mm": 92.19,
+          "cam_delta_lat_minus_mark_mm": -5.497,
+          "_sol": {
+            "rvec": [
+              1.2893739117030367,
+              2.289785181920294,
+              0.22900971110275803
+            ],
+            "tvec": [
+              -0.03403654492695254,
+              -0.003896583798770722,
+              0.1894793529856037
+            ],
+            "rms_px": 0.9710481646404966,
+            "ids": [
+              19,
+              22,
+              34
+            ]
+          }
+        }
+      ],
+      "lattice_ok_n": 3,
+      "marker_ge3_n": 3,
+      "n_frames": 3,
+      "lattice_tip_spread_mm": 3.51,
+      "stage5_cam_spread_mm": 4.318,
+      "marker_cam_spread_mm": 0.264,
+      "predicted_view": {
+        "board_coverage_frac": 0.411,
+        "predicted_markers": 10,
+        "predicted_ids": [
+          19,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          33,
+          34,
+          35
+        ],
+        "printed_plane_z_mm": 14.32
+      },
+      "plane": {
+        "normal": [
+          -0.0044,
+          0.0873,
+          0.9962
+        ],
+        "offset_mm": 433.18,
+        "samples": 3
+      }
+    },
+    "e4@80.0": {
+      "square": "e4",
+      "commanded_tip_z_mm": 80.0,
+      "why": "ladder case e4@80",
+      "pose_tip_mm": [
+        14.0,
+        -16.0,
+        80.8
+      ],
+      "pose_joints": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -17.63,
+        "elbow_flex": 26.68,
+        "wrist_flex": 80.4,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "pose_tool_mm": [
+        14.0,
+        -15.0,
+        191.2
+      ],
+      "pose_camera_mm": [
+        48.8,
+        -69.5,
+        178.6
+      ],
+      "roll": 22.24,
+      "achieved": {
+        "commanded_mm": [
+          0.48,
+          -6.79,
+          -3.84
+        ],
+        "achieved_mm": [
+          0.157,
+          -2.763,
+          -8.824
+        ],
+        "residual_mm": [
+          -0.323,
+          4.026,
+          -4.984
+        ],
+        "error_mm": 6.42,
+        "tolerance_mm": 3.0,
+        "within_goal": false,
+        "frac_of_command": 0.863,
+        "before_mm": [
+          13.868,
+          -13.262,
+          89.574
+        ],
+        "after_mm": [
+          14.025,
+          -16.025,
+          80.75
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "aim_take_up": null,
+      "aim_stalled": false,
+      "aim_iterations_used": 4,
+      "roll_after_aim": 22.24,
+      "aim_final_error_mm": 0.41,
+      "aim_readout": {
+        "schema": "aim/2",
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 61 s ago (limit 30 s)",
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "tip_pixel_note": "constant of the mount, diagnostic only",
+        "aim_pixel": [
+          111.21,
+          265.8
+        ],
+        "offset_px": 200.8,
+        "offset_uv": [
+          -200.76,
+          3.97
+        ],
+        "aim_world_mm": [
+          -43.6,
+          -27.2,
+          426.4
+        ],
+        "aim_board_mm": [
+          13.9,
+          -14.4,
+          0.0
+        ],
+        "ray_length_mm": 190.6,
+        "square": "e4",
+        "visible": true,
+        "frame": "base_board",
+        "frame_source": "plane_memory",
+        "frame_age_s": 60.98,
+        "frame_meas_age_s": 60.98,
+        "frame_id": "pose-98664f3ffb4e",
+        "frame_stale": false,
+        "frame_usable": true,
+        "frame_degradation_mm": 0.0,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 60.98,
+          "frame_meas_age_s": 60.98,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -18.77,
+          "elbow_flex": 28.0,
+          "wrist_flex": 80.22,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        }
+      },
+      "aim_readout_reduced": {
+        "aim_board_mm": [
+          13.9,
+          -14.4,
+          0.0
+        ],
+        "aim_pixel": [
+          111.21,
+          265.8
+        ],
+        "offset_px": 200.8,
+        "square": "e4",
+        "ray_length_mm": 190.6,
+        "plane": null,
+        "board_frame": {
+          "frame": "base_board",
+          "frame_source": "plane_memory",
+          "frame_age_s": 60.98,
+          "frame_meas_age_s": 60.98,
+          "frame_id": "pose-98664f3ffb4e",
+          "frame_stale": false,
+          "frame_usable": true,
+          "frame_degradation_mm": 0.0
+        },
+        "ok": false,
+        "reason": "board frame is stale: last marker solve 61 s ago (limit 30 s)"
+      },
+      "aim_pose_tip_mm": [
+        28.4,
+        -17.4,
+        82.8
+      ],
+      "frames": [
+        {
+          "mean_gray": 96.12,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 168.287,
+          "lattice_tip_mm": 70.45,
+          "lattice_pitch_px": 136.5,
+          "lattice_rms_px": 0.947,
+          "lattice_nseg": 97,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 168.287,
+          "stage5_pitch_px": 137.852,
+          "lattice_famA": 44,
+          "lattice_famB": 42,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 170.32,
+          "marker_tip_mm": 72.483,
+          "marker_rms_px": 0.972,
+          "marker_ids": [
+            19,
+            22,
+            34
+          ],
+          "marker_count": 3,
+          "charuco_corners": 12,
+          "fk_cam_minus_tip_mm": 97.837,
+          "fk_tip_z_mm": 82.78,
+          "cam_delta_lat_minus_mark_mm": -2.033,
+          "_sol": {
+            "rvec": [
+              1.2911012496883532,
+              2.2911979605374313,
+              0.22091675137700195
+            ],
+            "tvec": [
+              -0.027957890241905176,
+              -0.0043171501838413975,
+              0.1817626652633861
+            ],
+            "rms_px": 0.9718438777361343,
+            "ids": [
+              19,
+              22,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 95.71,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 168.322,
+          "lattice_tip_mm": 70.485,
+          "lattice_pitch_px": 136.5,
+          "lattice_rms_px": 0.89,
+          "lattice_nseg": 100,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 168.322,
+          "stage5_pitch_px": 137.811,
+          "lattice_famA": 47,
+          "lattice_famB": 43,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 171.753,
+          "marker_tip_mm": 73.916,
+          "marker_rms_px": 0.455,
+          "marker_ids": [
+            19,
+            34
+          ],
+          "marker_count": 2,
+          "charuco_corners": 8,
+          "fk_cam_minus_tip_mm": 97.837,
+          "fk_tip_z_mm": 82.78,
+          "cam_delta_lat_minus_mark_mm": -3.431,
+          "_sol": {
+            "rvec": [
+              1.294379342331643,
+              2.294216475379067,
+              0.2097584955767573
+            ],
+            "tvec": [
+              -0.028265804914189514,
+              -0.004230019849994108,
+              0.18285645082877777
+            ],
+            "rms_px": 0.45500814717706756,
+            "ids": [
+              19,
+              34
+            ]
+          }
+        },
+        {
+          "mean_gray": 94.66,
+          "lattice_ok": true,
+          "lattice_reason": null,
+          "lattice_cam_mm": 168.548,
+          "lattice_tip_mm": 70.711,
+          "lattice_pitch_px": 140.0,
+          "lattice_rms_px": 1.009,
+          "lattice_nseg": 100,
+          "lattice_pitch_policy": "validated",
+          "stage5_ok": true,
+          "stage5_reason": null,
+          "stage5_cam_mm": 168.579,
+          "stage5_pitch_px": 137.513,
+          "lattice_famA": 45,
+          "lattice_famB": 44,
+          "vp_status": "ok",
+          "marker_ok": true,
+          "marker_cam_mm": 171.63,
+          "marker_tip_mm": 73.793,
+          "marker_rms_px": 0.476,
+          "marker_ids": [
+            19,
+            34
+          ],
+          "marker_count": 2,
+          "charuco_corners": 8,
+          "fk_cam_minus_tip_mm": 97.837,
+          "fk_tip_z_mm": 82.78,
+          "cam_delta_lat_minus_mark_mm": -3.082,
+          "_sol": {
+            "rvec": [
+              1.2945114632267773,
+              2.2922750644220473,
+              0.20599203925858195
+            ],
+            "tvec": [
+              -0.028267933043413747,
+              -0.004236183217115276,
+              0.1828316364629337
+            ],
+            "rms_px": 0.475696999237526,
+            "ids": [
+              19,
+              34
+            ]
+          }
+        }
+      ],
+      "lattice_ok_n": 3,
+      "marker_ge3_n": 1,
+      "n_frames": 3,
+      "lattice_tip_spread_mm": 0.261,
+      "stage5_cam_spread_mm": 0.292,
+      "marker_cam_spread_mm": 1.433,
+      "predicted_view": {
+        "board_coverage_frac": 0.398,
+        "predicted_markers": 9,
+        "predicted_ids": [
+          19,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          34,
+          35
+        ],
+        "printed_plane_z_mm": 13.72
+      },
+      "plane": {
+        "normal": [
+          -0.0032,
+          0.0993,
+          0.995
+        ],
+        "offset_mm": 431.61,
+        "samples": 3
+      }
+    }
+  },
+  "old_pose": {},
+  "aim": {
+    "e4@110.0": {
+      "target_mm": [
+        14.0,
+        -14.0
+      ],
+      "start_aim_mm": [
+        13.8,
+        -12.3,
+        0.0
+      ],
+      "final_aim_mm": [
+        14.0,
+        -15.1,
+        0.0
+      ],
+      "final_error_mm": 1.1,
+      "square": "e4",
+      "aim_pixel": [
+        68.85,
+        266.64
+      ],
+      "offset_px": 243.16,
+      "plane": null,
+      "iterations": 2,
+      "stalled": false,
+      "joints_deg": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -18.33,
+        "elbow_flex": 14.81,
+        "wrist_flex": 93.14,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "steps": [
+        {
+          "iteration": 0,
+          "aim_board_mm": [
+            13.8,
+            -12.3,
+            0.0
+          ],
+          "error_mm": 1.71,
+          "aim_pixel": [
+            70.44,
+            266.61
+          ],
+          "axis_board": [
+            -0.0001,
+            0.0026,
+            -1.0
+          ],
+          "step_mm": 1.7,
+          "solve_position_mm": 0.1,
+          "solve_approach_deg": 0.02,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 0.21,
+            "commands": 21
+          }
+        },
+        {
+          "iteration": 1,
+          "aim_board_mm": [
+            14.0,
+            -15.1,
+            0.0
+          ],
+          "error_mm": 1.1,
+          "aim_pixel": [
+            68.85,
+            266.64
+          ],
+          "axis_board": [
+            0.0004,
+            -0.0066,
+            -1.0
+          ],
+          "done": true
+        }
+      ],
+      "pose": {
+        "tool_mm": [
+          13.9,
+          -13.7,
+          220.7
+        ],
+        "camera_mm": [
+          48.7,
+          -68.1,
+          207.9
+        ],
+        "camera_height_mm": 207.9,
+        "view_pitch_deg": 146.2,
+        "jaw_azimuth_deg": 22.7,
+        "tip_mm": [
+          13.9,
+          -14.4,
+          110.2
+        ],
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -18.33,
+          "elbow_flex": 14.81,
+          "wrist_flex": 93.14,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        },
+        "board": {
+          "x_mm": -26.8,
+          "y_mm": -38.2,
+          "z_mm": 426.4,
+          "yaw_deg": -167.07
+        }
+      },
+      "take_up": null
+    },
+    "e4@100.0": {
+      "target_mm": [
+        14.0,
+        -14.0
+      ],
+      "start_aim_mm": [
+        14.1,
+        -16.9,
+        0.0
+      ],
+      "final_aim_mm": [
+        13.8,
+        -12.8,
+        0.0
+      ],
+      "final_error_mm": 1.22,
+      "square": "e4",
+      "aim_pixel": [
+        82.3,
+        266.38
+      ],
+      "offset_px": 229.71,
+      "plane": null,
+      "iterations": 4,
+      "stalled": false,
+      "joints_deg": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -19.74,
+        "elbow_flex": 20.53,
+        "wrist_flex": 88.84,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "steps": [
+        {
+          "iteration": 0,
+          "aim_board_mm": [
+            14.1,
+            -16.9,
+            0.0
+          ],
+          "error_mm": 2.9,
+          "aim_pixel": [
+            80.84,
+            266.4
+          ],
+          "axis_board": [
+            0.0006,
+            -0.0112,
+            -0.9999
+          ],
+          "step_mm": 2.9,
+          "solve_position_mm": 0.2,
+          "solve_approach_deg": 0.03,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 0.29,
+            "commands": 22
+          }
+        },
+        {
+          "iteration": 1,
+          "aim_board_mm": [
+            14.3,
+            -20.8,
+            0.0
+          ],
+          "error_mm": 6.81,
+          "aim_pixel": [
+            77.05,
+            266.48
+          ],
+          "axis_board": [
+            0.0019,
+            -0.0326,
+            -0.9995
+          ],
+          "step_mm": 6.8,
+          "solve_position_mm": 0.5,
+          "solve_approach_deg": 0.06,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 1.16,
+            "commands": 33
+          }
+        },
+        {
+          "iteration": 2,
+          "aim_board_mm": [
+            13.7,
+            -11.1,
+            0.0
+          ],
+          "error_mm": 2.92,
+          "aim_pixel": [
+            79.26,
+            266.44
+          ],
+          "axis_board": [
+            0.0008,
+            -0.0141,
+            -0.9999
+          ],
+          "step_mm": 2.9,
+          "solve_position_mm": 0.2,
+          "solve_approach_deg": 0.02,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 1.17,
+            "commands": 30
+          }
+        },
+        {
+          "iteration": 3,
+          "aim_board_mm": [
+            13.8,
+            -12.8,
+            0.0
+          ],
+          "error_mm": 1.22,
+          "aim_pixel": [
+            82.3,
+            266.38
+          ],
+          "axis_board": [
+            0.0004,
+            -0.0064,
+            -1.0
+          ],
+          "done": true
+        }
+      ],
+      "pose": {
+        "tool_mm": [
+          13.8,
+          -11.4,
+          210.3
+        ],
+        "camera_mm": [
+          48.6,
+          -65.9,
+          197.5
+        ],
+        "camera_height_mm": 197.5,
+        "view_pitch_deg": 146.2,
+        "jaw_azimuth_deg": 22.7,
+        "tip_mm": [
+          13.8,
+          -12.2,
+          99.8
+        ],
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -19.74,
+          "elbow_flex": 20.53,
+          "wrist_flex": 88.84,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        },
+        "board": {
+          "x_mm": -26.8,
+          "y_mm": -38.2,
+          "z_mm": 426.4,
+          "yaw_deg": -167.07
+        }
+      },
+      "take_up": null
+    },
+    "e4@90.0": {
+      "target_mm": [
+        14.0,
+        -14.0
+      ],
+      "start_aim_mm": [
+        14.0,
+        -16.4,
+        0.0
+      ],
+      "final_aim_mm": [
+        13.9,
+        -13.8,
+        0.0
+      ],
+      "final_error_mm": 0.22,
+      "square": "e4",
+      "aim_pixel": [
+        96.75,
+        266.09
+      ],
+      "offset_px": 215.26,
+      "plane": null,
+      "iterations": 4,
+      "stalled": false,
+      "joints_deg": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -19.12,
+        "elbow_flex": 24.31,
+        "wrist_flex": 84.44,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "steps": [
+        {
+          "iteration": 0,
+          "aim_board_mm": [
+            14.0,
+            -16.4,
+            0.0
+          ],
+          "error_mm": 2.4,
+          "aim_pixel": [
+            95.56,
+            266.11
+          ],
+          "axis_board": [
+            0.0005,
+            -0.008,
+            -1.0
+          ],
+          "step_mm": 2.4,
+          "solve_position_mm": 0.2,
+          "solve_approach_deg": 0.02,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 0.13,
+            "commands": 21
+          }
+        },
+        {
+          "iteration": 1,
+          "aim_board_mm": [
+            14.3,
+            -21.4,
+            0.0
+          ],
+          "error_mm": 7.41,
+          "aim_pixel": [
+            89.94,
+            266.22
+          ],
+          "axis_board": [
+            0.0019,
+            -0.0341,
+            -0.9994
+          ],
+          "step_mm": 7.4,
+          "solve_position_mm": 0.5,
+          "solve_approach_deg": 0.07,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 1.21,
+            "commands": 36
+          }
+        },
+        {
+          "iteration": 2,
+          "aim_board_mm": [
+            13.7,
+            -9.8,
+            0.0
+          ],
+          "error_mm": 4.21,
+          "aim_pixel": [
+            94.15,
+            266.14
+          ],
+          "axis_board": [
+            0.0005,
+            -0.008,
+            -1.0
+          ],
+          "step_mm": 4.3,
+          "solve_position_mm": 0.3,
+          "solve_approach_deg": 0.04,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 1.04,
+            "commands": 38
+          }
+        },
+        {
+          "iteration": 3,
+          "aim_board_mm": [
+            13.9,
+            -13.8,
+            0.0
+          ],
+          "error_mm": 0.22,
+          "aim_pixel": [
+            96.75,
+            266.09
+          ],
+          "axis_board": [
+            0.0004,
+            -0.0064,
+            -1.0
+          ],
+          "done": true
+        }
+      ],
+      "pose": {
+        "tool_mm": [
+          13.8,
+          -12.5,
+          200.0
+        ],
+        "camera_mm": [
+          48.6,
+          -67.0,
+          187.2
+        ],
+        "camera_height_mm": 187.2,
+        "view_pitch_deg": 146.2,
+        "jaw_azimuth_deg": 22.7,
+        "tip_mm": [
+          13.9,
+          -13.3,
+          89.6
+        ],
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -19.12,
+          "elbow_flex": 24.31,
+          "wrist_flex": 84.44,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        },
+        "board": {
+          "x_mm": -26.8,
+          "y_mm": -38.2,
+          "z_mm": 426.4,
+          "yaw_deg": -167.07
+        }
+      },
+      "take_up": null
+    },
+    "e4@80.0": {
+      "target_mm": [
+        14.0,
+        -14.0
+      ],
+      "start_aim_mm": [
+        14.1,
+        -16.8,
+        0.0
+      ],
+      "final_aim_mm": [
+        13.9,
+        -14.4,
+        0.0
+      ],
+      "final_error_mm": 0.41,
+      "square": "e4",
+      "aim_pixel": [
+        111.21,
+        265.8
+      ],
+      "offset_px": 200.8,
+      "plane": null,
+      "iterations": 4,
+      "stalled": false,
+      "joints_deg": {
+        "shoulder_pan": -16.18,
+        "shoulder_lift": -18.77,
+        "elbow_flex": 28.0,
+        "wrist_flex": 80.22,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "steps": [
+        {
+          "iteration": 0,
+          "aim_board_mm": [
+            14.1,
+            -16.8,
+            0.0
+          ],
+          "error_mm": 2.8,
+          "aim_pixel": [
+            110.26,
+            265.82
+          ],
+          "axis_board": [
+            0.0005,
+            -0.0096,
+            -1.0
+          ],
+          "step_mm": 2.8,
+          "solve_position_mm": 0.2,
+          "solve_approach_deg": 0.03,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 0.11,
+            "commands": 22
+          }
+        },
+        {
+          "iteration": 1,
+          "aim_board_mm": [
+            14.3,
+            -21.0,
+            0.0
+          ],
+          "error_mm": 7.01,
+          "aim_pixel": [
+            104.84,
+            265.93
+          ],
+          "axis_board": [
+            0.0019,
+            -0.0326,
+            -0.9995
+          ],
+          "step_mm": 7.0,
+          "solve_position_mm": 0.5,
+          "solve_approach_deg": 0.07,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 1.16,
+            "commands": 34
+          }
+        },
+        {
+          "iteration": 2,
+          "aim_board_mm": [
+            13.7,
+            -10.6,
+            0.0
+          ],
+          "error_mm": 3.41,
+          "aim_pixel": [
+            109.16,
+            265.84
+          ],
+          "axis_board": [
+            0.0005,
+            -0.0082,
+            -1.0
+          ],
+          "step_mm": 3.4,
+          "solve_position_mm": 0.2,
+          "solve_approach_deg": 0.03,
+          "solve_starts": 1,
+          "exact": false,
+          "executed": {
+            "error_deg": 0.99,
+            "commands": 33
+          }
+        },
+        {
+          "iteration": 3,
+          "aim_board_mm": [
+            13.9,
+            -14.4,
+            0.0
+          ],
+          "error_mm": 0.41,
+          "aim_pixel": [
+            111.21,
+            265.8
+          ],
+          "axis_board": [
+            0.0005,
+            -0.0096,
+            -1.0
+          ],
+          "done": true
+        }
+      ],
+      "pose": {
+        "tool_mm": [
+          13.8,
+          -12.6,
+          190.6
+        ],
+        "camera_mm": [
+          48.6,
+          -67.1,
+          178.0
+        ],
+        "camera_height_mm": 178.0,
+        "view_pitch_deg": 146.3,
+        "jaw_azimuth_deg": 22.7,
+        "tip_mm": [
+          13.9,
+          -13.7,
+          80.2
+        ],
+        "joints_deg": {
+          "shoulder_pan": -16.18,
+          "shoulder_lift": -18.77,
+          "elbow_flex": 28.0,
+          "wrist_flex": 80.22,
+          "wrist_roll": 22.24,
+          "gripper": 38.62
+        },
+        "board": {
+          "x_mm": -26.8,
+          "y_mm": -38.2,
+          "z_mm": 426.4,
+          "yaw_deg": -167.07
+        }
+      },
+      "take_up": null
+    }
+  },
+  "faults": [],
+  "legs": [
+    {
+      "leg": "HOME",
+      "response": {
+        "home_joints": {
+          "shoulder_pan": 0.1,
+          "shoulder_lift": -55.1,
+          "elbow_flex": 72.0,
+          "wrist_flex": 39.3,
+          "wrist_roll": 22.4,
+          "gripper": 38.4
+        },
+        "tool_mm": [
+          -21.7,
+          26.8,
+          155.0
+        ],
+        "inside_zone": true,
+        "executed": true,
+        "settle_deg": 0.46,
+        "pose": {
+          "tool_mm": [
+            -21.2,
+            27.4,
+            153.2
+          ],
+          "camera_mm": [
+            -2.4,
+            -32.7,
+            172.6
+          ],
+          "camera_height_mm": 172.6,
+          "view_pitch_deg": 162.5,
+          "jaw_azimuth_deg": 3.7,
+          "tip_mm": [
+            -34.4,
+            -30.8,
+            60.3
+          ],
+          "joints_deg": {
+            "shoulder_pan": -0.09,
+            "shoulder_lift": -54.64,
+            "elbow_flex": 72.31,
+            "wrist_flex": 39.6,
+            "wrist_roll": 22.24,
+            "gripper": 38.62
+          },
+          "board": {
+            "x_mm": -26.8,
+            "y_mm": -38.2,
+            "z_mm": 426.4,
+            "yaw_deg": -167.07
+          }
+        }
+      }
+    },
+    {
+      "leg": "pose",
+      "key": "e4@110.0",
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 57.9
+    },
+    {
+      "leg": "aim",
+      "key": "e4@110.0",
+      "dry": {
+        "start_aim_mm": [
+          13.8,
+          -12.3,
+          0.0
+        ],
+        "final_error_mm": 1.71,
+        "step_mm": 1.7,
+        "target_roll": 22.24,
+        "branch_ok": true
+      }
+    },
+    {
+      "leg": "pose",
+      "key": "e4@100.0",
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 4.0
+    },
+    {
+      "leg": "aim",
+      "key": "e4@100.0",
+      "dry": {
+        "start_aim_mm": [
+          14.1,
+          -16.9,
+          0.0
+        ],
+        "final_error_mm": 2.9,
+        "step_mm": 2.9,
+        "target_roll": 22.24,
+        "branch_ok": true
+      }
+    },
+    {
+      "leg": "pose",
+      "key": "e4@90.0",
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 3.9
+    },
+    {
+      "leg": "aim",
+      "key": "e4@90.0",
+      "dry": {
+        "start_aim_mm": [
+          14.0,
+          -16.4,
+          0.0
+        ],
+        "final_error_mm": 2.4,
+        "step_mm": 2.4,
+        "target_roll": 22.24,
+        "branch_ok": true
+      }
+    },
+    {
+      "leg": "pose",
+      "key": "e4@80.0",
+      "roll": 22.24,
+      "cur_roll": 22.24,
+      "branch_ok": true,
+      "max_joint_delta_deg": 3.8
+    },
+    {
+      "leg": "aim",
+      "key": "e4@80.0",
+      "dry": {
+        "start_aim_mm": [
+          14.1,
+          -16.8,
+          0.0
+        ],
+        "final_error_mm": 2.8,
+        "step_mm": 2.8,
+        "target_roll": 22.24,
+        "branch_ok": true
+      }
+    }
+  ],
+  "notes": [],
+  "gate5_ok": true
+}

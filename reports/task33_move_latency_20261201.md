@@ -131,3 +131,59 @@ file, not by checkout. Every stored tunable - take-up margin, settle deadband,
 roll window - lives in an unversioned file, so "restore the committed value" is not
 a thing that exists for live config. Worth its own task before someone tunes
 against a value they cannot get back.
+
+## The take-up experiments: both rejected, and the reason is the same
+
+Two config knobs, both off by default: `backlash_take_up_cap_to_travel` (overshoot
+never more than the distance actually travelled) and
+`backlash_take_up_skip_above_deg` (no overshoot on a move longer than N degrees).
+
+### Capping the overshoot: helps 3 deg moves, costs the goal metric
+
+Bench (five moves from a common base pose, so no move is measured twice):
+
+| move | cap off | cap on |
+|---|---|---|
+| elbow +3 | 2.08 s | **1.48 s** |
+| elbow +15 | 3.84 | 3.79 |
+| elbow -15 | 3.87 | 4.22 |
+| pan +10 | 2.46 | 2.45 |
+| pan -10 | 2.92 | 2.88 |
+
+Only moves shorter than the 3.5 deg margin change, which is exactly the 3 deg row.
+The others run identical code, so their movement is noise.
+
+**Ladder: worse.** coverage 11/11 but median **1.22** (was 0.81), max **2.83** (was
+1.99), and **3 stalls** (was 0). A capped overshoot can be *shorter than the joint's
+own play*, which puts the approach back inside the deadband the take-up exists to
+escape - so the aim loop iterates more and sometimes stalls. Rejected.
+
+### Skipping the take-up on long moves: fast, then it breaks
+
+Bench: elbow +15 3.84 -> **1.83 s**, pan -10 2.92 -> **1.90 s**, median 2.99 -> 2.34.
+
+**Then the ladder died at the fifth pose** with a client `TimeoutError`: without the
+overshoot the final approach grinds, the loop keeps commanding a lead the joint does
+not take up, and the call outlives the client's timeout. Rejected.
+
+The conclusion is worth keeping: the take-up is not only for small moves. It is what
+makes the *final approach* short and deterministic, and the 3.5 deg is doing real
+work on both ends - as the long-move skip showing a halved wall time also shows how
+much of a long move is the take-up leg itself (it traverses the whole distance, then
+comes back 3.5 deg).
+
+## What one "portion" actually costs (the question that decides the story)
+
+Measured at the restored defaults, one `/move` at a time:
+
+| move | wall |
+|---|---|
+| home -> above e4 at 110 mm | **10.24 s** |
+| 110 -> 50 mm descent | **9.56 s** |
+| 50 -> 110 mm retreat | **6.31 s** |
+| 110 @ e4 -> 60 @ b7 transit | **6.00 s** |
+
+The 3.2 s in the story brief is a *small* move. A realistic portion of a chess move
+is 6-10 s, and a pick-and-place is several of them, so the total is tens of seconds.
+**By the stated criterion - 3 s for the whole move is fine, per portion is a
+problem - this is a problem.**

@@ -2378,10 +2378,23 @@ class Live:
         if not moving:
             plan["reason"] = "no non-gripper travel to take up"
             return plan
+        # #33: the overshoot is a fixed 3.5 deg even when the move is shorter than
+        # that, so a 3 deg correction becomes a 6.5 deg excursion and back.  Cap it
+        # at the distance actually being travelled, and allow a long move to skip
+        # the leg entirely.  Both are off by default: the take-up is what makes a
+        # small move land, so either change has to prove itself.
+        cap_to_travel = bool(self.config.get("backlash_take_up_cap_to_travel", False))
+        skip_above = float(self.config.get("backlash_take_up_skip_above_deg", 0.0))
+        longest = max(abs(float(target[i]) - float(start[i])) for i in moving)
+        if skip_above > 0.0 and longest > skip_above:
+            plan["reason"] = (f"travel {longest:.1f} deg exceeds the skip "
+                              f"threshold {skip_above:.1f} deg")
+            return plan
         overshoot = list(target)
         for index in moving:
             travel = float(target[index]) - float(start[index])
-            overshoot[index] = float(target[index]) + math.copysign(margin, travel)
+            amount = min(margin, abs(travel)) if cap_to_travel else margin
+            overshoot[index] = float(target[index]) + math.copysign(amount, travel)
         # The gripper is a jaw, not a joint: it is held at the target in both
         # legs and never included in the overshoot.
         overshoot[5] = float(target[5])
