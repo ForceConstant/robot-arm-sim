@@ -34,6 +34,7 @@ from starlette.concurrency import run_in_threadpool
 
 import camera_yaw
 import move_grading
+import play_model
 from aim import (CameraMount, PlaneTracker, aim_translation,
                  evaluate as aim_evaluate, evaluate_frame as aim_evaluate_frame,
                  plane_from_solution)
@@ -1838,6 +1839,11 @@ class Live:
             raise BridgeError("target outside joint limits: " + ", ".join(
                 f"{name} {value} not in {lo}..{hi}"
                 for name, value, (lo, hi) in bad))
+        # Task 45: subtract the measured play so the landing is on the goal.
+        # Applied to the joint target before the take-up is planned, so the
+        # overshoot leg is planned from the compensated command.  Zero constants
+        # (the simulator) leave the target untouched.
+        target, _play_applied = play_model.compensate(start, target, PLAY_MODEL)
         delta = max(abs(a - b) for a, b in zip(target[:5], start[:5]))
         if body.get("dry_run"):
             # Solve without moving: lets a large reorientation be inspected
@@ -1848,11 +1854,13 @@ class Live:
             return {"dry_run": True, "requested": detail,
                     "target_joints": dict(zip(JOINTS, [round(v, 2) for v in target])),
                     "max_joint_delta_deg": round(delta, 1),
+                    "play": play_model.receipt(_play_applied, PLAY_MODEL),
                     "take_up": self._take_up_receipt(plan)}
         self._keep_in_check(target)
         settle = float(body.get("settle_deg", 0.7))
         result = self._stream_with_take_up(target, start, tolerance=settle)
-        result.update(requested=detail, pose=self.pose_now())
+        result.update(requested=detail, pose=self.pose_now(),
+                      play=play_model.receipt(_play_applied, PLAY_MODEL))
         # Task 27: grade the leg on FK-measured before/after, not on the solve.
         # ``origin_deg`` is the first measured pose of the stream; ``joints`` is
         # the last.  With no explicit command (joint/xyz/aim moves) the command
@@ -2681,6 +2689,8 @@ except Exception as _rig_exc:  # noqa: BLE001 - record, then refuse in __main__
     _RIG_HEADER = {"ok": False, "refusal": str(_rig_exc)}
     print(f"rig profile: {_rig_exc}", file=sys.stderr)
 
+PLAY_MODEL = play_model.load_constants()
+
 app = FastAPI(title="Robot arm live", version="0.1.0", docs_url=None, redoc_url=None)
 
 
@@ -3030,10 +3040,17 @@ async def sanity(request: Request):
 @app.post("/home")
 async def home(request: Request):
     _authorised(request)
-    body = await request.json()
+    # Task 45: an empty POST is a plain "go home", and it used to answer 500 -
+    # the handler parsed the (absent) body and raised inside its own route, so a
+    # clean revert after a test could not be driven over HTTP.  /recover and
+    # /sanity already tolerate this; /home was the odd one out.
+    try:
+        body = await request.json()
+    except Exception:                                # noqa: BLE001
+        body = {}
     try:
         return await run_in_threadpool(
-            partial(live.home, execute=bool(body.get("execute", True))))
+            partial(live.home, execute=bool((body or {}).get("execute", True))))
     except BridgeError as exc:
         raise HTTPException(409, str(exc)) from exc
 

@@ -1,0 +1,11 @@
+{
+  "schema": "arm-play-model/1",
+  "measured_at": "2026-12-01",
+  "method": "tools/task36_joint_repeat.py and a two-direction landing test: same target reached from 8 deg below and 8 deg above, four reps each, reported in reports/task36_backlash_20261201.md",
+  "source": "BC-250 rig, P=32 I=0 D=32, take-up ON 3.5 deg",
+  "note": "Only joints measured in BOTH directions are compensated. The others are 0.0 and are left alone rather than guessed at. A joint is re-calibrated when its servo is replaced.",
+  "constants_deg": {
+    "elbow_flex":    {"positive": 1.72, "negative": 0.13},
+    "shoulder_lift": {"positive": 0.71, "negative": -0.01}
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "harness": "#39 baseline knob combination, 12 frames",
+ "config": {
+  "lmin": 35.0,
+  "ortho_tol": 0.05,
+  "min_points": 6
+ },
+ "identical": true,
+ "differing_cases": [],
+ "coverage": "5/12",
+ "median_mm": 0.1,
+ "max_mm": 0.29,
+ "stored_sha": "0d1d9b088108ac7c",
+ "now_sha": "0d1d9b088108ac7c"
+}

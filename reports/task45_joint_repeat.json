@@ -1,0 +1,86 @@
+{
+ "step_deg": 3.0,
+ "cycles": 5,
+ "joints": {
+  "elbow_flex": {
+   "base_deg": 72.31,
+   "up_delta_deg": [
+    2.99,
+    2.9,
+    2.9,
+    2.55,
+    2.55
+   ],
+   "back_delta_deg": [
+    0.09,
+    0.09,
+    0.09,
+    -0.18,
+    0.09
+   ],
+   "up_spread_deg": 0.44,
+   "back_spread_deg": 0.27,
+   "up_mean_deg": 2.778
+  },
+  "shoulder_lift": {
+   "base_deg": -54.99,
+   "up_delta_deg": [
+    2.9,
+    2.9,
+    2.9,
+    2.9,
+    2.9
+   ],
+   "back_delta_deg": [
+    0.0,
+    -0.17,
+    -0.09,
+    -0.09,
+    0.0
+   ],
+   "up_spread_deg": 0.0,
+   "back_spread_deg": 0.17,
+   "up_mean_deg": 2.9
+  },
+  "shoulder_pan": {
+   "base_deg": -0.09,
+   "up_delta_deg": [
+    3.08,
+    3.08,
+    2.99,
+    3.17,
+    3.08
+   ],
+   "back_delta_deg": [
+    -0.35,
+    -0.09,
+    -0.35,
+    -0.09,
+    -0.26
+   ],
+   "up_spread_deg": 0.18,
+   "back_spread_deg": 0.26,
+   "up_mean_deg": 3.08
+  },
+  "wrist_roll": {
+   "base_deg": 22.42,
+   "up_delta_deg": [
+    3.16,
+    3.16,
+    3.16,
+    3.16,
+    3.16
+   ],
+   "back_delta_deg": [
+    -0.18,
+    -0.18,
+    -0.18,
+    -0.18,
+    -0.18
+   ],
+   "up_spread_deg": 0.0,
+   "back_spread_deg": 0.0,
+   "up_mean_deg": 3.16
+  }
+ }
+}
