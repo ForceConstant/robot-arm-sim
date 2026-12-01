@@ -12,7 +12,7 @@
   "pose_timeout_s": 12.0,
   "speed_scale": 0.6,
   "port": 8080,
-  "assumed_focal_px": 690.0,
+  "assumed_focal_px": 800.0,
   "poses_file": "live/poses.json",
   "auth_required": false,
   "rotate_deg": 90,

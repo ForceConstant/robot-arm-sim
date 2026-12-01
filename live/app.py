@@ -2988,16 +2988,22 @@ def metrics():
     lap = cv2.Laplacian(gray, cv2.CV_64F)
     detections = fiducials.detect_markers(oriented)
     markers = []
-    # NOT routed: 690 is a legacy overlay scale guess, 138 px from the
-    # committed 552.0 px render focal. Routing it would move pixels; #29 must
-    # decide between the guess and the profile (finding F-07).
+    # F-07 decided (task #29, 2026-12-01): 690 was a legacy overlay scale guess.
+    # Zhang on the printed board, validated against a known sim focal first, puts
+    # this lens at f = 800 +- 40 px (fovy 33 +- 2 deg); 47.0 deg is excluded and
+    # 32.14 deg is consistent. live_config now carries 800.
+    # The 40.0 that used to be here was also wrong - the printed markers are
+    # 20 mm - so the readout was 2x too far even with the focal corrected.
     focal = float(live.config.get("assumed_focal_px", 690.0))
+    MARKER_SIDE_MM = 20.0
     for detection in detections:
         edges = [float(np.linalg.norm(detection.corners[i] - detection.corners[(i + 1) % 4]))
                  for i in range(4)]
         edge = float(np.mean(edges))
         markers.append({"id": detection.marker_id, "edge_px": round(edge, 1),
-                        "distance_mm": round(focal * 40.0 / edge, 1)})
+                        # The printed markers are 20 mm, not 40: with 40.0 this
+                        # readout was 2x too far even once the focal was right.
+                        "distance_mm": round(focal * MARKER_SIDE_MM / edge, 1)})
     distance = (sum(m["distance_mm"] for m in markers) / len(markers)) if markers else None
     return {"score": round(float(lap.var()), 1),
             "markers": markers,
@@ -3008,7 +3014,12 @@ def metrics():
 @app.post("/capture-view")
 async def capture_view(request: Request):
     _authorised(request)
-    body = await request.json()
+    # Same defect /home had: an empty POST raised inside the route and answered
+    # 500.  A capture request with no body is just "take one".
+    try:
+        body = await request.json()
+    except Exception:                                # noqa: BLE001
+        body = {}
     try:
         return await run_in_threadpool(live.capture_view,
                                        str(body.get("label", ""))[:24])
