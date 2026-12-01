@@ -86,6 +86,32 @@ def post(path: str, body: dict, timeout: float = 45.0) -> dict:
         return {"_http": -1, "_body": f"unreachable: {exc}"}
 
 
+def prime_app_plane(min_bytes: int = 40000) -> int:
+    """Feed the live app's board plane from its own stream.
+
+    The app refreshes the board frame inside its ``/stream`` loop
+    (``feed_aim_plane``), not on ``/capture``: this tool reads frames from the
+    bridge, so during a long ladder the aim's board solve ages out and every
+    aim_point move is refused with "needs a fresh marker board solve" (measured
+    2026-12-01: 94 s old against a 90 s limit by the sixth pose).
+
+    Reading the app's stream briefly is the only thing that updates it.
+    """
+    req = urllib.request.Request(LIVE + "/stream",
+                                 headers={"X-Bridge-Token": token()})
+    got = 0
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            while got < min_bytes:
+                chunk = r.read(8192)
+                if not chunk:
+                    break
+                got += len(chunk)
+    except Exception:                       # a prime is best-effort, never fatal
+        pass
+    return got
+
+
 def get_state() -> dict:
     req = urllib.request.Request(LIVE + "/state",
                                  headers={"X-Bridge-Token": token()})
@@ -508,6 +534,7 @@ def main() -> int:
                   f"spread {result['old_pose'][key]['lattice_tip_spread_mm']}")
 
         # ---- the aim path: dry-run, gate, execute
+        prime_app_plane()
         aim_dry = post("/move", aim_body(x, y, dry=True), timeout=60.0)
         if aim_dry.get("_http"):
             msg = aim_dry.get("_body") or json.dumps(aim_dry)

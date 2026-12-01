@@ -171,10 +171,20 @@ def max_fraction_error(report: dict, max_dz_frac_value: float | None,
 
     Two under-1 limits are accepted without complaint: a leg that stopped short
     is caught by ``min_dz_frac``, and reporting both would be double-charging.
+
+    **A trim is not a graded step.**  When the commanded dz is smaller than the
+    caller's own tolerance the leg is a fine correction, and a ratio against it
+    measures deadband rather than obedience: measured 2026-12-01, an aim_point
+    correction commanding -0.12 mm achieved -2.54 mm, a 2098% "overshoot" that is
+    really 2.4 mm of take-up.  Refusing that stopped every aim correction in the
+    loop, so a ratio check is skipped when the command is inside the tolerance.
     """
     commanded_dz = float(report["commanded_mm"][2])
     if abs(commanded_dz) <= 1e-9:
         return None                      # no vertical command to grade
+    tol = float(report.get("tolerance_mm") or 0.0)
+    if abs(commanded_dz) < max(tol, 1e-9):
+        return None                      # a trim, not a graded step
     limit = max_dz_frac_value
     if limit is None:
         if not explicit_tolerance or commanded_dz >= 0.0:

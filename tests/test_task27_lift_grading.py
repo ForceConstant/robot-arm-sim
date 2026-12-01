@@ -169,3 +169,19 @@ def test_overshoot_ignores_a_short_leg_and_a_lateral_leg():
     assert G.max_fraction_error(short, 1.25) is None
     lateral = {"commanded_mm": [10, 0, 0], "achieved_mm": [10, 0, 0]}
     assert G.max_fraction_error(lateral, 1.25) is None
+
+
+def test_a_trim_inside_the_tolerance_is_not_graded_for_overshoot():
+    """Measured: an aim correction commanded -0.12 mm and achieved -2.54 mm.
+
+    The ratio is 21x, but the leg is a trim and the motion is take-up. Refusing it
+    stopped every aim correction in the loop, so a command inside the caller's own
+    tolerance is not ratio-checked.
+    """
+    trim = {"commanded_mm": [0, 0, -0.12], "achieved_mm": [0, 0, -2.54],
+            "tolerance_mm": 1.5}
+    assert G.max_fraction_error(trim, None, explicit_tolerance=True) is None
+    # A genuine step of the same size relative to a tight tolerance still bites.
+    step = {"commanded_mm": [0, 0, -5.0], "achieved_mm": [0, 0, -9.6],
+            "tolerance_mm": 1.0}
+    assert G.max_fraction_error(step, None, explicit_tolerance=True) is not None
