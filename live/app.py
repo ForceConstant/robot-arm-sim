@@ -1820,6 +1820,7 @@ class Live:
         window, keep-in check and workspace stream as a Cartesian move.  One
         code path, one set of guards.
         """
+        t_exec0 = time.perf_counter()
         if body.get("jaw") is not None and len(target) > 5:
             target = list(target)
             target[5] = float(body["jaw"])
@@ -1864,6 +1865,7 @@ class Live:
                     "play": play_model.receipt(_play_applied, PLAY_MODEL,
                                                bypassed=bool(body.get("compensate", True)) is False),
                     "take_up": self._take_up_receipt(plan)}
+        t_solved = time.perf_counter()
         self._keep_in_check(target)
         settle = float(body.get("settle_deg", 0.7))
         result = self._stream_with_take_up(target, start, tolerance=settle)
@@ -1889,10 +1891,17 @@ class Live:
         problem = (move_grading.min_fraction_error(report, needed_frac)
                    or move_grading.max_fraction_error(
                        report, max_frac, explicit_tolerance=explicit_tol))
+        timing = dict(result.get("timing_s") or {})
+        timing["solve_and_guards"] = round(t_solved - t_exec0, 3)
+        timing["grade_and_pose"] = round(time.perf_counter() - t_solved
+                                        - float(timing.get("stream_total") or 0.0), 3)
+        timing["move_total"] = round(time.perf_counter() - t_exec0, 3)
+        result["timing_s"] = timing
         if problem:
             # The arm has already moved; this is a graded refusal, so the
             # report goes with the error and no recovery is attempted.
-            raise GoalError(problem, dict(report, take_up=result.get("take_up")))
+            raise GoalError(problem, dict(report, take_up=result.get("take_up"),
+                                          timing_s=timing))
         return result
 
     # ------------------------------------------------------- the aim ray
@@ -2187,6 +2196,12 @@ class Live:
         """
         names = ("shoulder_pan", "shoulder_lift", "elbow_flex",
                  "wrist_flex", "wrist_roll", "gripper")
+        # Task 33: phase clocks.  A move is 3.2 s and nobody has separated the
+        # parts, so measure them rather than guess: the loop cadence, the two
+        # bridge round-trips, and the legs the take-up adds on top.
+        t_enter = time.perf_counter()
+        clocks = {"bridge_read": 0.0, "bridge_cmd": 0.0, "slept": 0.0,
+                  "settle_ticks": 0}
         step = 10.5 * 0.066   # degrees per tick at the conservative 10.5 deg/s
         # The servos have a measured 2-4.4 deg directional deadband: a goal less
         # than that ahead of the present position is ignored outright.  The old
@@ -2210,6 +2225,13 @@ class Live:
 
         def read_measured() -> list[float]:
             """One encoder read. Short or empty state is a hard failure."""
+            t_start = time.perf_counter()
+            try:
+                return _read_measured()
+            finally:
+                clocks["bridge_read"] += time.perf_counter() - t_start
+
+        def _read_measured() -> list[float]:
             state = self.bridge.state()
             if state.get("mode") != "REMOTE" or not state.get("armed"):
                 raise BridgeError("bridge left REMOTE during motion")
@@ -2225,6 +2247,7 @@ class Live:
 
         # Rule 1: measure before deciding anything. `start` is only a seed.
         measured = read_measured()
+        t_first_read = time.perf_counter()
         origin = list(measured)
         # The commanded pose accumulates toward the target (see the deadband note
         # above); it starts at the measured pose, never at the caller's seed, so
@@ -2244,8 +2267,10 @@ class Live:
             # A residual inside the servo deadband will never shrink: stop
             # cleanly instead of grinding to the deadline.  It is a settle, not
             # a failure, and the honest residual is what gets reported.
-            if error <= settle_allow and unchanged >= 8:
-                break
+            if error <= settle_allow:
+                clocks["settle_ticks"] += 1
+                if unchanged >= 8:
+                    break
             if time.time() >= deadline:
                 break
             # Advance the COMMAND (not the measurement) so the lead grows; a
@@ -2258,14 +2283,18 @@ class Live:
                 current[index] = sent_value + max(
                     -step, min(step, target_value - sent_value))
             self.command_seq += 1
+            t_cmd = time.perf_counter()
             self.bridge.command(current, seq=self.command_seq, ttl_ms=200,
                                 speed_scale=self.config.get("speed_scale", 0.3))
+            clocks["bridge_cmd"] += time.perf_counter() - t_cmd
             sent += 1
             if trace is not None:
                 trace.append({"t": round(time.time(), 3),
                               "sent": [round(v, 3) for v in current],
                               "measured": [round(v, 3) for v in measured]})
+            t_sleep = time.perf_counter()
             time.sleep(0.066)
+            clocks["slept"] += time.perf_counter() - t_sleep
             previous = measured
             measured = read_measured()
             moved = max(abs(a - b) for a, b in zip(measured, previous))
@@ -2296,12 +2325,24 @@ class Live:
                 f"move did not execute: residual {last_error:.2f} deg after "
                 f"{sent} commands ({time.time() - started:.1f} s); "
                 f"the arm moved {travel:.2f} of {needed:.2f} deg")
+        t_end = time.perf_counter()
         return {"joints": dict(zip(names, measured)),
                 "error_deg": round(last_error, 2),
                 "commands": sent,
                 "travel_deg": round(travel, 2),
                 "needed_deg": round(needed, 2),
-                "origin_deg": dict(zip(names, origin))}
+                "origin_deg": dict(zip(names, origin)),
+                "timing_s": {
+                    "total": round(t_end - t_enter, 3),
+                    "enter_to_first_read": round(t_first_read - t_enter, 3),
+                    "loop": round(t_end - t_first_read, 3),
+                    "ticks": sent,
+                    "bridge_read": round(clocks["bridge_read"], 3),
+                    "bridge_cmd": round(clocks["bridge_cmd"], 3),
+                    "slept": round(clocks["slept"], 3),
+                    "settle_ticks": clocks["settle_ticks"],
+                    "ms_per_tick": (round((t_end - t_first_read) * 1000.0
+                                          / max(1, sent), 1))}}
 
     # ------------------------------------------------------------ take-up
     def _take_up_request(self, target: list[float],
@@ -2382,11 +2423,18 @@ class Live:
         stalls, the direct move still runs under the ordinary guards - the
         fallback is recorded in ``take_up.reason`` rather than hidden.
         """
+        t_plan0 = time.perf_counter()
         plan = self._take_up_request(target, start)
+        t_plan = time.perf_counter() - t_plan0
         if not plan["applied"]:
             result = self._stream_to(target, start, tolerance=tolerance,
                                      trace=trace)
             result["take_up"] = self._take_up_receipt(plan)
+            result["timing_s"] = {"take_up_plan": round(t_plan, 3),
+                                  "legs": [dict(result.get("timing_s") or {},
+                                                role="direct")],
+                                  "stream_total": (result.get("timing_s")
+                                                   or {}).get("total")}
             return result
         try:
             leg = self._stream_to(plan["target"], start, trace=trace)
@@ -2420,6 +2468,16 @@ class Live:
             for i in range(5)), 2)
         result["take_up"] = receipt
         result["commands"] = leg["commands"] + result["commands"]
+        # Task 33: the take-up is two streamed legs; report them separately so
+        # "how long did the take-up cost" is a number, not an opinion.
+        leg1_t = dict(leg.get("timing_s") or {})
+        leg2_t = dict(result.get("timing_s") or {})
+        result["timing_s"] = {
+            "take_up_plan": round(t_plan, 3),
+            "legs": [dict(leg1_t, role="take-up"),
+                     dict(leg2_t, role="final")],
+            "stream_total": round(float(leg1_t.get("total", 0.0))
+                                  + float(leg2_t.get("total", 0.0)), 3)}
         # The final leg's ``origin_deg`` is the post-overshoot approach pose;
         # grading a whole move needs the pose it actually started from.
         result["origin_deg"] = origin
