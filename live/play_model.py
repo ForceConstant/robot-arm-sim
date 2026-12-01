@@ -100,10 +100,11 @@ def compensate(start_deg, target_deg, constants: dict) -> tuple[list[float], lis
     return adjusted, applied
 
 
-def receipt(applied: list[dict], constants: dict) -> dict:
+def receipt(applied: list[dict], constants: dict, bypassed: bool = False) -> dict:
     """The compensation as it rides in a move result: no hidden state."""
     return {"schema": "arm-play-model-receipt/1",
             "applied": bool(applied),
+            "bypassed": bool(bypassed),
             "joints": applied,
             "calibrated_at": constants.get("measured_at"),
             "source": constants.get("source", "")}

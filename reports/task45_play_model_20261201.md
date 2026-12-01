@@ -109,3 +109,41 @@ empty body -> 200   json body -> 200
   stable with it (2 iterations, 1.05 mm spread); a direction guard is the first
   change to make if oscillation appears. It was not clamped, because the clamp is
   not evidence-based yet.
+
+## 6. Recalibration: the constants reproduce, and one direction was low
+
+`tools/play_model_calibrate.py` drives 8 deg under, then up to the target, four
+times; then 8 deg over, then down. Run twice on the same session, against the
+constants measured earlier the same day:
+
+| joint / direction | session 1 | calibrate run 1 | calibrate run 2 | median used |
+|---|---|---|---|---|
+| elbow_flex from below | 1.72 | 1.715 | 1.540 | **1.715** |
+| elbow_flex from above | 0.13 | 0.220 | 0.220 | **0.22** |
+| shoulder_lift from below | 0.71 | 0.405 | 0.710 | **0.71** |
+| shoulder_lift from above | -0.01 | -0.160 | -0.160 | **-0.16** |
+
+The elbow's 1.72 is reproduced independently to within 0.18 deg - that is the
+strongest evidence the constant is real. Two corrections followed: both joints
+land ~0.1-0.15 deg higher when approached from above than the first session
+recorded, and `shoulder_lift`'s 0.405 in run 1 is the outlier (run 2 came back to
+0.710). The medians are now the committed values, and the raw samples are kept
+inside `live/play_model.json` so the next recalibration is compared against what
+it replaced rather than trusted blindly.
+
+Two joints now have a first two-direction sample and are deliberately NOT
+compensated yet - one measurement is not a constant:
+
+| joint | from below | from above |
+|---|---|---|
+| shoulder_pan | 0.090 | -0.180 |
+| wrist_flex | 0.520 | -0.100 |
+
+Re-verified after the constant change, same probe:
+
+| joint | up reach of 3.0 | up spread |
+|---|---|---|
+| elbow_flex | 2.830 | 0.44 |
+| shoulder_lift | 2.864 | 0.18 |
+| shoulder_pan | 3.026 | 0.18 |
+| wrist_roll | 3.170 | 0.00 |

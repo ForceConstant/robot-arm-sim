@@ -1843,7 +1843,14 @@ class Live:
         # Applied to the joint target before the take-up is planned, so the
         # overshoot leg is planned from the compensated command.  Zero constants
         # (the simulator) leave the target untouched.
-        target, _play_applied = play_model.compensate(start, target, PLAY_MODEL)
+        # ``compensate: false`` is the raw path the calibration script needs: it
+        # has to see the servo's own landing error, which a compensated move
+        # hides.  Nothing else should ask for it.
+        if body.get("compensate", True):
+            target, _play_applied = play_model.compensate(start, target, PLAY_MODEL)
+        else:
+            _play_applied = []
+            _play_raw = True
         delta = max(abs(a - b) for a, b in zip(target[:5], start[:5]))
         if body.get("dry_run"):
             # Solve without moving: lets a large reorientation be inspected
@@ -1854,7 +1861,8 @@ class Live:
             return {"dry_run": True, "requested": detail,
                     "target_joints": dict(zip(JOINTS, [round(v, 2) for v in target])),
                     "max_joint_delta_deg": round(delta, 1),
-                    "play": play_model.receipt(_play_applied, PLAY_MODEL),
+                    "play": play_model.receipt(_play_applied, PLAY_MODEL,
+                                               bypassed=bool(body.get("compensate", True)) is False),
                     "take_up": self._take_up_receipt(plan)}
         self._keep_in_check(target)
         settle = float(body.get("settle_deg", 0.7))

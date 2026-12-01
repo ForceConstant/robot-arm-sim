@@ -50,7 +50,10 @@ def joints_now() -> dict:
 def leg(name: str, angle: float) -> float:
     """One printed joint leg, returning the settled angle."""
     print(f"    {name:14s} -> {angle:+8.2f}", flush=True)
-    res = P.post("/move", {"mode": "joint", "joints": {name: round(angle, 3)}}, timeout=90)
+    # ``compensate: false`` - this script measures the servo's OWN landing error,
+    # so it must not be corrected by the very model it is calibrating.
+    res = P.post("/move", {"mode": "joint", "joints": {name: round(angle, 3)},
+                           "compensate": False}, timeout=90)
     if res.get("_http"):
         raise SystemExit(f"REFUSED {name} {angle}: {str(res.get('_body'))[:160]}")
     return float(joints_now()[name])

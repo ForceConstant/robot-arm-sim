@@ -6,41 +6,41 @@
    "base_deg": 72.31,
    "up_delta_deg": [
     2.99,
-    2.9,
-    2.9,
+    2.99,
     2.55,
-    2.55
+    2.81,
+    2.81
    ],
    "back_delta_deg": [
-    0.09,
-    0.09,
-    0.09,
-    -0.18,
-    0.09
+    0.0,
+    -0.35,
+    0.0,
+    -0.35,
+    0.0
    ],
    "up_spread_deg": 0.44,
-   "back_spread_deg": 0.27,
-   "up_mean_deg": 2.778
+   "back_spread_deg": 0.35,
+   "up_mean_deg": 2.83
   },
   "shoulder_lift": {
-   "base_deg": -54.99,
+   "base_deg": -55.16,
    "up_delta_deg": [
     2.9,
     2.9,
-    2.9,
+    2.72,
     2.9,
     2.9
    ],
    "back_delta_deg": [
     0.0,
-    -0.17,
-    -0.09,
-    -0.09,
-    0.0
+    0.0,
+    0.0,
+    0.0,
+    -0.09
    ],
-   "up_spread_deg": 0.0,
-   "back_spread_deg": 0.17,
-   "up_mean_deg": 2.9
+   "up_spread_deg": 0.18,
+   "back_spread_deg": 0.09,
+   "up_mean_deg": 2.864
   },
   "shoulder_pan": {
    "base_deg": -0.09,
@@ -48,39 +48,39 @@
     3.08,
     3.08,
     2.99,
-    3.17,
-    3.08
+    3.08,
+    2.9
    ],
    "back_delta_deg": [
+    -0.17,
     -0.35,
-    -0.09,
     -0.35,
-    -0.09,
+    -0.35,
     -0.26
    ],
    "up_spread_deg": 0.18,
-   "back_spread_deg": 0.26,
-   "up_mean_deg": 3.08
+   "back_spread_deg": 0.18,
+   "up_mean_deg": 3.026
   },
   "wrist_roll": {
-   "base_deg": 22.42,
+   "base_deg": 22.24,
    "up_delta_deg": [
-    3.16,
-    3.16,
-    3.16,
-    3.16,
-    3.16
+    3.17,
+    3.17,
+    3.17,
+    3.17,
+    3.17
    ],
    "back_delta_deg": [
-    -0.18,
-    -0.18,
-    -0.18,
-    -0.18,
-    -0.18
+    -0.17,
+    -0.17,
+    -0.17,
+    -0.17,
+    -0.17
    ],
    "up_spread_deg": 0.0,
    "back_spread_deg": 0.0,
-   "up_mean_deg": 3.16
+   "up_mean_deg": 3.17
   }
  }
 }

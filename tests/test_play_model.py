@@ -70,8 +70,11 @@ def test_committed_calibration_is_the_measured_table():
     """2026-12-01, reports/task36_backlash_20261201.md."""
     c = M.load_constants()
     assert c["measured_at"] == "2026-12-01"
-    assert c["constants_deg"]["elbow_flex"] == {"positive": 1.72, "negative": 0.13}
-    assert c["constants_deg"]["shoulder_lift"] == {"positive": 0.71, "negative": -0.01}
+    assert c["constants_deg"]["elbow_flex"] == {"positive": 1.715, "negative": 0.22}
+    assert c["constants_deg"]["shoulder_lift"] == {"positive": 0.71, "negative": -0.16}
+    # The three sessions must stay in the file: the constant is their median, and
+    # a future recalibration is only meaningful next to what it replaced.
+    assert c["samples"]["elbow_flex"]["positive"] == [1.72, 1.715, 1.54]
 
 
 def test_receipt_reports_the_offset_not_the_goal():
