@@ -128,3 +128,63 @@ def min_fraction_error(report: dict, min_dz_frac_value: float | None) -> str | N
     return (f"leg achieved {frac * 100.0:.0f}% of the commanded dz "
             f"({achieved_dz:+.2f} of {commanded_dz:+.2f} mm), below "
             f"min_dz_frac {float(min_dz_frac_value):.2f}")
+
+
+#: Overshoot limit applied to a *downward* leg when the caller declares a
+#: tolerance but no explicit ``max_dz_frac``.  Measured 2026-11-30 from the #26c
+#: descent: every downward rel dz leg overshot by 1.38x to 1.76x (commanded -5.1
+#: to -7.8 mm, achieved -7.9 to -12.6 mm).  A descent driven on commanded dz
+#: therefore drives into the board, so the limit is on by default for that
+#: direction rather than opt-in.
+DESCENT_OVERSHOOT_MAX = 1.25
+
+
+def max_dz_frac(body: dict) -> float | None:
+    """The caller's declared maximum achieved fraction of a commanded dz."""
+    value = body.get("max_dz_frac")
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"max_dz_frac must be a number, got {value!r}") from exc
+    if not math.isfinite(number) or number <= 1.0:
+        raise ValueError(f"max_dz_frac must be > 1, got {number}")
+    return number
+
+
+def max_fraction_error(report: dict, max_dz_frac_value: float | None,
+                       *, explicit_tolerance: bool = False) -> str | None:
+    """Why this leg overshot its commanded dz, or None if it did not.
+
+    ``min_dz_frac`` guards the shortfall: a leg that did not go up enough.  It
+    says nothing about a leg that went too far, and for a descent that is the
+    dangerous direction - overshoot is travel into the board.
+
+    Resolution order:
+
+    1. ``max_dz_frac`` in the request, when given, is the limit;
+    2. otherwise a caller that declared its own ``tolerance_mm``/``tolerance_deg``
+       gets :data:`DESCENT_OVERSHOOT_MAX` on a *downward* leg, because it is
+       grading that leg seriously;
+    3. otherwise nothing changes - a legacy request behaves exactly as before.
+
+    Two under-1 limits are accepted without complaint: a leg that stopped short
+    is caught by ``min_dz_frac``, and reporting both would be double-charging.
+    """
+    commanded_dz = float(report["commanded_mm"][2])
+    if abs(commanded_dz) <= 1e-9:
+        return None                      # no vertical command to grade
+    limit = max_dz_frac_value
+    if limit is None:
+        if not explicit_tolerance or commanded_dz >= 0.0:
+            return None
+        limit = DESCENT_OVERSHOOT_MAX
+    achieved_dz = float(report["achieved_mm"][2])
+    frac = achieved_dz / commanded_dz
+    if frac <= float(limit):
+        return None
+    direction = "descent" if commanded_dz < 0.0 else "lift"
+    return (f"leg overshot the commanded {direction}: achieved "
+            f"{frac * 100.0:.0f}% of {commanded_dz:+.2f} mm "
+            f"({achieved_dz:+.2f} mm), above max_dz_frac {float(limit):.2f}")

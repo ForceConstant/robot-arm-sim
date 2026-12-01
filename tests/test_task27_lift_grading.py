@@ -135,3 +135,37 @@ def test_default_request_passes_exactly_as_before():
     assert report["within_goal"] is True
     assert G.min_dz_frac(body) is None
     assert G.min_fraction_error(report, None) is None
+
+
+# ---------------------------------------------------------------- overshoot
+def test_overshoot_limit_parsing():
+    assert G.max_dz_frac({"max_dz_frac": 1.25}) == 1.25
+    assert G.max_dz_frac({}) is None
+    for bad in (1.0, 0.9, -2, "x"):
+        with pytest.raises(ValueError):
+            G.max_dz_frac({"max_dz_frac": bad})
+
+
+def test_descent_overshoot_is_refused_by_default_when_a_tolerance_is_declared():
+    """Measured: a -7.8 mm descent achieved -12.6 mm (1.62x). Must not pass."""
+    report = {"commanded_mm": [0, 0, -7.8], "achieved_mm": [0, 0, -12.6]}
+    assert G.max_fraction_error(report, None) is None            # legacy: unchanged
+    assert G.max_fraction_error(report, None, explicit_tolerance=True) is not None
+
+
+def test_overshoot_explicit_limit_applies_to_both_directions():
+    up = {"commanded_mm": [0, 0, 5.0], "achieved_mm": [0, 0, 7.0]}
+    assert G.max_fraction_error(up, None, explicit_tolerance=True) is None
+    assert G.max_fraction_error(up, 1.25) is not None
+
+
+def test_overshoot_passes_a_leg_within_the_limit():
+    report = {"commanded_mm": [0, 0, -6.0], "achieved_mm": [0, 0, -7.0]}
+    assert G.max_fraction_error(report, None, explicit_tolerance=True) is None
+
+
+def test_overshoot_ignores_a_short_leg_and_a_lateral_leg():
+    short = {"commanded_mm": [0, 0, -6.0], "achieved_mm": [0, 0, -3.0]}
+    assert G.max_fraction_error(short, 1.25) is None
+    lateral = {"commanded_mm": [10, 0, 0], "achieved_mm": [10, 0, 0]}
+    assert G.max_fraction_error(lateral, 1.25) is None

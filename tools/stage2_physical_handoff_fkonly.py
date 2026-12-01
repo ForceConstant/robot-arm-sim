@@ -153,10 +153,23 @@ def main() -> int:
                 time.sleep(0.25)
             close_achieved = achieved
             nz = max(1, int(math.ceil(args.lift_mm / LIFT_STEP_MM)))
+            # #31: grade each lift leg on what it achieved.  Without these the
+            # app accepted the *solution* and a droop leg passed silently - the
+            # measured failure is +5 commanded, +0.7 achieved.  With them each
+            # leg must reach 75% of its command or the app returns 409, so the
+            # refusal arrives per leg instead of being inferred afterwards.
+            lift_refused = None
             for k in range(1, nz + 1):
-                runner.arm(f'{square} lift {k}/{nz}',
-                           {'mode': 'rel', 'dx_mm': 0.0, 'dy_mm': 0.0,
-                            'dz_mm': round(args.lift_mm / nz, 2)})
+                try:
+                    runner.arm(f'{square} lift {k}/{nz}',
+                               {'mode': 'rel', 'dx_mm': 0.0, 'dy_mm': 0.0,
+                                'dz_mm': round(args.lift_mm / nz, 2),
+                                'tolerance_mm': 1.0, 'min_dz_frac': 0.75})
+                except RuntimeError as exc:
+                    lift_refused = str(exc)
+                    print(f'  LIFT LEG REFUSED (graded): {lift_refused[:200]}',
+                          flush=True)
+                    break
             # The rel-dz primitive droops ~4 mm per leg on this rig (measured
             # in the e5/d5 handoffs): the net lift is DOWNWARD, which is not a
             # lift.  Fall back to the app's guarded absolute xyz primitive;
@@ -164,7 +177,10 @@ def main() -> int:
             # branch verified.  Record the primitive actually used.
             drop = z0 - float(tip_mm()[2])
             lift_used = 'rel dz (commanded +15 mm)'
-            if drop > 1.0:
+            # A graded 409 is the authoritative signal that the rel primitive
+            # did not do the work; the drop measurement stays as a backstop for
+            # a leg that moved without being refused.
+            if lift_refused is not None or drop > 1.0:
                 # Absolute xyz is refused at this pitch (12 deg approach), so
                 # use two guarded joint-space shoulder-lift legs; the app's
                 # /move joint mode still runs the same limits/stream guards.

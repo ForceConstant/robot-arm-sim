@@ -1643,6 +1643,8 @@ class Live:
         mode = str(body.get("mode") or "xyz").lower()
         if body.get("min_dz_frac") is not None and mode != "rel":
             raise ValueError("min_dz_frac only applies to a relative (rel) move")
+        if body.get("max_dz_frac") is not None and mode != "rel":
+            raise ValueError("max_dz_frac only applies to a relative (rel) move")
         if not self.motion.acquire(timeout=5):
             raise BridgeError("another motion is running")
         try:
@@ -1860,13 +1862,17 @@ class Live:
         after = self._tip_mm([result["joints"][n] for n in JOINTS])
         if goal_mm is None:
             goal_mm = [a - b for a, b in zip(self._tip_mm(target), before)]
-        tol_mm = move_grading.leg_tolerance(
-            body, legacy_mm=float(self.config.get("move_tolerance_mm", 20.0)))[0]
+        tol_mm, _tol_deg, explicit_tol = move_grading.leg_tolerance(
+            body, legacy_mm=float(self.config.get("move_tolerance_mm", 20.0)))
         report = move_grading.grade_leg(goal_mm, before, after, tol_mm)
         needed_frac = move_grading.min_dz_frac(body)
+        max_frac = move_grading.max_dz_frac(body)
         report["min_dz_frac"] = needed_frac
+        report["max_dz_frac"] = max_frac
         result["achieved"] = report
-        problem = move_grading.min_fraction_error(report, needed_frac)
+        problem = (move_grading.min_fraction_error(report, needed_frac)
+                   or move_grading.max_fraction_error(
+                       report, max_frac, explicit_tolerance=explicit_tol))
         if problem:
             # The arm has already moved; this is a graded refusal, so the
             # report goes with the error and no recovery is attempted.
