@@ -426,7 +426,14 @@ class ArmKinematics:
         view = tilt @ (self.board_axis("z") * -1.0)
         view = view / max(1e-9, np.linalg.norm(view))
         camera_position = point - view * (distance_mm / 1000.0)
-        rotation = _orthonormal(view, tilt @ self.board_axis("y"))
+        # This camera's optical axis is -z of its frame, not +z: the app proves
+        # it by flipping diag(1, -1, -1) when it converts a solved pose to
+        # OpenCV.  Building the frame with +z along the view ray therefore aimed
+        # the lens away from the target, and every look_at goal was 180 deg wrong
+        # about the view axis - the solver returned the right position with a
+        # 58-88 deg approach error (task #48, 2026-12-01).  z must point *back*
+        # along the ray.
+        rotation = _orthonormal(-view, tilt @ self.board_axis("y"))
         if roll_deg:
             rotation = rotation @ Rotation.from_euler(
                 "z", roll_deg, degrees=True).as_matrix()
