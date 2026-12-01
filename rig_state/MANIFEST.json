@@ -11,8 +11,8 @@
     },
     "live_config.json": {
       "canonical": "live/live_config.json",
-      "sha256": "8c8303a13b17e96a27ac83c5a11af13ee7aa9231e657930ea22c63ec69b93cc8",
-      "bytes": 941,
+      "sha256": "449740d7b269872ee9076ca22c276b88d00f020c3a339f2d9dd1261df3c9b89a",
+      "bytes": 1034,
       "purpose": "console settings: solver (mink), move tolerance, auth posture, home pose, layout"
     },
     "wrist_calibration.json": {

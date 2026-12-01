@@ -99,3 +99,34 @@ kinematically acceptable, and every one that was actually commanded either saw
 nothing or was refused by keep-in. The geometric model agrees with the rig on
 reachability but **cannot** be used to predict coverage: it predicted 12 markers
 where the camera decoded 5, and 0 % at poses that work.
+
+## Addendum (same day, after the `look_at` fix in #48)
+
+The recommendation above was written before `look_at` worked. With the tool held
+perpendicular to the board (#48, commit `9874e97`) the camera can be aimed by intent
+instead of by hand-found joints, and that family reaches **higher and sees more** than
+the jaws-down `xyz` ladder:
+
+| look_at standoff | markers decoded | tip height | camera |
+|---|---|---|---|
+| 60 mm (az 180) | 6 / 32 | 62.8 mm | 160.6 mm |
+| 80 mm | 7 / 32 | 77.4 mm | 174.0 mm |
+| 100 mm | 8 / 32 | 97.0 mm | 194.6 mm |
+| **120 mm** | **8 / 32** | **110.2 mm** | **210.0 mm** |
+
+Chosen home (`look_at` centre, standoff 120 mm, azimuth 0):
+
+    shoulder_pan -21.10, shoulder_lift -13.05, elbow_flex 5.41,
+    wrist_flex 94.99, wrist_roll 22.24, gripper 38.4   (gripper unchanged)
+
+- **7/32 markers decoded at home**, median marker edge 64.8 px; the old home decoded
+  **0/32** - it could not see the board at all.
+- Repeatability over 5 return cycles from a displaced pose: tip spread **1.0 / 4.8 / 3.3 mm**
+  (x/y/z), max joint error 1.32 deg with a 0.35 deg typical. One cycle was the outlier.
+- Tip sits ~110 mm above the board, so a transit from home descends instead of climbing,
+  which was the defect that started this story.
+
+Revert is `live/live_config.json.bak-task47-<timestamp>`.
+
+The `frame_pins` digest for `live_config.json` was re-pinned deliberately with
+`tools/repin_rig_state.py --why "task47: home pose moved ..."`.

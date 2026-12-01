@@ -41,7 +41,7 @@ BOARD_EXPECTED = {
 }
 MANIFEST_HASHES = {
     "board.json": "434db96e8d60c7a75b61c983a5b42480898f57b26d40e448d1de25b23215c8e7",
-    "live_config.json": "8c8303a13b17e96a27ac83c5a11af13ee7aa9231e657930ea22c63ec69b93cc8",
+    "live_config.json": "449740d7b269872ee9076ca22c276b88d00f020c3a339f2d9dd1261df3c9b89a",
     "wrist_calibration.json": "8ccb496166c9600a20e0f8f5894dad7e292dc8f9bf3e6131d96a76e9ea5d0480",
     "mount_calibration.json": "70f6c51893d294fdf1512c896f5f7171694b06fce8c888e6c04b00a788b144f4",
 }

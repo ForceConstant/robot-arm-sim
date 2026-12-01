@@ -10,19 +10,19 @@
   "layout_offset_mm": 152.0,
   "settle_s": 0.6,
   "pose_timeout_s": 12.0,
-  "speed_scale": 0.3,
+  "speed_scale": 0.6,
   "port": 8080,
-  "assumed_focal_px": 690.0,
+  "assumed_focal_px": 800.0,
   "poses_file": "live/poses.json",
   "auth_required": false,
   "rotate_deg": 90,
   "layout_kind": "charuco",
   "home_joints": {
-    "shoulder_pan": 0.1,
-    "shoulder_lift": -55.1,
-    "elbow_flex": 72.0,
-    "wrist_flex": 39.3,
-    "wrist_roll": 22.4,
+    "shoulder_pan": -21.1,
+    "shoulder_lift": -13.05,
+    "elbow_flex": 5.41,
+    "wrist_flex": 94.99,
+    "wrist_roll": 22.24,
     "gripper": 38.4
   },
   "move_tolerance_mm": 3.0,
@@ -31,5 +31,8 @@
   "ik_solver": "mink",
   "backlash_take_up_deg": 3.5,
   "move_settle_deadband_deg": 3.5,
-  "move_stall_ticks": 20
+  "move_stall_ticks": 20,
+  "move_transit_speed_deg_s": 21.0,
+  "target_overlay": true,
+  "overlay_piece": false
 }

@@ -18,11 +18,11 @@
   "rotate_deg": 90,
   "layout_kind": "charuco",
   "home_joints": {
-    "shoulder_pan": 0.1,
-    "shoulder_lift": -55.1,
-    "elbow_flex": 72.0,
-    "wrist_flex": 39.3,
-    "wrist_roll": 22.4,
+    "shoulder_pan": -21.1,
+    "shoulder_lift": -13.05,
+    "elbow_flex": 5.41,
+    "wrist_flex": 94.99,
+    "wrist_roll": 22.24,
     "gripper": 38.4
   },
   "move_tolerance_mm": 3.0,
