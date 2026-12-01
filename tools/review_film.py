@@ -217,6 +217,51 @@ def _split_square_tip(step) -> tuple[str, float]:
     return str(square), float(tip)
 
 
+def _home_pose_sim(env) -> np.ndarray:
+    """``env.home_pose()`` with the wrist roll mapped into the sim convention.
+
+    ``ARM_REST`` carries ``wrist_roll = 0`` in the *operator* convention (0 = the
+    gripper base level), and ``sim_wrist_roll()`` is the documented conversion to
+    ``so101:wrist_roll``.  ``home_pose()`` returns it un-converted, so feeding it
+    straight into qpos parked the wrist 72.5 deg away from where the real arm
+    parks -- the camera, rigid on the jaw, then showed a view rotated by that
+    much.  This is the "aim points 90 deg the wrong way" signature.
+    """
+    import math as _math
+
+    from chess_sim.config import sim_wrist_roll
+
+    home = np.asarray(env.home_pose(), dtype=float).copy()
+    home[4] = _math.radians(sim_wrist_roll(_math.degrees(home[4])))
+    return home
+
+
+def _measured_pose() -> dict | None:
+    """The frozen capture the reference path is rendered from, if present."""
+    if not MEASURED_POSE.exists():
+        return None
+    return json.loads(MEASURED_POSE.read_text())
+
+
+def _joints_to_qpos(env, joints_deg: dict) -> np.ndarray:
+    """Operator joint angles -> sim qpos, with the wrist roll converted."""
+    import math as _math
+
+    from chess_sim.config import sim_wrist_roll
+
+    names = ("shoulder_pan", "shoulder_lift", "elbow_flex",
+             "wrist_flex", "wrist_roll", "gripper")
+    q = np.asarray(env.home_pose(), dtype=float).copy()
+    for i, n in enumerate(names):
+        if n not in joints_deg:
+            continue
+        v = float(joints_deg[n])
+        if n == "wrist_roll":
+            v = sim_wrist_roll(v)
+        q[i] = _math.radians(v)
+    return q
+
+
 # ----------------------------------------------------------------- renderer
 class ReviewRenderer:
     """Renders frames from the baseline path only.
@@ -310,7 +355,9 @@ class ReviewRenderer:
             patched = scene_mod.CAMERA_SOURCE
             scene_mod.CAMERA_SOURCE = "4c"
         try:
-            env = ChessSimEnv(EnvConfig())
+            snapshot = _measured_pose() if kind == "reference" else None
+            env = ChessSimEnv(EnvConfig(
+                board=_board_config(None if snapshot is None else snapshot.get("board"))))
             self._check_model(env, kind)
             env.reset()
             if kind == "scene":
@@ -335,7 +382,7 @@ class ReviewRenderer:
         env = self.scene(kind)
         x, y = env.board.square_center(square)
         target = np.array([x, y, env.board.top + tip_mm / 1000.0], dtype=float)
-        home = env.home_pose()
+        home = _home_pose_sim(env)
         env.data.qpos[env._joint_qpos] = home
         mujoco.mj_forward(env.model, env.data)
         solved = env.ik.solve(env.data, target)
@@ -379,6 +426,42 @@ class ReviewRenderer:
                 env.model.cam_fovy[cam] = float(self.manifest["fovy_deg"])
         return np.ascontiguousarray(frame)
 
+    def frame_at_joints(self, joints_deg: dict, *, kind: str = "reference",
+                        lens_override_deg: float | None = None) -> np.ndarray:
+        """Render the arm exactly where it was measured, through the baseline camera.
+
+        A square name is not a pose: IK to "c3" lands in a different arm
+        configuration than the rig (53 deg of shoulder lift apart on 2026-11-30)
+        and the frame then shows different markers.  The only pose that matches a
+        capture is the measured one.
+        """
+        import mujoco
+
+        env = self.scene(kind)
+        env.data.qpos[env._joint_qpos] = _joints_to_qpos(env, joints_deg)
+        env.data.qvel[:] = 0.0
+        mujoco.mj_forward(env.model, env.data)
+        lens = lens_override_deg
+        if lens is None:
+            lens = self._test_lens_override
+        cam = self._cams[kind]
+        if lens is not None:
+            env.model.cam_fovy[cam] = float(lens)
+            mujoco.mj_forward(env.model, env.data)
+        try:
+            return np.ascontiguousarray(env.render(camera=self.camera_name()))
+        finally:
+            if lens is not None:
+                env.model.cam_fovy[cam] = float(self.manifest["fovy_deg"])
+
+    def frame_baseline(self) -> np.ndarray:
+        """The anchor pose: the measured capture if one is frozen, else IK."""
+        pose = self.manifest.get("pose", {})
+        joints = pose.get("joints_deg")
+        if joints:
+            return self.frame_at_joints(joints)
+        return self.frame(str(pose["square"]), float(pose["tip_mm"]))
+
     # -- identity gate --------------------------------------------------
     def identity(self, *, kind: str = "reference",
                  lens_override_deg: float | None = None) -> dict:
@@ -392,9 +475,13 @@ class ReviewRenderer:
         reference_png = reference_path.read_bytes() if exists else b""
         stored = np.asarray(Image.open(reference_path).convert("RGB")) if exists else None
 
-        rendered = self.frame(str(manifest["pose"]["square"]),
-                               float(manifest["pose"]["tip_mm"]),
-                               kind=kind, lens_override_deg=lens_override_deg)
+        posed = manifest.get("pose", {})
+        if posed.get("joints_deg"):
+            rendered = self.frame_at_joints(posed["joints_deg"], kind=kind,
+                                            lens_override_deg=lens_override_deg)
+        else:
+            rendered = self.frame(str(posed["square"]), float(posed["tip_mm"]),
+                                   kind=kind, lens_override_deg=lens_override_deg)
         rendered_png = png_bytes(rendered)
         differing = None
         if stored is not None:
@@ -631,6 +718,47 @@ def render_film(steps: Iterable, *, delta: str | Sequence[str] | None = None,
 
 
 # --------------------------------------------------------------- baseline
+MEASURED_POSE = ROOT / "live" / "renders" / "pose_measured.json"
+
+
+def _anchor_pose(snapshot: dict | None) -> dict:
+    """The anchor is a measured pose when one is frozen, else an IK pose."""
+    if not snapshot or "joints_deg" not in snapshot:
+        return {"square": "e4", "tip_mm": 120.0, "scene": "full", "source": "ik"}
+    joints = {k: float(v) for k, v in snapshot["joints_deg"].items()}
+    tip = snapshot.get("tip_mm") or [0.0, 0.0, 0.0]
+    return {
+        "source": "measured",
+        "measured_from": str(MEASURED_POSE.relative_to(ROOT)),
+        "joints_deg": joints,
+        "tip_mm": float(tip[2]),
+        "scene": "full",
+    }
+
+
+def _board_config(row: dict | None = None):
+    """The board as it actually sits on the table.
+
+    ``EnvConfig()`` defaults to ``BoardConfig()`` -- origin (0, 0), yaw 180 deg --
+    which is 39.4 mm and 14.5 deg away from the board the arm is over.  An anchor
+    rendered on the default board cannot be compared with a capture.  The pose
+    comes from ``live/board.json``, the same session snapshot the live app uses.
+    """
+    import math
+
+    from chess_sim.config import BoardConfig
+
+    if row is None:
+        row = json.loads((ROOT / "live" / "board.json").read_text())
+    return BoardConfig(
+        face="charuco",
+        origin=(row["x_mm"] / 1e3, row["y_mm"] / 1e3),
+        yaw=math.radians(row["yaw_deg"]),
+        mat=0.0,
+        table_top=row["z_mm"] / 1e3 - 0.0032,
+    )
+
+
 def build_baseline(force: bool = False) -> dict:
     """Render the anchor once and commit it as data (manifest + PNG)."""
     directory = BASELINE_MANIFEST.parent
@@ -644,6 +772,7 @@ def build_baseline(force: bool = False) -> dict:
     capture = profile["capture"]
     from chess_sim import scene as _scene  # after the rig env is pinned
 
+    snapshot = _measured_pose()
     provisional = {
         "schema": SCHEMA_BASELINE,
         "camera": REFERENCE_CAMERA,
@@ -652,23 +781,32 @@ def build_baseline(force: bool = False) -> dict:
         "fovy_deg": float(_scene.WRIST_COMPARISON_FOVY_DEG),
         "rotation": "none",
         "resolution": [int(capture["width"]), int(capture["height"])],
-        "pose": {"square": "e4", "tip_mm": 120.0, "scene": "full"},
+        "pose": _anchor_pose(snapshot),
         "reference_frame": "reports/review_baseline/e4_home.png",
         "reference_sha256": "",
     }
     renderer = ReviewRenderer(manifest=provisional)
-    raw = renderer.frame("e4", 120.0)
+    raw = renderer.frame_baseline()
     directory.mkdir(parents=True, exist_ok=True)
     blob = png_bytes(raw)
     reference.write_bytes(blob)
     manifest = dict(provisional)
+    import math as _math
+
+    _row = json.loads((ROOT / "live" / "board.json").read_text())
     manifest.update({
+        "board_session": {
+            "source": "live/board.json (session snapshot, not enforced)",
+            "x_mm": float(_row["x_mm"]), "y_mm": float(_row["y_mm"]),
+            "z_mm": float(_row["z_mm"]), "yaw_deg": float(_row["yaw_deg"]),
+        },
         "reference_sha256": sha256_bytes(blob),
         "reference_pixel_sha256": frame_pixel_sha(raw),
         "reference_bytes": len(blob),
         "render_call": f"env.render(camera={REFERENCE_CAMERA!r})",
         "pose_source": ("So101Ik.solve from the home pose to the e4 square centre "
-                        "+120 mm above board top; scene reset to START_FEN"),
+                        "+120 mm above board top; scene reset to START_FEN. Home "
+                        "wrist_roll converted through sim_wrist_roll()."),
         "rig": {
             "gripper": str(profile["tool"].get("gripper")),
             "gripper_pack": str(profile["tool"].get("asset_pack")),

@@ -54,8 +54,14 @@ def test_baseline_manifest_matches_reference_frame(manifest):
         "the -90 roll is baked into the camera, so the frame is not post-rotated"
     )
     assert [int(v) for v in manifest["resolution"]] == [640, 480]
-    assert manifest["pose"]["square"] == "e4"
-    assert float(manifest["pose"]["tip_mm"]) == pytest.approx(120.0)
+    # The anchor is a *measured* pose: a square name is not a pose. IK to "c3"
+    # landed 53 deg of shoulder lift away from the rig on 2026-11-30, so the
+    # render showed different markers than the capture it was meant to match.
+    assert manifest["pose"]["source"] == "measured"
+    assert manifest["pose"]["joints_deg"]["shoulder_lift"] == pytest.approx(-54.64, abs=1e-6)
+    assert set(manifest["pose"]["joints_deg"]) == {
+        "shoulder_pan", "shoulder_lift", "elbow_flex",
+        "wrist_flex", "wrist_roll", "gripper"}
     assert manifest["pose"]["scene"] == "full"
 
     reference = ROOT / manifest["reference_frame"]

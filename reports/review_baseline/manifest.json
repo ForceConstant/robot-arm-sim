@@ -10,16 +10,32 @@
     480
   ],
   "pose": {
-    "square": "e4",
-    "tip_mm": 120.0,
+    "source": "measured",
+    "measured_from": "live/renders/pose_measured.json",
+    "joints_deg": {
+      "shoulder_pan": -0.09,
+      "shoulder_lift": -54.64,
+      "elbow_flex": 72.31,
+      "wrist_flex": 39.6,
+      "wrist_roll": 22.24,
+      "gripper": 38.62
+    },
+    "tip_mm": 62.9,
     "scene": "full"
   },
   "reference_frame": "reports/review_baseline/e4_home.png",
-  "reference_sha256": "5014a0cc1716f95f8398f4c02ae8fa32638e39a766a6046a1d530200b351e2fa",
-  "reference_pixel_sha256": "d3bf527b91b1a3440e3ed121c0995c2698314cc4051b42112fac783ae8e7d00f",
-  "reference_bytes": 116897,
+  "reference_sha256": "520cd27ed099fb0378d3bd0f8b38cb1f18171371cca2ca86d61350f7c54aa591",
+  "board_session": {
+    "source": "live/board.json (session snapshot, not enforced)",
+    "x_mm": -11.5,
+    "y_mm": -37.72,
+    "z_mm": 423.77,
+    "yaw_deg": -165.5
+  },
+  "reference_pixel_sha256": "b6603781aa662049715f0ae291d67eb21029bfee949970f3c3e921cf7cc25823",
+  "reference_bytes": 163041,
   "render_call": "env.render(camera='wrist_landscape')",
-  "pose_source": "So101Ik.solve from the home pose to the e4 square centre +120 mm above board top; scene reset to START_FEN",
+  "pose_source": "So101Ik.solve from the home pose to the e4 square centre +120 mm above board top; scene reset to START_FEN. Home wrist_roll converted through sim_wrist_roll().",
   "rig": {
     "gripper": "cad_parallel",
     "gripper_pack": ".private/gripper-assets-5y",

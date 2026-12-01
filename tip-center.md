@@ -200,3 +200,40 @@ board is at a different height, which moves the aim along the ray.
 - The live app's `command_seq` is seeded once at startup and `+= 1` per command.
   After a few days up it falls behind a time-based client and every `/move`
   returns `409 seq is not newer than …`. A restart re-seeds it.
+
+---
+
+## 7. The capture path (2026-11-30) — use this, do not re-derive it
+
+Brian ruled that a sim frame meant to be compared with the rig is produced one
+way only. Everything below is enforced by `tools/review_film.py`; a harness that
+picks its own camera, lens, board or pose is the failure this section closes.
+
+    from tools import review_film as rf
+    frame = rf.ReviewRenderer().frame_at_joints(measured_joints_deg)
+
+| Input | Value | Enforced |
+|---|---|---|
+| Camera | `wrist_landscape` = `camera_in_gripper()` rolled **-90 deg** | yes, static |
+| Lens | `WRIST_COMPARISON_FOVY_DEG` = **35.6995 deg** | yes, static |
+| Board | `live/board.json` (x, y, z, yaw) | recorded, session |
+| Pose | `live/renders/pose_measured.json` — **measured joints** | recorded, session |
+| Wrist roll | `sim_wrist_roll()` applied; bench 22.24 -> sim -72.47 | yes, static |
+| Stream | `/stream` serves the capture rotated **90 deg CW**; un-rotate before pairing | — |
+
+The four things that went wrong on 2026-11-28/30 and are now impossible:
+
+1. **Perception camera used for comparison.** `Camera.WRIST` (fovy 47.0, no roll)
+   is what the policy sees, not what the C270 sees. It renders a different view.
+2. **Portrait capture beside a landscape render.** `live_config.json` has
+   `rotate_deg: 90`, so `/stream` is 480x640 while every sim frame is 640x480.
+3. **Un-converted park-pose roll.** `ARM_REST` carries `wrist_roll = 0` in the
+   operator convention; fed straight into qpos it parked the wrist 72.5 deg from
+   the real rest pose and rotated the image by that much.
+4. **A square name treated as a pose.** IK to "c3" landed 53 deg of shoulder lift
+   away from the rig, so the frame showed different markers than the capture it
+   was supposed to match. Pose from measured joints; if you need to know which
+   square a view is centred on, project all 64 centres and take the nearest.
+
+Receipts: `reports/task39_redo/` (`anchor_old_new_irl.png`, `stills_sheet.png`,
+`c3/`), anchor manifest `reports/review_baseline/manifest.json`.
