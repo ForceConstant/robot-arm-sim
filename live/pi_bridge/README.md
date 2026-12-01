@@ -140,10 +140,14 @@ value every measurement on the rig was taken at). The drop-in raises the *ceilin
 is currently **0.6** (~21 deg/s transit). Ceiling and setting are deliberately
 separate: raising the ceiling changes nothing on its own.
 
-### Known stale file on the Pi
+### The two copies of the unit
 
-`~/so101-bridge/so101-bridge.service` is an **older copy** of the unit and disagrees
-with what is installed: it sets `SO101_HANDOVER_DEG=10`, while the installed unit -
-and the code, which reads `SO101_CLICK_IN_DEG` - use the click-in radius. The repo
-tracks the installed unit, which is the truth. Anyone editing the home copy is editing
-something nothing reads.
+There are two: `/etc/systemd/system/so101-bridge.service` (what systemd runs) and
+`~/so101-bridge/so101-bridge.service` (a convenience copy). They had drifted apart -
+the home copy still set `SO101_HANDOVER_DEG=10` while the installed unit and the code
+use the click-in radius - so the home copy was replaced with the installed one on
+2026-12-01 and both now hash to `1dbc0a25...`. The old file is kept beside it as
+`so101-bridge.service.stale-<stamp>`.
+
+**The installed unit is the truth**; the home copy is only a copy. Edit the installed
+one and copy it back, never the other way round.
