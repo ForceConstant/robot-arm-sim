@@ -415,26 +415,38 @@ class ArmKinematics:
     def look_at_target(self, x_mm: float, y_mm: float, z_mm: float,
                        distance_mm: float, pitch_deg: float = 0.0,
                        azimuth_deg: float = 0.0, roll_deg: float = 0.0) -> np.ndarray:
-        """Tool pose that aims the camera at a board point.
+        """Tool pose that points the camera at a board point, tool perpendicular to the board.
 
-        ``pitch`` tilts away from straight-down, ``azimuth`` swings the offset
-        around the point, ``roll`` twists the image about the view axis.
+        The camera sits 34.2 deg off the tool axis on this rig, so the old
+        "camera exactly on a sphere aimed at the point" goal demanded a tool
+        attitude the arm cannot hold: every standoff in the allowed range came
+        back at 1-2 mm position with 10-67 deg of approach error, and no roll
+        value fixed it (task #48, 2026-12-01).  The rule is now the other way
+        round - the TOOL stays perpendicular to the board (Brian, 2026-12-01)
+        and the camera's own tilt is accepted.  That makes the aim exact by
+        construction and leaves only IK reach to decide whether the pose is
+        usable.
+
+        ``azimuth`` swings the side the camera sits toward the point and
+        ``roll`` spins the tool about its own axis (which also spins the image,
+        so the aim is recomputed after the roll).  ``pitch`` is accepted for
+        compatibility but cannot tilt a perpendicular tool; callers get the
+        mounted geometry instead.
         """
-        point = self.board_point(x_mm, y_mm, z_mm)
-        tilt = (Rotation.from_euler("z", azimuth_deg, degrees=True).as_matrix()
-                @ Rotation.from_euler("x", pitch_deg, degrees=True).as_matrix())
-        view = tilt @ (self.board_axis("z") * -1.0)
-        view = view / max(1e-9, np.linalg.norm(view))
-        camera_position = point - view * (distance_mm / 1000.0)
-        # This camera's optical axis is -z of its frame, not +z: the app proves
-        # it by flipping diag(1, -1, -1) when it converts a solved pose to
-        # OpenCV.  Building the frame with +z along the view ray therefore aimed
-        # the lens away from the target, and every look_at goal was 180 deg wrong
-        # about the view axis - the solver returned the right position with a
-        # 58-88 deg approach error (task #48, 2026-12-01).  z must point *back*
-        # along the ray.
-        rotation = _orthonormal(-view, tilt @ self.board_axis("y"))
+        point = np.array([x_mm, y_mm, z_mm], dtype=float) / 1000.0
+        mount = np.asarray(self.camera_in_tool, dtype=float)
+        rotation = Rotation.from_euler("z", math.radians(azimuth_deg)).as_matrix()
         if roll_deg:
             rotation = rotation @ Rotation.from_euler(
-                "z", roll_deg, degrees=True).as_matrix()
-        return self.tool_from_camera(transform(camera_position, rotation))
+                "z", math.radians(roll_deg)).as_matrix()
+        # The optical axis is -z of the camera frame: the app proves it by
+        # flipping diag(1, -1, -1) to obtain an OpenCV pose (task #48).
+        axis = rotation @ (-mount[:3, 2])
+        axis = axis / max(1e-9, np.linalg.norm(axis))
+        camera = point - axis * (distance_mm / 1000.0)
+        tool = camera - rotation @ mount[:3, 3]
+        # rotation is expressed in the board frame; the returned pose is in the
+        # base frame, like every other target this module produces.
+        return transform((self.board @ np.array([*tool, 1.0]))[:3],
+                         self.board[:3, :3] @ rotation)
+

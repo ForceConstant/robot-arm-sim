@@ -1782,8 +1782,13 @@ class Live:
                     float(span_arg or 0.0))
             else:
                 distance = float(body.get("distance_mm", 220.0))
-                if not 120.0 <= distance <= 650.0:
-                    raise BridgeError("standoff distance must be 120..650 mm")
+                # The floor used to be 120 mm because the old goal pinned the
+                # camera and only solved above it.  With the tool held
+                # perpendicular (task #48) the camera sits 34.2 deg off it, so
+                # the reachable band is *below* 120 mm - the arm cannot hold a
+                # perpendicular tool high enough for a long standoff.
+                if not 60.0 <= distance <= 650.0:
+                    raise BridgeError("standoff distance must be 60..650 mm")
                 goal = self.kinematics.look_at_target(
                     x_mm, y_mm, z_mm, distance,
                     float(body.get("pitch_deg", 0.0)),
