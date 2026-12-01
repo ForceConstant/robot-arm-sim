@@ -14,6 +14,7 @@ bridge token.
 """
 from __future__ import annotations
 
+import collections
 import json
 import math
 import os
@@ -340,6 +341,10 @@ class Live:
         self.annotated_ts = 0.0
         self.clients = 0
         self.stream_thread: threading.Thread | None = None
+        # Task 46: per-served-frame record of what the overlay actually had, so
+        # "the overlay was not there" can be answered from data rather than by
+        # squinting at a gif.
+        self.frame_log = collections.deque(maxlen=900)
         # Task 46: run the idle detection loop from boot.  The stream worker used
         # to start only when a browser attached, so with nobody watching there was
         # no detection, no board frame, and no aim.
@@ -2715,6 +2720,8 @@ class Live:
             self.overlay.submit(raw.copy(), time.time(), tool_now,
                                 camera_pose=self._last_camera_pose)
             self.overlay.set_aim(self.aim_tuple())
+            # synchronous: solve THIS frame before drawing it
+            self.overlay.detect_now()
             # Draw on the undistorted frame: the detector solves pose there, so
             # corners and centroid only line up on the same geometry.
             image = self._orient(self.overlay.rectify(raw))
@@ -2738,6 +2745,17 @@ class Live:
                         tip_center=tip_px, aim_point=aim_point)
         else:
             image = self._orient(raw)
+        try:
+            res = (snap or {}).get("result") or {}
+            self.frame_log.append({
+                "ts": round(time.time(), 3),
+                "age_s": None if (snap or {}).get("age_s") is None else round(float(snap["age_s"]), 3),
+                "markers": len(res.get("markers") or []),
+                "aim": bool(aim_point and aim_point.get("ok")),
+                "shape": [int(image.shape[0]), int(image.shape[1])],
+            })
+        except Exception:                             # never break the stream
+            pass
         ok, encoded = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 75])
         with self.lock:
             self.frame_times.append(time.time())
@@ -3047,6 +3065,12 @@ async def capture_view(request: Request):
                                        str(body.get("label", ""))[:24])
     except BridgeError as exc:
         raise HTTPException(502, str(exc)) from exc
+
+
+@app.get("/overlay-frames")
+def overlay_frames():
+    """What the overlay had, per served frame (task 46 diagnostic)."""
+    return {"frames": list(live.frame_log)}
 
 
 @app.get("/progress")

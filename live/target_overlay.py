@@ -152,6 +152,43 @@ class TargetOverlay:
         with self.lock:
             self.aim = tuple(aim) if aim else None
 
+    def detect_now(self, image_bgr=None) -> dict | None:
+        """Detect on THIS frame, synchronously, and return its result.
+
+        Task 46: the worker below is asynchronous, so ``annotate()`` was drawing a
+        result that belonged to an earlier frame - measured ages ran 0.17-0.59 s
+        against a 0.63 s frame interval, which is exactly why the overlay blinked
+        and lagged the markers.  This consumes the pending frame and solves it
+        inline so the drawing and the picture are the same moment.
+        """
+        if not self.enabled:
+            return None
+        started = time.perf_counter()
+        with self.lock:
+            frame = image_bgr if image_bgr is not None else self._frame
+            ts = self._frame_ts
+            tool = self._tool_pose
+            self._frame = None                     # the worker will skip it
+        if frame is None:
+            return None
+        try:
+            result = self.detector.detect(frame, aim_xy=self.aim,
+                                          pose_solution=self._pose_solution())
+            result["frame_ts"] = ts
+            with self.lock:
+                self.result = result
+                self.result_ts = time.time()
+                if result.get("board"):
+                    self._tool_pose_solved = tool
+                self.runs += 1
+                self.costs.append((time.perf_counter() - started) * 1000.0)
+            return result
+        except Exception as exc:
+            with self.lock:
+                self.errors += 1
+                self.last_error = f"{type(exc).__name__}: {exc}"
+            return None
+
     # ----------------------------------------------------------------- worker
     def _loop(self) -> None:
         while not self._stop:
