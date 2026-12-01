@@ -1,5 +1,9 @@
 # #33 — where a move's 3.2 s actually goes
 
+
+> **Receipts.** The per-run JSON dumps for this work are not committed: per
+> `robot-arm-cleanup-plan.md` §2/§12 they live under `.private/dev/<topic>/` and are
+> ignored. Paths below are relative to the repo root on the BC-250.
 2026-12-01. Instrumentation only: every `/move` now returns `timing_s` with the
 phases separated. Nothing about the motion was changed.
 
@@ -74,7 +78,7 @@ unconfigured behaviour is unchanged). Tested by setting it in `live/live_config.
 and alternating conditions, because a one-shot comparison was not trustworthy - see
 the measurement-floor note at the end.
 
-**Latency, interleaved, three pairs** (`tools/task33_move_bench.py`, five real moves
+**Latency, interleaved, three pairs** (`tools/move_bench.py`, five real moves
 per pass, all latencies in seconds):
 
 | pair | 8 ticks | 4 ticks | saving |

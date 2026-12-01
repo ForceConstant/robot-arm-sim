@@ -1,5 +1,9 @@
 # #45 — servo play model: measure the backlash, subtract it from the command
 
+
+> **Receipts.** The per-run JSON dumps for this work are not committed: per
+> `robot-arm-cleanup-plan.md` §2/§12 they live under `.private/dev/<topic>/` and are
+> ignored. Paths below are relative to the repo root on the BC-250.
 2026-12-01. Builds on `reports/task36_backlash_20261201.md`, which showed the arm's
 small-move error is a *direction-dependent* mechanism constant, not a bias: the
 elbow lands +1.72 deg when approached from below and +0.13 deg when approached from
@@ -15,7 +19,7 @@ config file.
 | `live/play_model.json` | the calibrated constants, with date, method and source |
 | `live/app.py` | one call at the top of `/move`, before the take-up is planned |
 | `tools/play_model_calibrate.py` | re-measures and rewrites the constants (servo replacement) |
-| `tools/task45_sim_inertness.py` | proves the sim is untouched |
+| `tools/play_model_sim_inertness.py` | proves the sim is untouched |
 | `tests/test_play_model.py` | 9 tests: identity at zero, direction, receipt, the committed table |
 
 The correction is `command = goal - play(direction)`. A joint with no two-direction
@@ -65,7 +69,7 @@ The simulator's arm is rigid, so compensation must be exactly zero there.
 * `live/app.py` is the only importer of `play_model` in the tree; a test asserts no
   sim-path module imports it.
 * Zero constants return the target unchanged and report `applied: false` (tested).
-* `tools/task45_sim_inertness.py` re-runs the **#39 baseline** knob combination on
+* `tools/play_model_sim_inertness.py` re-runs the **#39 baseline** knob combination on
   its 12 frames and compares every field with the stored sweep row:
 
 ```

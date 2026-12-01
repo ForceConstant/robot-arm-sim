@@ -9,11 +9,11 @@ compares every field against the stored sweep row, byte for byte in the numbers.
 If the play model ever leaked onto the sim path (a shared import, a default that
 loads the calibration), this would move: ``measure_grid`` is deterministic.
 
-    .venv/bin/python tools/task45_sim_inertness.py
+    .venv/bin/python tools/play_model_sim_inertness.py
 """
 from __future__ import annotations
 
-import json, math, sys
+import json, math, pathlib, sys, tempfile
 from pathlib import Path
 
 import cv2, mujoco, numpy as np
@@ -25,7 +25,9 @@ import stage4_grid_metrology_common as G      # noqa: E402
 
 BASELINE = {"lmin": 35.0, "ortho_tol": 0.05, "min_points": 6}
 STORED = ROOT / "reports" / "task39_knob_sweep.jsonl"
-OUT = ROOT / "reports" / "task45_sim_inertness.json"
+# Generated receipts go to tmp, never into the tracked tree (cleanup plan §5).
+OUT = (pathlib.Path(tempfile.gettempdir()) / "robot-arm-sim"
+       / "play_model_sim_inertness.json")
 
 
 def stored_baseline() -> dict:

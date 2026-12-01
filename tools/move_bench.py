@@ -5,11 +5,11 @@ Used as the A/B for any change to the move path: it reports wall time per move
 and the landing error, so a latency win that costs accuracy is visible in the
 same table as the win.
 
-    .venv/bin/python tools/task33_move_bench.py --reps 2
+    .venv/bin/python tools/move_bench.py --reps 2
 """
 from __future__ import annotations
 
-import argparse, json, statistics as st, time, urllib.request
+import argparse, json, pathlib, statistics as st, tempfile, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +48,9 @@ def one(joints: dict, label: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=2)
-    ap.add_argument("--out", default=str(ROOT / "reports" / "task33_move_bench.json"))
+    # Generated receipts go to tmp, never into the tracked tree (cleanup plan §5).
+    ap.add_argument("--out", default=str(
+        pathlib.Path(tempfile.gettempdir()) / "robot-arm-sim" / "move_bench.json"))
     args = ap.parse_args()
 
     rows = []
