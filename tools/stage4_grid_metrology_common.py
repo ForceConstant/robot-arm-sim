@@ -84,6 +84,30 @@ def _mid_dir(seg):
     return mid, (d / n if n > 1e-12 else np.array([1.0, 0.0]))
 
 
+def _ang_res_batch(mids, dirs, vp) -> np.ndarray:
+    """Vectorised :func:`_ang_res` over every segment for one candidate VP.
+
+    Same formula, same branches; the scalar version is kept because the reports
+    quote it, and `tests/test_ransac_vp_vectorised.py` asserts the two agree on
+    every frame used in the stage-3/4/5 sweeps.
+    """
+    mids = np.asarray(mids, float)
+    dirs = np.asarray(dirs, float)
+    if abs(vp[2]) > 1e-12:
+        p = vp[:2] / vp[2]
+        v = p[None, :] - mids
+    else:
+        d = vp[:2] / max(float(np.linalg.norm(vp[:2])), 1e-12)
+        v = np.broadcast_to(d * 1e7, mids.shape).copy()
+    nv = np.linalg.norm(v, axis=1)
+    num = np.abs(dirs[:, 0] * v[:, 1] - dirs[:, 1] * v[:, 0])
+    den = np.linalg.norm(dirs, axis=1) * nv
+    with np.errstate(divide="ignore", invalid="ignore"):
+        res = np.where(den > 1e-12, num / den, 1.0)
+    res[nv < 1e-9] = 1.0
+    return res
+
+
 def _ang_res(mid, dirv, vp) -> float:
     """|sin| of the angle between the segment direction and the line to the VP."""
     if abs(vp[2]) > 1e-12:
@@ -125,19 +149,16 @@ def ransac_vp(segs, tol_deg: float = 1.5, iters: int = 1200, seed: int = 0):
         vp = vp / nv
         if vp[2] < 0:
             vp = -vp
-        score = 0
-        for k in range(n):
-            if _ang_res(mids[k], dirs[k], vp) < tol:
-                score += 1
+        score = int(np.count_nonzero(_ang_res_batch(mids, dirs, vp) < tol))
         if score > best_score:
             best_score, best = score, vp
     if best is None:
         return None, []
-    inl = [k for k in range(n) if _ang_res(mids[k], dirs[k], best) < tol]
+    inl = np.flatnonzero(_ang_res_batch(mids, dirs, best) < tol).tolist()
     vp = _vp_from_lines([lines[k] for k in inl])
     if vp[2] < 0:
         vp = -vp
-    inl = [k for k in range(n) if _ang_res(mids[k], dirs[k], vp) < tol]
+    inl = np.flatnonzero(_ang_res_batch(mids, dirs, vp) < tol).tolist()
     return vp, inl
 
 
@@ -595,20 +616,33 @@ def camera_height_from_homography(H, K):
 def measure_grid(gray: np.ndarray, K=None, square_mm=SQUARE_MM,
                  lmin: float = 35.0, merge_tol: float = 6.0,
                  res_tol: float = 6.0, vp_tol_deg: float = 1.5,
-                 min_support: float = 0.0, min_points: int = 6):
+                 min_support: float = 0.0, min_points: int = 6,
+                 ortho_tol: float = 0.05, segs=None):
     """Full lattice measurement on one undistorted grayscale frame.
 
     Returns a dict with ``ok``, ``plane_distance_mm``, per-family lattice info,
     VP diagnostics, and everything the report's integrity table needs.
+
+    ``segs`` optionally supplies a precomputed ``(segments, lengths)`` pair from
+    :func:`detect_segments`, so a parameter sweep over one frame pays for LSD once
+    instead of once per combination.  Detection is LSD at full resolution followed
+    by a length filter, so filtering a low-``lmin`` detection here reproduces
+    ``detect_segments(gray, lmin=...)`` exactly.
     """
     K = camera_matrix(K)
     out = {"ok": False}
-    segs, lengths = detect_segments(gray, lmin=lmin)
+    if segs is None:
+        segs, lengths = detect_segments(gray, lmin=lmin)
+    else:
+        segs, lengths = segs
+        keep = np.asarray(lengths) >= lmin
+        segs, lengths = segs[keep], np.asarray(lengths)[keep]
     out["n_segments"] = int(len(segs))
     if len(segs) < 8:
         out["reason"] = f"too few long segments ({len(segs)})"
         return out
-    vp1, vp2, vpinfo = estimate_vps(segs, K, tol_deg=vp_tol_deg)
+    vp1, vp2, vpinfo = estimate_vps(segs, K, tol_deg=vp_tol_deg,
+                                    ortho_tol=ortho_tol)
     out["vp"] = vpinfo
     if vp1 is None:
         out["reason"] = vpinfo["status"]

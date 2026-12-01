@@ -1,0 +1,5522 @@
+[
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.05,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.121)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.05,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.121)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.05,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.121)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.15,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.15,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.15,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.197)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.35,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.35,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.35,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.515)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.567)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.6,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 0 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.6,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 0 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 35.0,
+  "ortho_tol": 0.6,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 0 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -11.14,
+    "rms": 0.228,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.29,
+    "rms": 0.258,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.1,
+    "rms": 0.34,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": 0.18,
+    "rms": 0.301,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.07,
+    "rms": 0.072,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": -0.0,
+    "rms": 0.308,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.05,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.05,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.05,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.15,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.15,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.15,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.304)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.35,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.35,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.35,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.569)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.6,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -1.09,
+    "rms": 0.852,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.6,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -1.09,
+    "rms": 0.852,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 25.0,
+  "ortho_tol": 0.6,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.751)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.938)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.943)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": -1.09,
+    "rms": 0.852,
+    "n": 22,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 68.23,
+    "rms": 0.587,
+    "n": 26,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": true,
+    "err": -0.08,
+    "rms": 0.099,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": 2.54,
+    "rms": 0.426,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.37,
+    "rms": 0.147,
+    "n": 8,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.09,
+    "rms": 0.073,
+    "n": 24,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.04,
+    "rms": 0.083,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.05,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.133)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.115)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.05,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.133)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.115)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.05,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.133)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.115)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.15,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.15,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.15,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.332)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.35,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.35,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.35,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.6,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<6)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.6,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "lattice too small: 4 intersections (<5)"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 18.0,
+  "ortho_tol": 0.6,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "homography only 4 inliers"
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": true,
+    "err": 1.94,
+    "rms": 0.246,
+    "n": 6,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.941)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": true,
+    "err": 183.29,
+    "rms": 1.105,
+    "n": 102,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": true,
+    "err": 138.47,
+    "rms": 0.701,
+    "n": 34,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.942)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.84,
+    "rms": 0.307,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -0.31,
+    "rms": 0.225,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.52,
+    "rms": 0.772,
+    "n": 25,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.1,
+    "rms": 0.798,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.05,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.139)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.05,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.139)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.05,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.139)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.15,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.15,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.15,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.35,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.35,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.35,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.497)"
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.587)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.6,
+  "min_points": 6,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": true,
+    "err": -86.06,
+    "rms": 1.345,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 3 mm (outside 10-400)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.6,
+  "min_points": 5,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": true,
+    "err": -86.06,
+    "rms": 1.345,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 3 mm (outside 10-400)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ },
+ {
+  "lmin": 12.0,
+  "ortho_tol": 0.6,
+  "min_points": 4,
+  "rows": [
+   {
+    "sq": "a8",
+    "h": 120.0,
+    "ok": true,
+    "err": 45.91,
+    "rms": 1.082,
+    "n": 12,
+    "reason": null
+   },
+   {
+    "sq": "a8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.737)"
+   },
+   {
+    "sq": "g8",
+    "h": 90.0,
+    "ok": true,
+    "err": -86.06,
+    "rms": 1.345,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "g8",
+    "h": 60.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.940)"
+   },
+   {
+    "sq": "g8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.939)"
+   },
+   {
+    "sq": "g8",
+    "h": 20.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 1523 mm (outside 10-400)"
+   },
+   {
+    "sq": "g8",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "implausible plane distance 3 mm (outside 10-400)"
+   },
+   {
+    "sq": "a8",
+    "h": 35.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.699)"
+   },
+   {
+    "sq": "h1",
+    "h": 12.0,
+    "ok": false,
+    "err": null,
+    "rms": null,
+    "n": null,
+    "reason": "non_orthogonal_pair (|cos|=0.651)"
+   },
+   {
+    "sq": "b2",
+    "h": 12.0,
+    "ok": true,
+    "err": -5.07,
+    "rms": 0.98,
+    "n": 9,
+    "reason": null
+   },
+   {
+    "sq": "e4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.24,
+    "rms": 0.558,
+    "n": 30,
+    "reason": null
+   },
+   {
+    "sq": "d4",
+    "h": 60.0,
+    "ok": true,
+    "err": 0.14,
+    "rms": 0.079,
+    "n": 24,
+    "reason": null
+   }
+  ]
+ }
+]

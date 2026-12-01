@@ -102,6 +102,21 @@ user; the roadmap is not authorization to implement all future phases at once.
   resets an interrupted world. Reset is an explicit scene reset.
 - Do not stop other GPU consumers or unrelated containers.
 
+## Simulation harness — read before writing a measurement loop (2026-12-01)
+
+Any tool that poses the scene, renders and scores over more than a handful of cases
+must use `tools/sim_harness.py` and follow `docs/SIM_HARNESS.md`. Short version:
+
+- **render once, measure many** — `FrameCache`; **never** re-chair the scene per cell
+- detection is 14 ms and deterministic: cache it (`measure_grid(..., segs=...)`)
+- the cost is `estimate_vps`, not the render (1456 ms vs 6.8 ms on a 95-segment frame)
+- `parallel_map` sizes to the **8 physical cores**, never 16, and never shares a GL context
+- `python -u`, one `.jsonl` line per unit, `timeout` longer than the work, resumable
+- prove equivalence: a speed-up that moves a number is a bug
+
+Reference result: a 576-cell sweep went from **1362 s to 22.7 s** with **576/576
+identical** outputs. If a new harness cannot show that, it is not ready.
+
 ## Checks / release
 
 - Runtime dependencies are pinned in `requirements.lock`; test-only dependencies
