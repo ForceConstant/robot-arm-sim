@@ -1,19 +1,9 @@
 {
   "controls": {
-    "auto_exposure": 1,
-    "backlight_compensation": 0,
-    "brightness": 128,
-    "contrast": 64,
-    "exposure_dynamic_framerate": 0,
-    "exposure_time_absolute": 1200,
-    "gain": 110,
-    "power_line_frequency": 2,
-    "saturation": 40,
-    "sharpness": 32,
-    "white_balance_automatic": 0,
-    "white_balance_temperature": 4000
+    "exposure_time_absolute": 700,
+    "gain": 64
   },
   "device": "/dev/v4l/by-id/usb-046d_0825_742F6450-video-index0",
-  "saved_at": "2026-11-20T13:46:37-0500",
+  "saved_at": "2026-11-21T12:33:59-0500",
   "schema": "camera-controls/1"
 }

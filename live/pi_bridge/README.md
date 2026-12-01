@@ -106,3 +106,44 @@ Both run anywhere; neither touches hardware.
 That is the demo default on purpose: a scan pose that overshoots is a collision,
 and the arm is slow enough to watch. Raising it toward the servos' real maximum
 is a separate qualification, tracked in `docs/ROADMAP.md`.
+
+## Deployment: what runs where, and how to tell if the repo still tells the truth
+
+The Pi (`robot1`, 192.168.1.167) is **not** a git checkout. These files are
+installed onto it by hand, so the repo is only useful if it is checked against the
+rig. This directory is that copy.
+
+| file | installs to |
+|---|---|
+| `app.py`, `protocol.py`, `camera_controls.json` | `~/so101-bridge/` |
+| `so101-bridge.service` | `/etc/systemd/system/so101-bridge.service` |
+| `so101-bridge.service.d/speed-cap.conf` | `/etc/systemd/system/so101-bridge.service.d/` |
+
+`~/so101-bridge/token.txt` is a **secret provisioned on the Pi alone** and is never
+committed. The unit points at it with `SO101_TOKEN_FILE`.
+
+### Drift check
+
+```bash
+.venv/bin/python tools/pi_bridge_check.py                    # from a host with Pi SSH
+.venv/bin/python tools/pi_bridge_check.py --root /path/copy  # against a repo copy
+```
+
+Compares the five files by SHA-256 and exits 3 on any difference. The agent host has
+the Pi key; **the BC-250 does not**, which is why `--root` exists.
+
+### Speed cap
+
+`protocol.py` reads `MAX_SPEED_SCALE` from `SO101_MAX_SPEED_SCALE` (default 0.3, the
+value every measurement on the rig was taken at). The drop-in raises the *ceiling* to
+1.0; the operating value is `speed_scale` in `live/live_config.json` on the BC-250 and
+is currently **0.6** (~21 deg/s transit). Ceiling and setting are deliberately
+separate: raising the ceiling changes nothing on its own.
+
+### Known stale file on the Pi
+
+`~/so101-bridge/so101-bridge.service` is an **older copy** of the unit and disagrees
+with what is installed: it sets `SO101_HANDOVER_DEG=10`, while the installed unit -
+and the code, which reads `SO101_CLICK_IN_DEG` - use the click-in radius. The repo
+tracks the installed unit, which is the truth. Anyone editing the home copy is editing
+something nothing reads.
