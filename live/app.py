@@ -2009,10 +2009,25 @@ class Live:
             if readout.get("aim_board_mm") is None:
                 raise BridgeError("aim_point: " + (readout.get("reason")
                                                    or "no usable board plane"))
-            if readout["plane"]["age_s"] > max_age:
+            # The board readout moved from "plane" to "board_frame" when the one
+            # board-pose authority landed (8d4e88b); the GET path was updated and
+            # this move path was not, so every aim_point move raised KeyError
+            # once that commit was deployed.  Accept either key so an older
+            # readout cannot take the service down.
+            frame_info = readout.get("board_frame") or readout.get("plane")
+            if frame_info is None:
+                raise BridgeError(
+                    "aim_point: the aim readout carries no board frame; "
+                    "cannot judge its age")
+            age_s = frame_info.get("age_s", frame_info.get("frame_age_s"))
+            if age_s is None:
+                raise BridgeError(
+                    "aim_point: the board frame readout names no age; cannot "
+                    "judge whether the marker solve is fresh")
+            if float(age_s) > max_age:
                 raise BridgeError(
                     "aim_point needs a fresh marker board solve: last one is "
-                    f"{readout['plane']['age_s']:.0f} s old (limit {max_age:.0f} s)")
+                    f"{float(age_s):.0f} s old (limit {max_age:.0f} s)")
             if first is None:
                 first = readout
             last = readout

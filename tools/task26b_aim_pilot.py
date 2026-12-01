@@ -306,8 +306,20 @@ def main() -> int:
     frames_api = HttpFrames(BRIDGE, token_file=str(TOKEN_FILE))
     cases = CASES
     if args.cases:
-        want = {c.strip() for c in args.cases.split(",") if c.strip()}
-        cases = [c for c in CASES if f"{c[0]}@{c[1]}" in want]
+        # Accept any square@height, not only the four #26 cases: #36 Part A drives
+        # a full ladder on a mid-board square, and inventing a second runner would
+        # duplicate this one's motion discipline and measurement plumbing.
+        want = [c.strip() for c in args.cases.split(",") if c.strip()]
+        known = {f"{c[0]}@{c[1]}": c for c in CASES}
+        cases = []
+        for w in want:
+            if w in known:
+                cases.append(known[w])
+                continue
+            if "@" not in w:
+                raise SystemExit(f"--cases wants square@height, got {w!r}")
+            sq, hh = w.split("@", 1)
+            cases.append((sq, float(hh), f"ladder case {w}"))
     print(f"board_in_use mm: {meter.board_spec}")
     print(f"cases: {[f'{s}@{h}' for s, h, _ in cases]}")
 
