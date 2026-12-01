@@ -153,3 +153,14 @@ Same 576-cell sweep, same output:
    coupled; half-porting a harness yields authoritative-looking numbers that are not.
 5. **Trusting a report's number without its grid.** Stage 5's PASS was flattered by
    a lens that saw the whole board when the real one could not.
+
+## Acceptance record
+
+| run | before | after | equivalence |
+|---|---|---|---|
+| #39 knob sweep, 576 cells | 1362.4 s | **22.66 s** (60.1x) | 576/576 identical |
+| #24 `stage5_recheck`, 317 rows + 6 closed-loop squares | 473 s | **102 s** (4.6x) | 317/317 identical, phase B 6/6 |
+
+The second needed no new code: vectorising `estimate_vps` was 98.6% of both jobs, so
+the descent recheck fell under its 2-minute acceptance on its own. Measure before
+assuming a job needs a parallel rewrite - it may just need the inner loop fixed.
