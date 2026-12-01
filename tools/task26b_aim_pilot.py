@@ -288,9 +288,14 @@ def move_xyz(x, y, z):
                 timeout=180.0)
 
 
+AIM_ITERATIONS = 6
+AIM_TOLERANCE = 1.5
+
+
 def aim_body(x, y, dry=False):
-    b = {"mode": "aim_point", "x_mm": x, "y_mm": y, "tolerance_mm": 1.5,
-         "iterations": 6, "max_step_mm": 45.0, "plane_max_age_s": 90.0,
+    b = {"mode": "aim_point", "x_mm": x, "y_mm": y, "tolerance_mm": AIM_TOLERANCE,
+         "iterations": AIM_ITERATIONS, "max_step_mm": 45.0,
+         "plane_max_age_s": 90.0,
          "roll_lock": True}
     if dry:
         b["dry_run"] = True
@@ -319,11 +324,18 @@ def main() -> int:
     ap.add_argument("--cases", default=None,
                     help="comma list like h8@15,a8@60 (default: the four)")
     ap.add_argument("--frames", type=int, default=NFRAMES)
+    ap.add_argument("--aim-iterations", type=int, default=6,
+                    help="aim loop iteration budget (default 6, the app's own)")
+    ap.add_argument("--aim-tolerance", type=float, default=1.5,
+                    help="aim loop stop tolerance in mm (default 1.5)")
     ap.add_argument("--report-only", action="store_true",
                     help="build the .md/.png/.gif from the written JSON")
     args = ap.parse_args()
     if args.report_only:
         return build_report()
+    global AIM_ITERATIONS, AIM_TOLERANCE
+    AIM_ITERATIONS = int(args.aim_iterations)
+    AIM_TOLERANCE = float(args.aim_tolerance)
 
     report_dir = REPORT_DIR
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -586,9 +598,14 @@ def main() -> int:
 
         # ---- capture the AIM pose + read the live aim readout once
         st = get_state()
-        entry["aim_readout"] = {k: st.get("aim_point", {}).get(k) for k in
-                                ("aim_board_mm", "aim_pixel", "offset_px", "square",
-                                 "ray_length_mm", "plane")}
+        # Keep the whole readout: the honesty gate needs frame, source and age on
+        # every pose, and the reduced form below silently dropped all three.
+        ap = st.get("aim_point", {}) or {}
+        entry["aim_readout"] = dict(ap)
+        entry["aim_readout_reduced"] = {k: ap.get(k) for k in
+                                        ("aim_board_mm", "aim_pixel", "offset_px",
+                                         "square", "ray_length_mm", "plane",
+                                         "board_frame", "ok", "reason")}
         jd = st.get("aim_point", {}).get("joints_deg")
         if jd:
             tip_b = meter.kin.to_board(
