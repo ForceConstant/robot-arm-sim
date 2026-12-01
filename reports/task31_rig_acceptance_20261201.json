@@ -1,0 +1,84 @@
+{
+ "leg": {
+  "mode": "rel",
+  "dx_mm": 0.0,
+  "dy_mm": 0.0,
+  "dz_mm": 5.0,
+  "tolerance_mm": 1.0,
+  "min_dz_frac": 0.75
+ },
+ "http": 409,
+ "resp": {
+  "detail": {
+   "error": "leg achieved 71% of the commanded dz (+3.56 of +5.00 mm), below min_dz_frac 0.75",
+   "achieved": {
+    "commanded_mm": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "achieved_mm": [
+     0.235,
+     1.045,
+     3.555
+    ],
+    "residual_mm": [
+     0.235,
+     1.045,
+     -1.445
+    ],
+    "error_mm": 1.8,
+    "tolerance_mm": 1.0,
+    "within_goal": false,
+    "frac_of_command": 0.711,
+    "before_mm": [
+     -32.745,
+     -33.676,
+     58.64
+    ],
+    "after_mm": [
+     -32.511,
+     -32.632,
+     62.195
+    ],
+    "min_dz_frac": 0.75,
+    "max_dz_frac": null,
+    "take_up": {
+     "deg": 3.5,
+     "applied": true,
+     "reason": "",
+     "moving": [
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex"
+     ],
+     "overshoot_deg": {
+      "shoulder_pan": -0.09,
+      "shoulder_lift": -58.97,
+      "elbow_flex": 67.12,
+      "wrist_flex": 45.6,
+      "wrist_roll": 22.24,
+      "gripper": 38.62
+     },
+     "overshoot_error_deg": 1.5,
+     "overshoot_commands": 19,
+     "final_commands": 15
+    }
+   }
+  }
+ },
+ "tip_before": [
+  -32.7,
+  -33.7,
+  58.6
+ ],
+ "tip_after": [
+  -32.5,
+  -32.6,
+  62.2
+ ],
+ "rose_mm": 3.6,
+ "roll_before": 22.24,
+ "roll_after": 22.24,
+ "verdict": "REFUSED 409"
+}
