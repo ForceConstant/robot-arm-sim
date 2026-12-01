@@ -1,0 +1,158 @@
+{
+  "schema": "review-film/1",
+  "encoder": "tools/review_film.py",
+  "created": "2026-12-01T01:11:09Z",
+  "title": "#35 aim continuity on the 2026-11-30 capture path",
+  "baseline_manifest": "reports/review_baseline/manifest.json",
+  "baseline_manifest_sha256": "0c3fe55c8fc2dffdbb310689b0eec6df79f8a4b344ad2c2e13fd12c4adc58b5c",
+  "baseline": {
+    "camera": "wrist_landscape",
+    "camera_source": "reference",
+    "fovy_deg": 35.6995,
+    "rotation": "none",
+    "resolution": [
+      640,
+      480
+    ],
+    "pose": {
+      "source": "measured",
+      "measured_from": "live/renders/pose_measured.json",
+      "joints_deg": {
+        "shoulder_pan": -0.09,
+        "shoulder_lift": -54.64,
+        "elbow_flex": 72.31,
+        "wrist_flex": 39.6,
+        "wrist_roll": 22.24,
+        "gripper": 38.62
+      },
+      "tip_mm": 62.9,
+      "scene": "full"
+    }
+  },
+  "delta": "pose",
+  "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference",
+  "identity": {
+    "reference_frame": "reports/review_baseline/e4_home.png",
+    "reference_sha256": "520cd27ed099fb0378d3bd0f8b38cb1f18171371cca2ca86d61350f7c54aa591",
+    "reference_present": true,
+    "reference_png_matches_manifest": true,
+    "rendered_sha256": "520cd27ed099fb0378d3bd0f8b38cb1f18171371cca2ca86d61350f7c54aa591",
+    "rendered_pixel_sha256": "b6603781aa662049715f0ae291d67eb21029bfee949970f3c3e921cf7cc25823",
+    "differing_pixels": 0,
+    "total_pixels": 307200,
+    "exact": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "square": "c3",
+      "tip_mm": 120.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 120 mm [1/12]",
+      "pixel_sha256": "669126840f461a296a83ff06ba49067129f8982210863410c80bd0b4ae5fbb88",
+      "png_sha256": "42fec80248e72f5f560e7ad60ee9c7bb8559f32d7744b64543b94ae943ef4abe"
+    },
+    {
+      "index": 1,
+      "square": "c3",
+      "tip_mm": 110.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 110 mm [2/12]",
+      "pixel_sha256": "77fe22e4235076f74448b97bc0141228c74b0e4afc4fda05004e1536515b0a67",
+      "png_sha256": "fe9ea1a41de994caeb5c9e7f775712b8987fad2d35f5295b7105457019c37336"
+    },
+    {
+      "index": 2,
+      "square": "c3",
+      "tip_mm": 100.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 100 mm [3/12]",
+      "pixel_sha256": "a9db2f8127f69e25ab1e4251517b134848359b91415c80aeaff48fc968c9ad3a",
+      "png_sha256": "85b286afed4a3bbfd0842ae7d14ad69de2e93fc931a264ee0dbf0e65d258f497"
+    },
+    {
+      "index": 3,
+      "square": "c3",
+      "tip_mm": 90.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 90 mm [4/12]",
+      "pixel_sha256": "0557e8081218a605a00bb9d36edffd1b2501cb2ea180e9d5dba471bd9035d45d",
+      "png_sha256": "7a24502bce24faf96ba7753fe7ee2e8810df94517e43e3b7636ce92f11b644ad"
+    },
+    {
+      "index": 4,
+      "square": "c3",
+      "tip_mm": 80.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 80 mm [5/12]",
+      "pixel_sha256": "e7c797ab07b5eda4b1a4129ef958ef775c4d297bc8e46d4c1f612931ae3a70c1",
+      "png_sha256": "8d286fedfd4b7718eeec6ad66f4b56ce5ecdc6a4a14d2f5ba36408305dc68cd8"
+    },
+    {
+      "index": 5,
+      "square": "c3",
+      "tip_mm": 70.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 70 mm [6/12]",
+      "pixel_sha256": "c4ea9be95ef504d93f49d0770d1d1cf30ceac3192f00133325e3942778c6b17f",
+      "png_sha256": "2f90efc2b9b73a77340d68102e1764f5c7e2e13cb7a465fa369aef1579f46005"
+    },
+    {
+      "index": 6,
+      "square": "c3",
+      "tip_mm": 60.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 60 mm [7/12]",
+      "pixel_sha256": "38a641b06a77c8e2183b838a6e3a0be7b5a3217e40a42727435d49a569d82ae7",
+      "png_sha256": "02031f1d04bd8a4995385b746e5c2d3eab3a587ecf0c65858e95cdcf02b2bd6c"
+    },
+    {
+      "index": 7,
+      "square": "c3",
+      "tip_mm": 50.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 50 mm [8/12]",
+      "pixel_sha256": "a1cd849b80f49b4c24059465c1da35a0b269947de7252d21e6f3cd518e411675",
+      "png_sha256": "1b200794a49f3b6d26726b5b635e5741f6d7935e2aace402675bc27785ad4649"
+    },
+    {
+      "index": 8,
+      "square": "c3",
+      "tip_mm": 40.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 40 mm [9/12]",
+      "pixel_sha256": "11ed76704249ddfdc17cff32a4ceb202094615f33721fe8f3e880290c375c0a0",
+      "png_sha256": "cdd21f60b0b281fcc7af48b6605ac80315272c3dbc311d9ba6bc74a0698d068f"
+    },
+    {
+      "index": 9,
+      "square": "c3",
+      "tip_mm": 30.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 30 mm [10/12]",
+      "pixel_sha256": "6e68c0c9e1bf46a9f50a14f794336e70aa357ef4c75f898bad96e07b8ed75e5e",
+      "png_sha256": "9beb75b7f00c3349591d9c36d3623458099d678ac6284721242d96139ef08746"
+    },
+    {
+      "index": 10,
+      "square": "c3",
+      "tip_mm": 20.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 20 mm [11/12]",
+      "pixel_sha256": "41a70ae3aae8eb43400d7373e31ff9d0caa564ce9e62aeeae5c622170e403b19",
+      "png_sha256": "1d12301c673770fde78cdafd866e4e608a0341dd06c58b4ca519955d76725917"
+    },
+    {
+      "index": 11,
+      "square": "c3",
+      "tip_mm": 10.0,
+      "caption": "delta: pose | pose varies across steps; anchor unchanged | diff 0 px vs reference | c3 tip 10 mm [12/12]",
+      "pixel_sha256": "bc03f535d8d514ec39a4f580cbb86d8b60637c104c6eeeb09d3544d4e4dc643c",
+      "png_sha256": "e0645a2a13487798be2db3246926ac82ebcefd692ff2d1fab34c4608c55e5339"
+    }
+  ],
+  "stills_only": false,
+  "film": {
+    "path": "reports/task35_rerun/c3_aim_continuity.gif",
+    "bytes": 953634,
+    "frames": 12,
+    "sha256": "36f8c75adf5895ee17069278185c486cf1ce039bf118a87c1e854bfdccaf620f",
+    "ffprobe": {
+      "codec_name": "gif",
+      "width": 640,
+      "height": 518,
+      "duration": "7.000000",
+      "nb_frames": "12"
+    }
+  },
+  "written": []
+}
