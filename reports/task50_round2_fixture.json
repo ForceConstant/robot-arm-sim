@@ -1,0 +1,38 @@
+{
+  "source": "wrist frame over e4 with the pawn, tool 55.2 mm above the board plane, BC-250 2026-12-03",
+  "note": "regression anchor: median of 10 independent fixes, not an external ground truth",
+  "prior_corners_px": [
+    [
+      214.2,
+      156.3
+    ],
+    [
+      126.3,
+      255.8
+    ],
+    [
+      221.0,
+      349.5
+    ],
+    [
+      297.3,
+      250.0
+    ]
+  ],
+  "expected_centre_px": [
+    183.62,
+    247.86
+  ],
+  "centre_ptp_px": [
+    2.44,
+    1.6
+  ],
+  "expected_side_px": [
+    130.4,
+    130.6,
+    130.4,
+    130.6
+  ],
+  "expected_mm_per_px": 0.2162,
+  "frames": 10
+}
