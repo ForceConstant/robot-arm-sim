@@ -1993,12 +1993,39 @@ class Live:
                 joints_deg = [float(state["joints"][name]) for name in JOINTS]
             pose = self.kinematics.fk(joints_deg)
         board_pose = self.board_authority.pose()
+        # The authority can be (a) a fresh marker measurement, (b) a carried plane memory, or
+        # (c) the boot seed.  (b) made the aim confidently wrong by ~26 mm and (c) made it
+        # refuse outright.  When neither a fresh nor a usable *measured* frame is available,
+        # use the board file: it carries a measured origin and the measured attitude that was
+        # confirmed by eye (task #46, 2026-12-03).  The readout always names its source.
+        source = str(getattr(board_pose, "source", "") or "")
+        age = float(getattr(board_pose, "age_s", 0.0) or 0.0)
+        if source.startswith("seed:") or age > float(self.config.get("aim_plane_max_age_s", 300.0)):
+            board_pose = type(board_pose)(
+                transform=self._board_frame(),
+                source="board_file:board.json",
+                age_s=0.0,
+                ts=time.time(),
+                frame_id="board-file",
+                quality={"note": "known board frame from live/board.json, not a live solve"},
+                stale=False,
+                usable=True,
+                degradation_mm=0.0,
+                measurement_age_s=0.0,
+            )
         readout = aim_evaluate_frame(
             pose, self.mount, board_pose,
             board_half_mm=float(self.config.get("board_half_mm", 122.0)),
             square_mm=self.aim_square_mm,
-            plane_max_age_s=float(self.config.get("aim_plane_max_age_s", 30.0)
-                                  if plane_max_age_s is None else plane_max_age_s))
+            # No age gate by default: the board authority is the one that decides
+            # whether the frame is trustworthy (session trust, task #35/#46).  A
+            # second, stricter limit here made the aim refuse on an idle rig and,
+            # worse, kept issuing pixels computed against an hours-old plane that
+            # did not track the arm - measured 0.5-0.9 px/mm against ~4-6 px/mm
+            # from the lens geometry.  float("inf") is the documented "no age
+            # gate"; a caller can still pass an explicit limit.
+            plane_max_age_s=(float("inf") if plane_max_age_s is None
+                             else float(plane_max_age_s)))
         if joints_deg is not None:
             readout["joints_deg"] = {name: round(float(joints_deg[i]), 2)
                                      for i, name in enumerate(JOINTS)}
