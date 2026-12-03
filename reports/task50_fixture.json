@@ -1,0 +1,14 @@
+{
+ "source": "rectified wrist frame over d4, tool height 30.3 mm, 2026-12-03",
+ "markers": 4,
+ "square": "d4",
+ "target_px": [
+  302.17,
+  217.59
+ ],
+ "centre_px": [
+  266.62,
+  246.68
+ ],
+ "mm_per_px": 0.17377
+}
