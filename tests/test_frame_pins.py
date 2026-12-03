@@ -38,6 +38,14 @@ BOARD_EXPECTED = {
     "y_mm": -37.72,
     "z_mm": 423.77,
     "yaw_deg": -165.50,
+    # Measured 2026-12-02 from marker solves at several poses (tilt 5.05 deg):
+    # the arm's base is not square to the table it shares with the board, so a
+    # yaw-only frame leaves every commanded attitude ~5 deg off the real board.
+    # Brian confirmed by eye that jaws perpendicular to this plane look square.
+    "normal": [0.0, 0.088, 0.996],
+    "normal_note": ("board +z in the arm base frame, measured from marker solves "
+                    "2026-12-02 (tilt 5.05 deg; arm base is not square to the table). "
+                    "Jaws perpendicular to this look square to the board by eye."),
 }
 MANIFEST_HASHES = {
     "board.json": "0317e47857ad58c93d22e9638ec5be69df3356295b6e47c9de35e052e18e1350",
