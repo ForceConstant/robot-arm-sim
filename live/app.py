@@ -1894,7 +1894,9 @@ class Live:
         t_solved = time.perf_counter()
         self._keep_in_check(target)
         settle = float(body.get("settle_deg", 0.7))
-        result = self._stream_with_take_up(target, start, tolerance=settle)
+        result = self._stream_with_take_up(
+            target, start, tolerance=settle,
+            take_up=bool(body.get("take_up", True)))
         result.update(requested=detail, pose=self.pose_now(),
                       play=play_model.receipt(_play_applied, PLAY_MODEL))
         # Task 27: grade the leg on FK-measured before/after, not on the solve.
@@ -2503,7 +2505,8 @@ class Live:
 
     def _stream_with_take_up(self, target: list[float], start: list[float],
                              tolerance: float = 0.7,
-                             trace: list | None = None) -> dict:
+                             trace: list | None = None,
+                             take_up: bool = True) -> dict:
         """``_stream_to`` with the take-up leg in front of the final approach.
 
         Used by every Cartesian/joint move (``_execute_target``) and by
@@ -2512,7 +2515,15 @@ class Live:
         fallback is recorded in ``take_up.reason`` rather than hidden.
         """
         t_plan0 = time.perf_counter()
-        plan = self._take_up_request(target, start)
+        if not take_up:
+            # A deliberate pure-axis move (a close-range descent) must not be
+            # preceded by a lateral take-up swing: measured `rel dz -5` went
+            # 7.3 mm sideways and 0.1 mm down.  The play compensation is still
+            # applied to the target itself; only this pre-load leg is skipped.
+            plan = {"deg": 0.0, "applied": False, "target": None, "moving": [],
+                    "reason": "disabled by the request (take_up: false)"}
+        else:
+            plan = self._take_up_request(target, start)
         t_plan = time.perf_counter() - t_plan0
         if not plan["applied"]:
             result = self._stream_to(target, start, tolerance=tolerance,
