@@ -431,14 +431,19 @@ class Live:
                 "y_mm": float(self.config.get("board_y_m", 0.0)) * 1000.0,
                 "z_mm": float(self.config.get("board_z_m", 0.0)) * 1000.0,
                 "yaw_deg": float(self.config.get("board_yaw_deg", 0.0))}
+        normal = None
         if self.board_path.exists():
             try:
-                spec.update({k: float(v) for k, v in json.loads(
-                    self.board_path.read_text()).items() if k in spec})
+                raw = json.loads(self.board_path.read_text())
+                spec.update({k: float(v) for k, v in raw.items() if k in spec})
+                candidate = raw.get("normal")
+                if candidate is not None and len(candidate) == 3:
+                    normal = [float(v) for v in candidate]
             except (OSError, ValueError, TypeError):
                 pass
         from kinematics import frame_at
-        return frame_at(spec["x_mm"], spec["y_mm"], spec["z_mm"], spec["yaw_deg"])
+        return frame_at(spec["x_mm"], spec["y_mm"], spec["z_mm"], spec["yaw_deg"],
+                        normal=normal)
 
     def board(self) -> dict:
         return self.kinematics.board_mm()
@@ -526,8 +531,14 @@ class Live:
         current = self.kinematics.board_mm()
         spec = {key: float(body.get(key, current[key]))
                 for key in ("x_mm", "y_mm", "z_mm", "yaw_deg")}
+        # Keep the measured attitude unless the caller supplies a new one;
+        # writing a 4-key spec used to erase it from the file.
+        normal = body.get("normal") or [
+            float(v) for v in self.kinematics.board[:3, 2]]
+        spec["normal"] = [round(float(v), 5) for v in normal]
         self.kinematics.set_board(spec["x_mm"], spec["y_mm"],
-                                  spec["z_mm"], spec["yaw_deg"])
+                                  spec["z_mm"], spec["yaw_deg"],
+                                  normal=spec["normal"])
         self.board_path.parent.mkdir(parents=True, exist_ok=True)
         self.board_path.write_text(json.dumps(spec, indent=2) + "\n")
         return self.board()
@@ -1961,8 +1972,12 @@ class Live:
             return
         T = pose.transform
         yaw = math.degrees(math.atan2(float(T[1, 0]), float(T[0, 0])))
+        # The attitude has to come through too: origin + yaw alone silently
+        # re-flattens the board on every marker solve, which is what left the
+        # jaws ~5 deg off the real board once the seed carried a measured normal.
         self.kinematics.set_board(float(T[0, 3]) * 1000.0, float(T[1, 3]) * 1000.0,
-                                  float(T[2, 3]) * 1000.0, yaw)
+                                  float(T[2, 3]) * 1000.0, yaw,
+                                  normal=[float(v) for v in T[:3, 2]])
 
     def aim_readout(self, pose=None, joints_deg=None, *,
                     plane_max_age_s: float | None = None) -> dict:

@@ -1,6 +1,12 @@
 {
-  "x_mm": -11.50,
+  "x_mm": -11.5,
   "y_mm": -37.72,
   "z_mm": 423.77,
-  "yaw_deg": -165.50
+  "yaw_deg": -165.5,
+  "normal": [
+    0.0,
+    0.088,
+    0.996
+  ],
+  "normal_note": "board +z in the arm base frame, measured from marker solves 2026-12-02 (tilt 5.05 deg; arm base is not square to the table). Jaws perpendicular to this look square to the board by eye."
 }

@@ -50,9 +50,28 @@ def transform(position, rotation) -> np.ndarray:
     return matrix
 
 
-def frame_at(x_mm: float, y_mm: float, z_mm: float, yaw_deg: float) -> np.ndarray:
+def frame_at(x_mm: float, y_mm: float, z_mm: float, yaw_deg: float,
+             normal=None) -> np.ndarray:
+    """Board frame from origin + yaw, optionally tilted onto a measured normal.
+
+    ``normal`` is the board's +z axis in the arm base frame, measured from the
+    markers.  Without it the frame is yaw-only and therefore claims a perfectly
+    level board, which was the whole of the seed's error: the arm's base is not
+    square to the table it shares with the board, so the real board sits ~5 deg
+    off arm-vertical (measured 2026-12-02; Brian confirmed by eye that jaws
+    perpendicular to the measured plane look square to the board).
+    """
+    if normal is None:
+        return transform([x_mm / 1000.0, y_mm / 1000.0, z_mm / 1000.0],
+                         Rotation.from_euler("z", yaw_deg, degrees=True).as_matrix())
+    z_axis = np.asarray(normal, dtype=float)
+    z_axis = z_axis / max(1e-9, np.linalg.norm(z_axis))
+    yaw_x = Rotation.from_euler("z", yaw_deg, degrees=True).as_matrix()[:, 0]
+    x_axis = yaw_x - float(yaw_x @ z_axis) * z_axis        # keep the yaw in the plane
+    x_axis = x_axis / max(1e-9, np.linalg.norm(x_axis))
+    y_axis = np.cross(z_axis, x_axis)
     return transform([x_mm / 1000.0, y_mm / 1000.0, z_mm / 1000.0],
-                     Rotation.from_euler("z", yaw_deg, degrees=True).as_matrix())
+                     np.column_stack([x_axis, y_axis, z_axis]))
 
 
 def square_xy(name: str) -> tuple[float, float]:
@@ -117,8 +136,9 @@ class ArmKinematics:
         self.board = np.asarray(board if board is not None else np.eye(4), dtype=float)
 
     # ------------------------------------------------------------ board frame
-    def set_board(self, x_mm: float, y_mm: float, z_mm: float, yaw_deg: float) -> None:
-        self.board = frame_at(x_mm, y_mm, z_mm, yaw_deg)
+    def set_board(self, x_mm: float, y_mm: float, z_mm: float, yaw_deg: float,
+                  normal=None) -> None:
+        self.board = frame_at(x_mm, y_mm, z_mm, yaw_deg, normal)
 
     def board_mm(self) -> dict:
         return {"x_mm": round(float(self.board[0, 3]) * 1000.0, 1),
