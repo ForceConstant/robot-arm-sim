@@ -384,7 +384,9 @@ class Live:
         self.yaw_measured_at: str | None = None
         self.frame_offset.offset_deg = float(
             self.wrist_cal().get("model_offset_deg", 0.0))
-        self.kinematics = ArmKinematics(self.calibration, {}, self._board_frame())
+        self.kinematics = ArmKinematics(
+            self.calibration, {}, self._board_frame(),
+            pan_offset_deg=float(self.config.get("pan_zero_offset_deg", 0.0)))
         # The aim ray: one mount, one plane estimate, shared by /state, the
         # overlay and the aim_point move mode.  The mount is the calibrated
         # camera-in-tool of the *installed* tool — the B5 reference mount in

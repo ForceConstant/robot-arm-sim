@@ -124,3 +124,21 @@ The first camera attempt gave +15.12 and looked like a 18 deg disagreement: the 
 `pan + wrist_roll + mount`, and the home pose carries roll 22.2 deg against 0.18 deg in the pose the
 operator judged. Holding roll fixed brought the two methods together, which is the useful lesson —
 a camera tilt null is a measurement of roll and pan *together*.
+
+### The offset is applied in the kinematics
+
+`pan_zero_offset_deg` in `live_config.json` (currently **-4.1**) is subtracted at the pan joint
+inside `ArmKinematics.fk`, so the model treats the arm as pointing along the board axis at servo pan
+-4.1 deg. `fk` is the single geometry choke point and IK solves through it, so pose readout and IK
+targets share one convention without conversions on the command path.
+
+Two things to keep in mind:
+
+* **`fk` works in radians.** The offset is in degrees and must be converted
+  (`math.radians(self.pan_offset_deg)`). Subtracting it raw applied ~235 deg of rotation and moved
+  the flange 298 mm - caught by a before/after comparison, which is why that check exists.
+* **This corrects the geometry, not the display.** `GET /pose` and the controls still report servo
+  angles, so "pan 0" in the UI is 4.1 deg left of square. Offsetting the reported value is a
+  separate change.
+
+Set `pan_zero_offset_deg: 0` to revert.

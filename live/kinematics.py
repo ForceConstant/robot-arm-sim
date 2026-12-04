@@ -128,12 +128,16 @@ def _orthonormal(z_axis: np.ndarray, x_hint: np.ndarray) -> np.ndarray:
 class ArmKinematics:
     """FK/IK over the calibrated SO-101 chain, plus board-frame conversions."""
 
-    def __init__(self, calibration, limits: dict | None = None, board=None) -> None:
+    def __init__(self, calibration, limits: dict | None = None, board=None,
+                 pan_offset_deg: float = 0.0) -> None:
         self.calibration = calibration
         self.camera_in_tool = np.asarray(calibration.camera_in_tool, dtype=float)
         self.limits = {name: (float(lo), float(hi))
                        for name, (lo, hi) in (limits or {}).items()}
         self.board = np.asarray(board if board is not None else np.eye(4), dtype=float)
+        # Servo pan at which the arm points square to the board. Applied in fk,
+        # so pose readout and IK targets share one convention.
+        self.pan_offset_deg = float(pan_offset_deg)
 
     # ------------------------------------------------------------ board frame
     def set_board(self, x_mm: float, y_mm: float, z_mm: float, yaw_deg: float,
@@ -168,6 +172,9 @@ class ArmKinematics:
                 continue
             index = int(link["joint_index"])
             angle = float(angles[index]) if index < angles.size else 0.0
+            if index == 0:
+                # angles are RADIANS here: convert the offset, never subtract degrees
+                angle -= math.radians(self.pan_offset_deg)
             anchor = np.asarray(link["anchor"], dtype=float)
             rotation = Rotation.from_rotvec(
                 np.asarray(link["axis"], dtype=float)
