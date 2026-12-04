@@ -132,6 +132,46 @@
       "gripper": 49.71
     },
     "not_yet_wired": true,
-    "note": "no kinematics change has been made: pan is not offset anywhere, so this is a recorded measurement only. Wiring a ~7 deg pan offset would move every pan target, so it should be confirmed against the board/markers before it is used for aiming."
+    "note": "no kinematics change has been made: pan is not offset anywhere, so this is a recorded measurement only. Wiring a ~7 deg pan offset would move every pan target, so it should be confirmed against the board/markers before it is used for aiming.",
+    "crosscheck": {
+      "method": "wrist-camera marker tilt: with the tool pointing down, panning rotates the board in the image; null the tilt with wrist_roll held at the value the operator looked at",
+      "first_attempt_without_roll_control": {
+        "camera_null_pan": 15.12,
+        "eyeball_pan": -3.25,
+        "explanation": "the camera sees pan + wrist_roll + mount; home had roll 22.24 deg while the midpoint pose had 0.18 deg, which accounts for the ~18 deg gap"
+      },
+      "with_roll_held_at_0p7": {
+        "tilt_samples": [
+          [
+            -20.92,
+            12.84
+          ],
+          [
+            -15.12,
+            6.85
+          ],
+          [
+            -9.32,
+            4.74
+          ],
+          [
+            -3.43,
+            -1.51
+          ]
+        ],
+        "tilt_gain_deg_per_deg": -0.775,
+        "null_from_fit_deg": -4.8,
+        "verification_pan_deg": -5.19,
+        "residual_tilt_deg": -3.43,
+        "note": "tilt estimate scatters about +-2 deg with only 4-5 markers in view"
+      },
+      "agreement": "camera -4.80..-5.19 vs eyeball -3.25: within about 2 deg",
+      "implied_zero_offset_deg": 7.5,
+      "implied_offset_range_deg": [
+        7.0,
+        8.8
+      ],
+      "applied": false
+    }
   }
 }

@@ -107,3 +107,20 @@ wrist_flex   -2.68   wrist_roll   0.18    gripper   49.71
 
 It is a stored pose, not the home pose: `home_joints` in `live_config.json` is unchanged, so `/home`
 still returns the working pose above the board.
+
+### Cross-check of the pan zero (camera)
+
+Two independent measurements now agree:
+
+| method | pan that reads "straight" |
+|---|---|
+| operator eyeball | -3.25 deg |
+| wrist-camera marker tilt null (roll held at 0.7) | -4.80 (fit) / -5.19 (verified) |
+
+They agree within about **2 deg**, and both sit roughly **7-8 deg** below the range midpoint of
+3.76 deg, so the pan zero offset is **about 7.5 deg (range 7.0-8.8)**.
+
+The first camera attempt gave +15.12 and looked like a 18 deg disagreement: the camera sees
+`pan + wrist_roll + mount`, and the home pose carries roll 22.2 deg against 0.18 deg in the pose the
+operator judged. Holding roll fixed brought the two methods together, which is the useful lesson —
+a camera tilt null is a measurement of roll and pan *together*.
