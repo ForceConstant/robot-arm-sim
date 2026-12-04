@@ -1,17 +1,78 @@
 {
   "schema": "robot-arm-hard-stops/1",
   "measured": "2026-12-04",
-  "method": "one joint at a time, 6 deg presses, keep-in bypassed for probes (Brian 2026-12-04), stall guard as the stop datum, 3 approaches per direction from 12 deg inside",
+  "method": "one joint at a time, 6 deg presses, keep-in bypassed for probes (Brian 2026-12-04), stall guard as the stop datum (two consecutive sub-0.2 deg presses with the command still advancing), approaches from 12 deg inside, tool raised clear first",
   "joints": {
     "elbow_flex": {
-      "minus": {"stops_deg": [-95.60, -95.43, -95.60], "mean_deg": -95.54, "spread_deg": 0.17,
-                "software_limit_deg": -96.68, "limit_error_deg": 1.14,
-                "note": "reachable in free air; tip rises 131 -> 168 mm on approach"},
-      "plus": {"stops_deg": [], "status": "not measurable from the home posture",
-               "reason": "elbow + lowers the tip (116 -> 21 mm) so the gripper meets the board before the joint meets its stop; needs a posture where + raises the tool"}
+      "minus": {
+        "stops_deg": [
+          -95.6,
+          -95.43,
+          -95.6
+        ],
+        "mean_deg": -95.54,
+        "spread_deg": 0.17,
+        "software_limit_deg": -96.68,
+        "limit_error_deg": 1.14,
+        "note": "reachable in free air; tip rises 131 -> 168 mm on approach"
+      },
+      "plus": {
+        "stops_deg": [],
+        "status": "not measurable from the home posture",
+        "reason": "elbow + lowers the tip (116 -> 21 mm) so the gripper meets the board before the joint meets its stop; needs a posture where + raises the tool"
+      }
+    },
+    "shoulder_pan": {
+      "plus": {
+        "stops_deg": [
+          87.74,
+          88.09
+        ],
+        "mean_deg": 87.91,
+        "spread_deg": 0.35,
+        "software_limit_deg": 121.38,
+        "limit_error_deg": 33.47,
+        "note": "physical stop is 33 deg INSIDE the software limit; presses held at 0.00 deg movement"
+      },
+      "minus": {
+        "stops_deg": [
+          -108.66,
+          -108.75
+        ],
+        "mean_deg": -108.7,
+        "spread_deg": 0.09,
+        "software_limit_deg": -108.99,
+        "limit_error_deg": 0.29
+      }
+    },
+    "shoulder_lift": {
+      "minus": {
+        "stops_deg": [
+          -107.12,
+          -107.12
+        ],
+        "mean_deg": -107.12,
+        "spread_deg": 0.0,
+        "software_limit_deg": -107.05,
+        "limit_error_deg": -0.07,
+        "note": "tip rises to 265 mm on approach; software limit agrees with metal to 0.07 deg"
+      },
+      "plus": {
+        "stops_deg": [],
+        "status": "not measurable while mounted",
+        "reason": "shoulder_lift + lowers the arm into the table before the joint reaches its stop"
+      }
     }
   },
-  "signs_learned": {"elbow_flex_plus": "lowers the tip", "shoulder_lift_plus": "lowers the tip",
-                    "elbow_flex_minus": "raises the tip"},
-  "still_to_measure": ["elbow_flex +", "shoulder_pan + / -", "shoulder_lift + / -", "wrist_flex"]
+  "signs_learned": {
+    "elbow_flex_plus": "lowers the tip",
+    "shoulder_lift_plus": "lowers the tip",
+    "elbow_flex_minus": "raises the tip"
+  },
+  "still_to_measure": [
+    "elbow_flex + (needs a posture where + raises the tool)",
+    "shoulder_lift + (blocked by the table while mounted)",
+    "wrist_flex + / -",
+    "wrist_roll (camera-calibrated, per Brian)"
+  ]
 }
