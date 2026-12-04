@@ -1,0 +1,17 @@
+{
+  "schema": "robot-arm-hard-stops/1",
+  "measured": "2026-12-04",
+  "method": "one joint at a time, 6 deg presses, keep-in bypassed for probes (Brian 2026-12-04), stall guard as the stop datum, 3 approaches per direction from 12 deg inside",
+  "joints": {
+    "elbow_flex": {
+      "minus": {"stops_deg": [-95.60, -95.43, -95.60], "mean_deg": -95.54, "spread_deg": 0.17,
+                "software_limit_deg": -96.68, "limit_error_deg": 1.14,
+                "note": "reachable in free air; tip rises 131 -> 168 mm on approach"},
+      "plus": {"stops_deg": [], "status": "not measurable from the home posture",
+               "reason": "elbow + lowers the tip (116 -> 21 mm) so the gripper meets the board before the joint meets its stop; needs a posture where + raises the tool"}
+    }
+  },
+  "signs_learned": {"elbow_flex_plus": "lowers the tip", "shoulder_lift_plus": "lowers the tip",
+                    "elbow_flex_minus": "raises the tip"},
+  "still_to_measure": ["elbow_flex +", "shoulder_pan + / -", "shoulder_lift + / -", "wrist_flex"]
+}

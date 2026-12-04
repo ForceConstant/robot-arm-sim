@@ -1551,7 +1551,14 @@ class Live:
                     raise BridgeError(
                         f"{joint} jog to {asked:.2f}° is outside its limits "
                         f"{limits[0]:.2f}..{limits[1]:.2f}°")
-            self._keep_in_check(target)
+            if probe:
+                # Approved by Brian 2026-12-04: a hard stop can sit outside the
+                # Cartesian keep-in box, so keep-in fires before the joint ever
+                # presses its stop.  A probe may cross it deliberately; the
+                # caller is responsible for keeping the tip clear of the board.
+                pass
+            else:
+                self._keep_in_check(target)
             if probe:
                 # Hard-stop measurement: falling short is the datum, so the
                 # bounded helper reports it instead of raising.
