@@ -1870,10 +1870,10 @@ class Live:
         # Applied to the joint target before the take-up is planned, so the
         # overshoot leg is planned from the compensated command.  Zero constants
         # (the simulator) leave the target untouched.
-        # ``compensate: false`` is the raw path the calibration script needs: it
-        # has to see the servo's own landing error, which a compensated move
-        # hides.  Nothing else should ask for it.
-        if body.get("compensate", True):
+        # Compensation is off by default (see PLAY_COMPENSATE): it was measured
+        # making a vertical descent shorter AND lateral.  ``compensate: true``
+        # opts back in for a single move when a compensated landing is wanted.
+        if body.get("compensate", PLAY_COMPENSATE):
             target, _play_applied = play_model.compensate(start, target, PLAY_MODEL)
         else:
             _play_applied = []
@@ -1889,7 +1889,7 @@ class Live:
                     "target_joints": dict(zip(JOINTS, [round(v, 2) for v in target])),
                     "max_joint_delta_deg": round(delta, 1),
                     "play": play_model.receipt(_play_applied, PLAY_MODEL,
-                                               bypassed=bool(body.get("compensate", True)) is False),
+                                               bypassed=bool(body.get("compensate", PLAY_COMPENSATE)) is False),
                     "take_up": self._take_up_receipt(plan)}
         t_solved = time.perf_counter()
         self._keep_in_check(target)
@@ -2885,6 +2885,11 @@ except Exception as _rig_exc:  # noqa: BLE001 - record, then refuse in __main__
     print(f"rig profile: {_rig_exc}", file=sys.stderr)
 
 PLAY_MODEL = play_model.load_constants()
+# Task 45 play compensation is OFF by default: measured 2026-12-04 against a
+# -5.00 mm descent it gave away 2.80 mm of the descent and added 3.95 mm of
+# lateral travel, while raw IK landed 1.33 mm off.  Ask for it per move with
+# ``compensate: true`` when a compensated landing is what you want.
+PLAY_COMPENSATE = False
 
 app = FastAPI(title="Robot arm live", version="0.1.0", docs_url=None, redoc_url=None)
 
