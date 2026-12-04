@@ -1477,7 +1477,45 @@ class Live:
             raise BridgeError("bridge must be REMOTE and armed")
         return state
 
-    def jog(self, joint: str, delta_deg: float) -> dict:
+    def _probe_to(self, joint: str, target: list[float], start: list[float],
+                  timeout_s: float = 3.0) -> dict:
+        """Drive one joint toward `target` and report where it ACTUALLY stopped.
+
+        Used by the #52 hard-stop calibration.  Three outcomes are all data:
+
+          * it reached the target (blocked False) - the stop is further out,
+          * the stall guard fired (blocked True)   - the joint pressed and stopped,
+          * the short deadline passed              - report the residual as moved.
+
+        The achieved position is re-read from the bridge afterwards rather than
+        inferred from the request, so a blocked joint reports the pose it is
+        really holding and not the one that was asked for.
+        """
+        t0 = time.perf_counter()
+        blocked = False
+        reason = ""
+        try:
+            self._stream_to(target, start, tolerance=0.3, deadline_s=timeout_s)
+        except StuckError as exc:
+            blocked = True
+            reason = str(exc)
+        state = self.bridge.state()
+        joints = state.get("joints") or {}
+        if len(joints) != 6:
+            raise BridgeError("bridge has no joint state")
+        index = JOINTS.index(joint)
+        achieved = float(joints[joint])
+        return {"joint": joint, "probe": True,
+                "start_deg": round(float(start[index]), 3),
+                "commanded_deg": round(float(target[index]), 3),
+                "achieved_deg": round(achieved, 3),
+                "moved_deg": round(achieved - float(start[index]), 3),
+                "blocked": blocked,
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+                "reason": reason[:220],
+                "joints_deg": {n: round(float(joints[n]), 2) for n in JOINTS}}
+
+    def jog(self, joint: str, delta_deg: float, probe: bool = False) -> dict:
         names = ("shoulder_pan", "shoulder_lift", "elbow_flex",
                  "wrist_flex", "wrist_roll", "gripper")
         if joint not in names:
@@ -1507,13 +1545,17 @@ class Live:
             # joint: the goal was clamped to the stop, nothing actuated, and only
             # the stall guard's message revealed why (measured 2026-11-24).
             limits = self.kinematics.limits.get(joint)
-            if limits:
+            if limits and not probe:
                 asked = target[names.index(joint)]
                 if asked < limits[0] - 0.5 or asked > limits[1] + 0.5:
                     raise BridgeError(
                         f"{joint} jog to {asked:.2f}° is outside its limits "
                         f"{limits[0]:.2f}..{limits[1]:.2f}°")
             self._keep_in_check(target)
+            if probe:
+                # Hard-stop measurement: falling short is the datum, so the
+                # bounded helper reports it instead of raising.
+                return self._probe_to(joint, target, start)
             result = self._stream_with_take_up(target, start)
             if note:
                 result["note"] = note
@@ -3362,7 +3404,8 @@ async def jog(request: Request):
     body = await request.json()
     try:
         return await run_in_threadpool(live.jog, str(body.get("joint", "")),
-                                       float(body.get("delta", 0.0)))
+                                       float(body.get("delta", 0.0)),
+                                       bool(body.get("probe", False)))
     except BridgeError as exc:
         raise HTTPException(409, str(exc)) from exc
     except ValueError as exc:
