@@ -84,3 +84,13 @@ the board — so it is not furniture. Either the elbow + mechanical stop really 
 case the commit limit of 94.75 is ~36° too permissive, the same class of error as `shoulder_pan +`),
 or something outside the collision model — a cable, or a link pair the proxies miss — is resisting.
 Not resolved; needs a visual check at the stalled pose.
+
+## Pan zero offset (measured -3.25 deg, 2026-12-04)
+
+The range midpoint of `shoulder_pan` is **3.76 deg**, but with the arm set to that midpoint Brian
+judged it clearly off to the right. Stepping pan in 1 deg presses, **-3.25 deg reads straight
+ahead**, an implied zero offset of about **7.01 deg**.
+
+This is recorded, not wired: nothing in the kinematics applies a pan offset, so the number is a
+measurement only. Applying it would shift every pan target by ~7 deg, so it should be confirmed
+against the marker-derived board frame before it is used for aiming.

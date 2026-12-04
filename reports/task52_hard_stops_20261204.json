@@ -116,5 +116,22 @@
       "wrist_roll": 0.14,
       "gripper": -0.38
     }
+  },
+  "pan_zero": {
+    "measured": "2026-12-04",
+    "method": "operator visual check (Brian) at the range-midpoint pose, stepping pan -1 deg until the arm read straight ahead",
+    "range_midpoint_deg": 3.76,
+    "visually_straight_at_deg": -3.25,
+    "implied_zero_offset_deg": 7.01,
+    "pose_at_confirmation": {
+      "shoulder_pan": -3.25,
+      "shoulder_lift": 3.82,
+      "elbow_flex": 2.15,
+      "wrist_flex": -2.68,
+      "wrist_roll": 0.18,
+      "gripper": 49.71
+    },
+    "not_yet_wired": true,
+    "note": "no kinematics change has been made: pan is not offset anywhere, so this is a recorded measurement only. Wiring a ~7 deg pan offset would move every pan target, so it should be confirmed against the board/markers before it is used for aiming."
   }
 }
