@@ -65,7 +65,13 @@
         "mean_deg": -108.7,
         "spread_deg": 0.09,
         "software_limit_deg": -108.99,
-        "limit_error_deg": 0.29
+        "limit_error_deg": 0.29,
+        "home_posture_check": {
+          "stops_deg": [
+            -108.75
+          ],
+          "note": "re-run from the home posture for Brian to watch: walked 88 deg with no fouling and stopped at -108.75, matching the -108.70 measured from the raised posture"
+        }
       }
     },
     "shoulder_lift": {
@@ -97,5 +103,18 @@
     "shoulder_lift + (table blocks it while mounted; sim caps ~90 deg)",
     "wrist_flex + / -",
     "wrist_roll (camera-calibrated, per Brian)"
-  ]
+  ],
+  "gravity_droop": {
+    "measured": "2026-12-04, midpoint test",
+    "finding": "with I=0 the servos settle short of the commanded angle by load/Kp; at the midpoint pose the droop was ~2.2 deg on shoulder_lift and ~2.1 deg on elbow_flex",
+    "workaround": "command past the target (gain ~1.9) when a specific measured angle matters",
+    "residual_after_over_command": {
+      "shoulder_pan": -0.24,
+      "shoulder_lift": 0.04,
+      "elbow_flex": 0.13,
+      "wrist_flex": 0.22,
+      "wrist_roll": 0.14,
+      "gripper": -0.38
+    }
+  }
 }
