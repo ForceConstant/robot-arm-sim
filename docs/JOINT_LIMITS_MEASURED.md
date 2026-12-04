@@ -42,3 +42,25 @@ Follow the `arm-hard-stop-calibration` skill: bounded probe presses (`probe: tru
 in the direction that lifts the tool, three approaches from 12° inside, stop datum = two
 consecutive sub-0.2° presses while the command keeps advancing. A press that stops moving *while*
 `tip_mm[2]` slides toward the board plane is furniture contact, not a stop — record it as no stop.
+
+## Sim posture search (before pressing, per Brian 2026-12-04)
+
+Checked in MuJoCo on the 6-DOF arm model against the table top (z = 430 mm), using each link's
+`xpos_z - rbound` as a conservative lower bound and a 10 mm margin. The `so101:base` geoms are
+excluded: the base clamps below the table top by design, so including it makes every pose fail.
+
+* **elbow_flex + : clear to +95°** from the home posture (lift −13, wrist 95, any roll). The tool
+  never comes within 10 mm of the table across the whole range.
+* **shoulder_lift + : reachable only to about +90°** (best case wrist −95, elbow −60); the software
+  limit is 108.64, so 90…108 is hidden behind the table while the arm is mounted.
+* Lowering the wrist toward 0 or raising the lift closes the window quickly: at wrist 0 / lift 20
+  the elbow only reaches 55–80°.
+
+### The elbow discrepancy this exposed
+
+Sim says elbow + is geometrically clear to +95, but on hardware the + press crawls and stalls at
+**about +58°** (`moved 3.96 → 2.20 → 0.96` with `blocked=true`) while the tip is still 50 mm above
+the board — so it is not furniture. Either the elbow + mechanical stop really is near +58 (in which
+case the commit limit of 94.75 is ~36° too permissive, the same class of error as `shoulder_pan +`),
+or something outside the collision model — a cable, or a link pair the proxies miss — is resisting.
+Not resolved; needs a visual check at the stalled pose.
