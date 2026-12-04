@@ -36,14 +36,26 @@
     "shoulder_pan": {
       "plus": {
         "stops_deg": [
-          87.74,
-          88.09
+          116.92,
+          117.01,
+          116.92
         ],
-        "mean_deg": 87.91,
-        "spread_deg": 0.35,
+        "mean_deg": 116.95,
+        "spread_deg": 0.09,
         "software_limit_deg": 121.38,
-        "limit_error_deg": 33.47,
-        "note": "physical stop is 33 deg INSIDE the software limit; presses held at 0.00 deg movement"
+        "limit_error_deg": 4.43,
+        "note": "requires the JAW POINTED UP (wrist_flex -94.5). With the tool hanging down the pan + press crawls and stops near 88 deg because the jaw fouls the LEADER arm - that reading is a self-collision, not metal.",
+        "posture": {
+          "elbow_flex_deg": -60.0,
+          "wrist_flex_deg": -94.5
+        },
+        "superseded": {
+          "stops_deg": [
+            87.74,
+            88.09
+          ],
+          "why": "jaw fouling the leader arm; measured without raising the tool"
+        }
       },
       "minus": {
         "stops_deg": [

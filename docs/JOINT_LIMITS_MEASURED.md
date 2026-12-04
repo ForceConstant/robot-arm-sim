@@ -5,7 +5,7 @@ Raw numbers and per-approach detail: `reports/task52_hard_stops_20261204.json`.
 
 | joint | direction | measured stop | spread | software limit | error |
 |---|---|---|---|---|---|
-| `shoulder_pan` | **+** | **87.91°** | 0.35° | 121.38° | **+33.47° too permissive** |
+| `shoulder_pan` | **+** | **116.97°** | 0.09° | 121.38° | 4.43° |
 | `shoulder_pan` | − | −108.70° | 0.09° | −108.99° | 0.29° |
 | `shoulder_lift` | − | −107.12° | 0.00° | −107.05° | −0.07° (agrees) |
 | `elbow_flex` | − | −95.54° | 0.17° | −96.68° | 1.14° |
@@ -14,18 +14,27 @@ Raw numbers and per-approach detail: `reports/task52_hard_stops_20261204.json`.
 | `wrist_flex` | both | not measured | — | −104.59…98.79° | — |
 | `wrist_roll` | both | camera-calibrated instead | — | ±90° | — |
 
-## The one that matters: `shoulder_pan` +
+## The one that mattered, and the two false stops
 
-The arm physically stops at **87.91°** but the software allows **121.38°**. Every command in that
-33° window drives the servo into a blocked position: the encoders hold still while the model
-believes the joint travelled. A move that lands with pan in that window ends with the model and
-the metal disagreeing by up to 33°, in the horizontal plane, silently.
+`shoulder_pan +` is the only stop that is meaningfully inside its limit: **116.97° measured,
+121.38° allowed**, so ~4.4° of travel can be commanded that the metal will refuse. Every other
+measured stop agrees with its limit to within ~1°.
 
-That is a candidate explanation for the long-standing "the sim says it moved 0.5 mm, the arm went
-5 mm the other way" reports, and unlike the play and take-up mechanisms it is not small.
+Two readings had to be thrown away first, and both looked exactly like a hard stop:
 
-The other three measured stops agree with their software limits to within about 1°, which is why
-the error looked like noise rather than a systematic fault.
+* **`shoulder_pan +` at 87.91°** - measured with the tool hanging down, the jaw fouls the **leader
+  arm**. Presses crawl (5.63 -> 2.82 -> 0.97 -> 0.00 deg) with the tip steady. Pointing the jaw up
+  (`wrist_flex -94.5`) frees it and pan then travels to 116.97.
+* **`elbow_flex +` at 58°** - the jaw meets the arm. Swinging `wrist_flex` to its opposite extreme
+  lets the elbow reach 94.61, within 0.14° of its limit.
+
+The lesson generalises: **a stall is not a stop until the neighbouring joints are posed so the tool
+is clear**, and the tell is that a stall from self-collision does not move the tip while a genuine
+stop usually arrives after the joint has slowed.
+
+The planner clamps `shoulder_pan +` to **116.5°** via `joint_limit_overrides` in `live_config.json`.
+The bridge's own limits are left untouched (they come from the lelab calibration and would overwrite
+a file edit), and an override can only ever narrow what the bridge reports.
 
 ## Not yet measured, and why
 

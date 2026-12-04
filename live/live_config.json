@@ -34,5 +34,11 @@
   "move_stall_ticks": 20,
   "move_transit_speed_deg_s": 21.0,
   "target_overlay": true,
-  "overlay_piece": false
+  "overlay_piece": false,
+  "joint_limit_overrides": {
+    "shoulder_pan": [
+      null,
+      116.5
+    ]
+  }
 }

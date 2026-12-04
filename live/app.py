@@ -1143,8 +1143,8 @@ class Live:
             raise BridgeError("bridge has no joint state")
         limits = state.get("limits") or {}
         if limits:
-            self.kinematics.limits = {n: (float(v[0]), float(v[1]))
-                                      for n, v in limits.items()}
+            self.kinematics.limits = self._clamp_limits(
+                {n: (float(v[0]), float(v[1])) for n, v in limits.items()})
         values = [float(joints[name]) for name in JOINTS]
         tip = (self.kinematics.fk(values) @ self.jaw_frame())[:3, 3]
         tip_mm = [round(float(v), 1) for v in self.kinematics.to_board(tip) * 1000.0]
@@ -1709,14 +1709,35 @@ class Live:
             total += max(0.0, lo - value) + max(0.0, value - hi)
         return total
 
+    def _limit_overrides(self) -> dict:
+        """Operator ceilings from live_config, in degrees; None means "leave alone"."""
+        raw = self.config.get("joint_limit_overrides") or {}
+        out = {}
+        for name, pair in raw.items():
+            lo, hi = (list(pair) + [None, None])[:2]
+            out[name] = (None if lo is None else float(lo),
+                         None if hi is None else float(hi))
+        return out
+
+    def _clamp_limits(self, limits: dict) -> dict:
+        """Narrow reported limits by the config overrides. Never widens them."""
+        out = dict(limits)
+        for name, (lo, hi) in self._limit_overrides().items():
+            if name not in out:
+                continue
+            cur_lo, cur_hi = out[name]
+            out[name] = (cur_lo if lo is None else max(cur_lo, lo),
+                         cur_hi if hi is None else min(cur_hi, hi))
+        return out
+
     def _refresh_limits(self, state: dict) -> None:
         limits = state.get("limits") or {}
         if limits:
-            self.kinematics.limits = {name: (float(v[0]), float(v[1]))
-                                      for name, v in limits.items()}
+            self.kinematics.limits = self._clamp_limits(
+                {name: (float(v[0]), float(v[1])) for name, v in limits.items()})
             # Keep the mink model on the same measured ranges as the chain, so
             # a flag-on move plans inside the servo's actual travel.
-            self.solver.sync_limits(limits)
+            self.solver.sync_limits(self.kinematics.limits)
 
     def move(self, body: dict) -> dict:
         """One motion request: ``xyz``, ``look_at`` or ``joint``.
