@@ -9,7 +9,7 @@ Raw numbers and per-approach detail: `reports/task52_hard_stops_20261204.json`.
 | `shoulder_pan` | − | −108.70° | 0.09° | −108.99° | 0.29° |
 | `shoulder_lift` | − | −107.12° | 0.00° | −107.05° | −0.07° (agrees) |
 | `elbow_flex` | − | −95.54° | 0.17° | −96.68° | 1.14° |
-| `elbow_flex` | + | not measured | — | 94.75° | — |
+| `elbow_flex` | + | **94.61°** | 0.09° | 94.75° | 0.14° |
 | `shoulder_lift` | + | not measured | — | 108.64° | — |
 | `wrist_flex` | both | not measured | — | −104.59…98.79° | — |
 | `wrist_roll` | both | camera-calibrated instead | — | ±90° | — |
@@ -56,7 +56,18 @@ excluded: the base clamps below the table top by design, so including it makes e
 * Lowering the wrist toward 0 or raising the lift closes the window quickly: at wrist 0 / lift 20
   the elbow only reaches 55–80°.
 
-### The elbow discrepancy this exposed
+### The elbow "+58 stop" was the jaw hitting the arm
+
+Pressing elbow + from the home posture stalls at ~58 deg with `blocked=true` and the tip still
+50 mm up. That is **not** a stop and **not** furniture: the jaw is meeting the arm. Swinging the next
+joint, `wrist_flex`, to its opposite extreme (-94) frees it, and the elbow then walks straight
+through 58 to a genuine stop at **94.61 deg over three approaches (spread 0.09)** - within 0.14 deg
+of the committed limit.
+
+So the posture rule for elbow + is: wrist_flex at the opposite extreme first. With the wrist left at
+home (+95) the self-collision reproduces every time.
+
+### The earlier elbow discrepancy note
 
 Sim says elbow + is geometrically clear to +95, but on hardware the + press crawls and stalls at
 **about +58°** (`moved 3.96 → 2.20 → 0.96` with `blocked=true`) while the tip is still 50 mm above

@@ -17,9 +17,20 @@
         "note": "reachable in free air; tip rises 131 -> 168 mm on approach"
       },
       "plus": {
-        "stops_deg": [],
-        "status": "not measurable from the home posture",
-        "reason": "elbow + lowers the tip (116 -> 21 mm) so the gripper meets the board before the joint meets its stop; needs a posture where + raises the tool"
+        "stops_deg": [
+          94.64,
+          94.55,
+          94.64
+        ],
+        "mean_deg": 94.61,
+        "spread_deg": 0.09,
+        "software_limit_deg": 94.75,
+        "limit_error_deg": 0.14,
+        "note": "reachable ONLY with wrist_flex swung to its opposite extreme (-94). At the home wrist (+95) the jaw meets the arm around +58 and the stall guard reports a stop that is a self-collision, not metal.",
+        "posture": {
+          "wrist_flex_deg": -94.4,
+          "elbow_start_deg": -60.0
+        }
       }
     },
     "shoulder_pan": {
@@ -67,11 +78,11 @@
   "signs_learned": {
     "elbow_flex_plus": "lowers the tip",
     "shoulder_lift_plus": "lowers the tip",
-    "elbow_flex_minus": "raises the tip"
+    "elbow_flex_minus": "raises the tip",
+    "self_collision": "jaw vs arm mimics a hard stop; swing the next joint to its opposite extreme first"
   },
   "still_to_measure": [
-    "elbow_flex + (needs a posture where + raises the tool)",
-    "shoulder_lift + (blocked by the table while mounted)",
+    "shoulder_lift + (table blocks it while mounted; sim caps ~90 deg)",
     "wrist_flex + / -",
     "wrist_roll (camera-calibrated, per Brian)"
   ]
