@@ -1430,5 +1430,13 @@
     "wrist_flex": -44.09,
     "wrist_roll": -9.85,
     "gripper": 1.53
+  },
+  "midpoint": {
+    "shoulder_pan": -3.25,
+    "shoulder_lift": 3.82,
+    "elbow_flex": 2.15,
+    "wrist_flex": -2.68,
+    "wrist_roll": 0.18,
+    "gripper": 49.71
   }
 }

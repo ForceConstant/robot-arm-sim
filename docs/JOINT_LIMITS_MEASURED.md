@@ -94,3 +94,16 @@ ahead**, an implied zero offset of about **7.01 deg**.
 This is recorded, not wired: nothing in the kinematics applies a pan offset, so the number is a
 measurement only. Applying it would shift every pan target by ~7 deg, so it should be confirmed
 against the marker-derived board frame before it is used for aiming.
+
+## Saved pose: `midpoint`
+
+The range-midpoint pose, with pan trimmed to where Brian judged the arm straight ahead, is stored in
+`live/poses.json` as **`midpoint`** and is runnable from the controls (`POST /pose/run {"name":"midpoint"}`):
+
+```
+shoulder_pan -3.25   shoulder_lift 3.82   elbow_flex 2.15
+wrist_flex   -2.68   wrist_roll   0.18    gripper   49.71
+```
+
+It is a stored pose, not the home pose: `home_joints` in `live_config.json` is unchanged, so `/home`
+still returns the working pose above the board.
