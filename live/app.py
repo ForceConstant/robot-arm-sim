@@ -292,6 +292,19 @@ class _FramedFrames:
         return getattr(self.inner, name)
 
 
+# Motion defaults live above the class because they are used as default
+# arguments, which Python evaluates at class-definition time.
+# Task 45 play compensation is OFF by default: measured 2026-12-04 against a
+# -5.00 mm descent it gave away 2.80 mm of the descent and added 3.95 mm of
+# lateral travel, while raw IK landed 1.33 mm off.  Ask for it per move with
+# ``compensate: true`` when a compensated landing is what you want.
+PLAY_COMPENSATE = False
+# The take-up leg is OFF by default as well: the same measured descents gave a
+# -5.72 mm landing with it off and -9.77 mm with it on (a 96% overshoot) plus
+# 5.0 mm of lateral travel.  Ask for it with ``take_up: true`` when a pre-load
+# swing is genuinely wanted, e.g. a long horizontal move against backlash.
+TAKE_UP_DEFAULT = False
+
 class Live:
     """Shared state: bridge handles, latest annotations, scan progress."""
 
@@ -1884,7 +1897,11 @@ class Live:
             # before the arm swings through anything.  The take-up is planned
             # too, so a dry run answers "what would this move actually do"
             # including the overshoot leg and any reason it was refused.
-            plan = self._take_up_request(target, start)
+            if bool(body.get("take_up", TAKE_UP_DEFAULT)):
+                plan = self._take_up_request(target, start)
+            else:
+                plan = {"deg": 0.0, "applied": False, "target": None, "moving": [],
+                        "reason": "off (default is off; pass take_up: true to pre-load)"}
             return {"dry_run": True, "requested": detail,
                     "target_joints": dict(zip(JOINTS, [round(v, 2) for v in target])),
                     "max_joint_delta_deg": round(delta, 1),
@@ -1896,7 +1913,7 @@ class Live:
         settle = float(body.get("settle_deg", 0.7))
         result = self._stream_with_take_up(
             target, start, tolerance=settle,
-            take_up=bool(body.get("take_up", True)))
+            take_up=bool(body.get("take_up", TAKE_UP_DEFAULT)))
         result.update(requested=detail, pose=self.pose_now(),
                       play=play_model.receipt(_play_applied, PLAY_MODEL))
         # Task 27: grade the leg on FK-measured before/after, not on the solve.
@@ -2506,7 +2523,7 @@ class Live:
     def _stream_with_take_up(self, target: list[float], start: list[float],
                              tolerance: float = 0.7,
                              trace: list | None = None,
-                             take_up: bool = True) -> dict:
+                             take_up: bool = TAKE_UP_DEFAULT) -> dict:
         """``_stream_to`` with the take-up leg in front of the final approach.
 
         Used by every Cartesian/joint move (``_execute_target``) and by
@@ -2521,7 +2538,7 @@ class Live:
             # 7.3 mm sideways and 0.1 mm down.  The play compensation is still
             # applied to the target itself; only this pre-load leg is skipped.
             plan = {"deg": 0.0, "applied": False, "target": None, "moving": [],
-                    "reason": "disabled by the request (take_up: false)"}
+                    "reason": "off (default is off; pass take_up: true to pre-load)"}
         else:
             plan = self._take_up_request(target, start)
         t_plan = time.perf_counter() - t_plan0
@@ -2885,11 +2902,6 @@ except Exception as _rig_exc:  # noqa: BLE001 - record, then refuse in __main__
     print(f"rig profile: {_rig_exc}", file=sys.stderr)
 
 PLAY_MODEL = play_model.load_constants()
-# Task 45 play compensation is OFF by default: measured 2026-12-04 against a
-# -5.00 mm descent it gave away 2.80 mm of the descent and added 3.95 mm of
-# lateral travel, while raw IK landed 1.33 mm off.  Ask for it per move with
-# ``compensate: true`` when a compensated landing is what you want.
-PLAY_COMPENSATE = False
 
 app = FastAPI(title="Robot arm live", version="0.1.0", docs_url=None, redoc_url=None)
 
