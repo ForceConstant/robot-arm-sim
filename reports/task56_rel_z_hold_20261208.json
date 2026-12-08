@@ -2986,5 +2986,7 @@
     "settle_helper": true,
     "tests": true
   },
-  "promoted_at": "2026-12-08T12:22:46"
+  "promoted_at": "2026-12-08T12:22:46",
+  "commit": "10534ef74caa5a123262f376e22900feb490ffae",
+  "report": "reports/task56_rel_z_hold_20261208.md"
 }

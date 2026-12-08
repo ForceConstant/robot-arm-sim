@@ -6,6 +6,8 @@
 **Measured console frame during the runs:** origin (−5.4, −34.9, 444.9) mm,
 yaw −171.2° · **Ladder:** board 28 mm, tip 110.45 mm below the flange
 **Raw data:** `reports/task56_rel_z_hold_20261208.json`
+**Code commit:** `10534ef74caa5a123262f376e22900feb490ffae` (this report and its
+JSON are the follow-up commit)
 
 ---
 
