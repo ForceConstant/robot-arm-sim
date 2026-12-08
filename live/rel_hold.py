@@ -56,9 +56,16 @@ Z_HOLD_TOL_MM = 0.6
 SOLVE_TOL_MM = 0.5
 #: How many corrective legs one request may add.
 Z_HOLD_ATTEMPTS = 4
-#: A joint trim must over-ask by this much or the servo ignores it: the
-#: measured residual after a 3 mm lateral leg is ~0.5 deg and the deadband is
-#: the same size, so a push equal to the residual does nothing (measured).
+#: An overshoot that crosses the target and lands inside this band is a good
+#: place to stop: pushing back across the posture's deadband flips the arm
+#: between two stable heights (measured 2026-12-08: -0.8 mm -> +2.9 mm on the
+#: next push).  It matches the per-leg z acceptance.
+TRIM_STOP_MM = 1.0
+#: A TIP-RISING shoulder trim must over-ask by this much or the servo ignores
+#: it: the measured residual after a 3 mm lateral leg is ~0.5 deg and the
+#: deadband is the same size, so a push equal to the residual does nothing
+#: (measured).  The tip-falling direction gets no lead - gravity makes it
+#: exact, and a lead there overshoots and flips the posture.
 TRIM_LEAD_DEG = 0.5
 #: The tip-space equivalent, for a caller reading the numbers: at 40 mm an
 #: upward tip move is swallowed until the command passes ~3.5 mm (+5 asked ->
@@ -123,26 +130,83 @@ def solve_z_hold(solve_at, tip_z_of, goal, seed, *, want_z_mm: float,
     return solved, trail
 
 
-def trim_target_deg(target_deg: float, measured_deg: float, *,
-                    lead_deg: float = TRIM_LEAD_DEG,
-                    limit: tuple[float, float] | None = None) -> tuple[float, float]:
-    """The joint command that moves the servo off its residual.
+def trim_command_deg(target_deg: float, measured_deg: float, *,
+                     lead_deg: float = TRIM_LEAD_DEG) -> tuple[float, float]:
+    """The UNCLAMPED over-ask for one joint: ``(command, residual)``.
 
-    Returns ``(command, residual)``.  The command is the target pushed past it
-    by the residual *plus* ``lead_deg`` in the residual's direction, so the
-    servo actually starts; a command equal to the target sits inside the
-    deadband and moves nothing (measured: 0.5 deg residual, 0.5 deg push, no
-    motion).  ``limit`` clamps the command and reports whether it bit.
+    The command is the target pushed past it by the residual *plus*
+    ``lead_deg`` in the residual's direction, so the servo actually starts; a
+    command equal to the target sits inside the deadband and moves nothing
+    (measured: 0.5 deg residual, 0.5 deg push, no motion).
     """
     residual = float(target_deg) - float(measured_deg)
-    push = residual + (float(lead_deg) if residual > 0 else
-                       -float(lead_deg) if residual < 0 else 0.0)
-    command = float(target_deg) + push
+    # The deadband is gravity's and one-sided.  On this shoulder, DECREASING
+    # the lift angle raises the tip, and that rising tip move is the one the
+    # servo swallows until the command passes the band; increasing the lift
+    # lowers the tip and gravity makes that exact.  So the lead is added only
+    # in the negative (tip-rising) direction.  A lead on the tip-falling side
+    # overshoots by the lead and flips a bistable posture (measured
+    # 2026-12-08: a +0.4 deg fall with +0.5 lead dropped the tip 3.7 mm and
+    # the next trim walked straight back).
+    push = residual + (-float(lead_deg) if residual < 0 else 0.0)
+    return float(target_deg) + push, residual
+
+
+def trim_step(target_deg: float, measured_deg: float, *,
+              lead_deg: float = TRIM_LEAD_DEG,
+              limit: tuple[float, float] | None = None
+              ) -> tuple[float, float, bool]:
+    """One joint trim: ``(command, residual, clamped)``.
+
+    ``clamped`` says a joint limit clipped the over-ask.  It is measured by
+    comparing the returned command with the UNCLAMPED command, which includes
+    the lead.  Comparing with ``target + residual`` instead (task #56,
+    reopened) marks every led push as clamped and stops the multi-attempt trim
+    after one try.
+    """
+    unclamped, residual = trim_command_deg(
+        target_deg, measured_deg, lead_deg=lead_deg)
+    command = unclamped
     if limit is not None:
         lo, hi = float(limit[0]) + 0.2, float(limit[1]) - 0.2
-        clamped = min(max(command, lo), hi)
-        return clamped, residual
+        command = min(max(command, lo), hi)
+    return command, residual, abs(command - unclamped) > 1e-6
+
+
+def trim_target_deg(target_deg: float, measured_deg: float, *,
+                    lead_deg: float = TRIM_LEAD_DEG,
+                    limit: tuple[float, float] | None = None
+                    ) -> tuple[float, float]:
+    """Backwards-compatible ``(command, residual)`` wrapper over ``trim_step``."""
+    command, residual, _clamped = trim_step(
+        target_deg, measured_deg, lead_deg=lead_deg, limit=limit)
     return command, residual
+
+
+def trim_loop(targets, measured_deg: dict, limits: dict, *,
+              lead_joint: str = "shoulder_lift",
+              lead_deg: float = TRIM_LEAD_DEG):
+    """One bounded trim pass: ``(pushed_deg, blocked, moved)``.
+
+    ``targets`` is a sequence of ``(name, target_deg)``; ``limits`` maps a
+    joint name to its ``(lo, hi)``.  Only ``lead_joint`` (the gravity-loaded
+    shoulder) gets the deadband lead.  ``blocked`` means a limit clipped an
+    over-ask, so the caller must stop trimming; ``moved`` means at least one
+    push is worth a leg (>= 0.05 deg), so a settled read is a no-op.
+    """
+    pairs = [(str(name), float(value)) for name, value in targets]
+    pushed: list[float] = []
+    blocked = False
+    for name, target in pairs:
+        lo, hi = limits.get(name, (-180.0, 180.0))
+        lead = float(lead_deg) if name == lead_joint else 0.0
+        command, _residual, clamped = trim_step(
+            target, measured_deg[name], lead_deg=lead, limit=(lo, hi))
+        pushed.append(command)
+        blocked = blocked or clamped
+    moved = any(abs(pushed[i] - pairs[i][1]) >= 0.05
+                for i in range(len(pairs)))
+    return pushed, blocked, moved
 
 
 def z_hold_report(*, want_z_mm: float, start_z_mm: float,

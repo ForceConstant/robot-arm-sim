@@ -143,12 +143,16 @@ def test_solve_z_hold_returns_the_miss_instead_of_clamping():
 
 # ---------------------------------------------------- joint trim (the actuator)
 def test_trim_target_over_asks_only_in_the_residual_direction():
+    # residual -0.5: decreasing lift RAISES the tip, the swallowed direction,
+    # so this branch gets the lead.  (task #56 re-test, 2026-12-08)
     command, residual = rel_hold.trim_target_deg(10.0, 10.5, lead_deg=0.5)
     assert residual == pytest.approx(-0.5)
-    assert command == pytest.approx(9.0)          # target - residual - lead
+    assert command == pytest.approx(9.0)          # target + residual - lead
+    # residual +0.6: increasing lift LOWERS the tip; gravity makes it exact,
+    # so no lead.  A lead here overshot and flipped the posture.
     command, residual = rel_hold.trim_target_deg(10.0, 9.4, lead_deg=0.5)
     assert residual == pytest.approx(0.6)
-    assert command == pytest.approx(11.1)         # target + residual + lead
+    assert command == pytest.approx(10.6)         # target + residual, no lead
     # a joint already on target gets no lead at all
     assert rel_hold.trim_target_deg(10.0, 10.0)[0] == pytest.approx(10.0)
     # the lead is clamped inside the physical limit
@@ -255,6 +259,62 @@ def test_rel_solve_holds_the_tip_height(posture):
     assert solved["position_error_mm"] <= 0.5
     assert abs(delta_board[2]) <= 0.15          # was -1.6 mm at the high pose
     assert delta_board[0] == pytest.approx(3.0, abs=0.4)
+
+
+# ----------------------- trim short-circuit (task #56 reopened, 2026-12-08)
+def test_trim_step_with_lead_is_not_a_limit_block():
+    """A led push is not a clamp: the reopened bug called this blocked."""
+    target, measured = 0.8, 1.5          # residual -0.7, the tip-rising branch
+    command, residual, clamped = rel_hold.trim_step(
+        target, measured, lead_deg=0.5)
+    assert residual == pytest.approx(-0.7)
+    # the over-ask includes the lead; the old compare was against target+resid
+    assert command == pytest.approx(target + residual - 0.5)
+    assert abs(command - (target + residual)) > 1e-9   # what the old code saw
+    assert clamped is False
+
+
+def test_trim_step_reports_a_real_limit_clamp():
+    command, residual, clamped = rel_hold.trim_step(
+        98.0, 97.0, lead_deg=0.5, limit=(-104.59, 98.79))
+    assert residual == pytest.approx(1.0)
+    assert command <= 98.59 + 1e-9
+    assert clamped is True
+
+
+def test_trim_loop_recovers_a_residual_that_needs_two_trims():
+    """A residual the actuator only partly closes must get a second leg.
+
+    The reopened bug set ``limit_blocked`` on the first led push, so the app
+    broke out after one attempt.  Here a simple actuator closes 30% of the
+    error each leg (a deadband means a small push moves nothing); a 2 deg
+    residual needs two legs, and both must be predicted unblocked.
+    """
+    target = 10.0
+    measured = {"shoulder_lift": 8.0}     # residual +2.0, too big for one leg
+    limits = {"shoulder_lift": (-104.59, 98.79)}
+    band, gain = 0.2, 0.3
+
+    def servo(command, value):
+        error = command - value
+        if abs(error) <= band:
+            return value
+        return value + gain * error
+
+    legs = []
+    for _ in range(4):
+        pushed, blocked, moved = rel_hold.trim_loop(
+            [("shoulder_lift", target)], measured, limits)
+        assert blocked is False          # the reopened bug said True here
+        if not moved:
+            break
+        measured["shoulder_lift"] = servo(
+            pushed[0], measured["shoulder_lift"])
+        legs.append(measured["shoulder_lift"])
+        if abs(target - measured["shoulder_lift"]) <= 0.6:
+            break
+    assert len(legs) == 2
+    assert abs(target - measured["shoulder_lift"]) <= 0.6
 
 
 # ------------------------------------------------------------ app wiring

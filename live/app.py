@@ -2076,6 +2076,7 @@ class Live:
         allowed_attempts = int(body.get("z_hold_attempts",
                                         rel_hold.Z_HOLD_ATTEMPTS))
         if bool(body.get("z_hold", True)) and lateral:
+            stalls = 0
             for attempt in range(max(0, allowed_attempts)):
                 # Task 56: never measure a moving arm.  The stream's own settle
                 # is joint-based; this is the second confirmation, and it is
@@ -2092,30 +2093,60 @@ class Live:
                     trail.append(entry)
                     achieved_joints = dict(measured)
                     break
+                previous = trail[-1] if trail else None
+                if (previous is not None
+                        and error[2] * previous["error_mm"][2] < 0
+                        and abs(error[2]) <= rel_hold.TRIM_STOP_MM):
+                    # The last push crossed the target and the overshoot is
+                    # already inside the per-leg gate.  Pushing back flips
+                    # this posture's deadband between two heights (measured
+                    # 2026-12-08: -0.8 -> +2.9 mm), so stop on the overshoot
+                    # rather than hunting.
+                    entry["trim_stop"] = "reversed_within_gate"
+                    trail.append(entry)
+                    achieved_joints = dict(measured)
+                    break
+                if previous is not None and all(
+                        abs(point[i] - previous["measured_mm"][i]) < 0.02
+                        for i in range(3)):
+                    stalled = True
+                else:
+                    stalled = False
+                if stalled and error[2] > 0:
+                    stalls += 1
+                elif not stalled:
+                    stalls = 0
+                # The lead is only for a tip that must RISE: on this shoulder
+                # that is a negative lift push, the direction the servo
+                # swallows.  A falling tip move is gravity-exact and gets no
+                # lead.  If a push produced no motion the band is wider than
+                # the last attempt, so escalate the lead (bounded).
+                lift_lead = 0.0
+                if error[2] > 0.0:
+                    lift_lead = min(2.0,
+                                    rel_hold.TRIM_LEAD_DEG * (1 + stalls))
                 # Push the joint target past itself by the residual.  The
                 # servo stops a few tenths of a degree short of a command, so
                 # a command that stops at the target stops short of it; the
                 # extra lead is what crosses the band.  Bounded to the limits.
+                # The deadband is gravity's: only the loaded joint gets the
+                # extra lead.  Leading every joint overshot the lateral step
+                # (measured +4.7 mm on a +3 mm ask) because pan and wrist have
+                # no such band to cross.  Task 56 reopened: the clamp flag must
+                # compare against the lead-inclusive command, not
+                # ``target + residual``, or every led push looks blocked and
+                # the loop stops after one attempt.
+                pushed5, blocked, moved = rel_hold.trim_loop(
+                    [(name, float(target[index]))
+                     for index, name in enumerate(JOINTS[:5])],
+                    measured, self.kinematics.limits,
+                    lead_joint="shoulder_lift", lead_deg=lift_lead)
                 pushed = list(target)
-                blocked = False
-                for index, name in enumerate(JOINTS[:5]):
-                    lo, hi = self.kinematics.limits.get(name, (-180.0, 180.0))
-                    # The deadband is gravity's: only the loaded joint gets the
-                    # extra lead.  Leading every joint overshot the lateral
-                    # step (measured +4.7 mm on a +3 mm ask) because pan and
-                    # wrist have no such band to cross.
-                    lead = (rel_hold.TRIM_LEAD_DEG
-                            if name == "shoulder_lift" else 0.0)
-                    value, residual = rel_hold.trim_target_deg(
-                        float(target[index]), measured[name], lead_deg=lead,
-                        limit=(lo, hi))
-                    if abs(value - (float(target[index]) + residual)) > 1e-9:
-                        blocked = True
-                    pushed[index] = value
+                pushed[:5] = pushed5
                 entry["pushed_residual_deg"] = [round(pushed[i] - target[i], 3)
                                                 for i in range(5)]
                 entry["limit_blocked"] = blocked
-                if max(abs(pushed[i] - target[i]) for i in range(5)) < 0.05:
+                if not moved:
                     trail.append(entry)
                     break
                 trim_body = {"mode": "joint", "_z_hold_trim": True,
