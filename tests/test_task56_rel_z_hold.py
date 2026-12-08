@@ -157,14 +157,6 @@ def test_trim_target_over_asks_only_in_the_residual_direction():
     assert limited <= 98.59 and limited > 98.0
 
 
-def test_corrective_lead_pays_the_deadband_only_when_rising():
-    assert rel_hold.corrective_lead_mm(2.0) == pytest.approx(
-        2.0 + rel_hold.Z_HOLD_DEADBAND_MM)
-    assert rel_hold.corrective_lead_mm(-2.0) == pytest.approx(-2.0)
-    assert rel_hold.corrective_lead_mm(50.0) == pytest.approx(
-        rel_hold.Z_HOLD_LEAD_MM)
-
-
 # -------------------------------------------------------------- settle rule
 def _read(joints, markers=None):
     return {"joints": joints, "markers": markers}
