@@ -1,0 +1,208 @@
+{
+  "square": "c3",
+  "camera": "wrist_landscape",
+  "fovy_deg": 35.6995,
+  "board": {
+    "origin_mm": [
+      -11.5,
+      -37.7
+    ],
+    "yaw_deg": -165.5
+  },
+  "steps": [
+    {
+      "tip_mm": 120,
+      "in_square": true,
+      "aim_px": [
+        142.70170411066707,
+        241.47328431098222
+      ],
+      "centre_px": [
+        175.73127757684068,
+        251.4194176322865
+      ],
+      "aim_to_centre_px": 34.49,
+      "aim_to_centre_mm": 9.82,
+      "ik_error_mm": 0.153,
+      "tilt_deg": 4.706
+    },
+    {
+      "tip_mm": 110,
+      "in_square": true,
+      "aim_px": [
+        153.73629634062124,
+        241.53918267910487
+      ],
+      "centre_px": [
+        160.1380948282104,
+        243.51661587245422
+      ],
+      "aim_to_centre_px": 6.7,
+      "aim_to_centre_mm": 1.84,
+      "ik_error_mm": 0.332,
+      "tilt_deg": 1.124
+    },
+    {
+      "tip_mm": 100,
+      "in_square": true,
+      "aim_px": [
+        165.3537675114846,
+        241.60856198881717
+      ],
+      "centre_px": [
+        164.16779783239994,
+        241.23708985942002
+      ],
+      "aim_to_centre_px": 1.24,
+      "aim_to_centre_mm": 0.33,
+      "ik_error_mm": 0.343,
+      "tilt_deg": 0.007
+    },
+    {
+      "tip_mm": 90,
+      "in_square": true,
+      "aim_px": [
+        178.10793086092198,
+        241.6847296018999
+      ],
+      "centre_px": [
+        176.73038353097047,
+        241.24953586449774
+      ],
+      "aim_to_centre_px": 1.44,
+      "aim_to_centre_mm": 0.37,
+      "ik_error_mm": 0.379,
+      "tilt_deg": 0.007
+    },
+    {
+      "tip_mm": 80,
+      "in_square": true,
+      "aim_px": [
+        192.0992234226885,
+        241.7682853263465
+      ],
+      "centre_px": [
+        190.71120381730128,
+        241.32559606026376
+      ],
+      "aim_to_centre_px": 1.46,
+      "aim_to_centre_mm": 0.36,
+      "ik_error_mm": 0.365,
+      "tilt_deg": 0.006
+    },
+    {
+      "tip_mm": 70,
+      "in_square": true,
+      "aim_px": [
+        207.5616732669171,
+        241.8606267731964
+      ],
+      "centre_px": [
+        206.13958200449082,
+        241.4022324120347
+      ],
+      "aim_to_centre_px": 1.49,
+      "aim_to_centre_mm": 0.35,
+      "ik_error_mm": 0.359,
+      "tilt_deg": 0.006
+    },
+    {
+      "tip_mm": 60,
+      "in_square": true,
+      "aim_px": [
+        224.7375160558788,
+        241.9632005690681
+      ],
+      "centre_px": [
+        223.27291592927364,
+        241.4854405766765
+      ],
+      "aim_to_centre_px": 1.54,
+      "aim_to_centre_mm": 0.35,
+      "ik_error_mm": 0.355,
+      "tilt_deg": 0.006
+    },
+    {
+      "tip_mm": 50,
+      "in_square": true,
+      "aim_px": [
+        243.92727432649448,
+        242.0778014286512
+      ],
+      "centre_px": [
+        242.41354076942662,
+        241.57730287747808
+      ],
+      "aim_to_centre_px": 1.59,
+      "aim_to_centre_mm": 0.34,
+      "ik_error_mm": 0.352,
+      "tilt_deg": 0.005
+    },
+    {
+      "tip_mm": 40,
+      "in_square": true,
+      "aim_px": [
+        265.50683056589685,
+        242.20667411477788
+      ],
+      "centre_px": [
+        263.93881184181123,
+        241.68017610768007
+      ],
+      "aim_to_centre_px": 1.65,
+      "aim_to_centre_mm": 0.34,
+      "ik_error_mm": 0.349,
+      "tilt_deg": 0.005
+    },
+    {
+      "tip_mm": 30,
+      "in_square": true,
+      "aim_px": [
+        289.95222536442583,
+        242.35266153250626
+      ],
+      "centre_px": [
+        288.3256491441016,
+        241.79671638953755
+      ],
+      "aim_to_centre_px": 1.72,
+      "aim_to_centre_mm": 0.34,
+      "ik_error_mm": 0.346,
+      "tilt_deg": 0.005
+    },
+    {
+      "tip_mm": 20,
+      "in_square": true,
+      "aim_px": [
+        317.8750403168495,
+        242.51941603511113
+      ],
+      "centre_px": [
+        316.18590634043437,
+        241.9300193970074
+      ],
+      "aim_to_centre_px": 1.79,
+      "aim_to_centre_mm": 0.33,
+      "ik_error_mm": 0.341,
+      "tilt_deg": 0.005
+    },
+    {
+      "tip_mm": 10,
+      "in_square": true,
+      "aim_px": [
+        350.07395628064114,
+        242.7117073289906
+      ],
+      "centre_px": [
+        348.31791439107127,
+        242.08381511134206
+      ],
+      "aim_to_centre_px": 1.86,
+      "aim_to_centre_mm": 0.33,
+      "ik_error_mm": 0.336,
+      "tilt_deg": 0.004
+    }
+  ],
+  "in_square": "12/12",
+  "median_aim_to_centre_px": 1.62
+}

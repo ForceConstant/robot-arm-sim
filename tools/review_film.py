@@ -375,15 +375,25 @@ class ReviewRenderer:
         return self._scenes[kind]
 
     # -- pose + frame ---------------------------------------------------
-    def pose(self, square: str, tip_mm: float, *, kind: str = "reference") -> dict:
-        """Put the tool tip over `square` at `tip_mm` above the board surface."""
+    def pose(self, square: str, tip_mm: float, *, kind: str = "reference",
+             seed_qpos=None) -> dict:
+        """Put the tool tip over `square` at `tip_mm` above the board surface.
+
+        `seed_qpos`, when given, is the six-arm-joint qpos (radians) the solve
+        starts from instead of the home pose.  Task #38: solving every waypoint
+        of a height sweep from home lets the local QP land in a different joint
+        basin halfway down; a caller walking a descent passes the previous
+        solution here and the branch stays continuous.  Default behaviour is
+        unchanged.
+        """
         import mujoco
 
         env = self.scene(kind)
         x, y = env.board.square_center(square)
         target = np.array([x, y, env.board.top + tip_mm / 1000.0], dtype=float)
         home = _home_pose_sim(env)
-        env.data.qpos[env._joint_qpos] = home
+        start = home if seed_qpos is None else np.asarray(seed_qpos, dtype=float)
+        env.data.qpos[env._joint_qpos] = start
         mujoco.mj_forward(env.model, env.data)
         solved = env.ik.solve(env.data, target)
         joints = home.copy()
@@ -403,6 +413,7 @@ class ReviewRenderer:
             "ik_error_mm": error,
             "tilt_deg": round(float(np.degrees(solved.tilt)), 3),
             "joints": [round(float(v), 6) for v in joints],
+            "qpos": [round(float(v), 9) for v in joints],
         }
 
     def frame(self, square: str, tip_mm: float, *, kind: str = "reference",

@@ -126,6 +126,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--square", default="c3")
     ap.add_argument("--out", default="reports/task35_rerun")
+    ap.add_argument("--warm-start", action="store_true",
+                    help="seed each step from the previous solution instead of "
+                         "the home pose (task #38: keeps the IK branch continuous)")
     args = ap.parse_args()
     out = ROOT / args.out
     (out / "wrist").mkdir(parents=True, exist_ok=True)
@@ -138,8 +141,12 @@ def main() -> int:
     print(f"board {np.round(env.board.origin,4)} yaw {math.degrees(env.board.yaw):.2f}  square {args.square}")
 
     rows = []
+    prev_qpos = None
     for tip_mm in HEIGHTS:
-        info = r.pose(args.square, float(tip_mm))
+        info = r.pose(args.square, float(tip_mm),
+                      seed_qpos=prev_qpos if args.warm_start else None)
+        if args.warm_start:
+            prev_qpos = np.asarray(info["qpos"], dtype=float)
         quad = square_quad(env, args.square)
         quad_px = np.array([project(env, cid, K, p) for p in quad])
         centre_w = env.board.square_center(args.square)
