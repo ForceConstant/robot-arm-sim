@@ -41,14 +41,13 @@ Two comments on the thresholds, stated up front:
 ## 1. Verdict
 
 **A. Absolute accuracy is good at every reachable square and standoff.**
-760 of 760 frames locked (10/10 in every cell: 38 pose/profile cells x 10 still
-+ 10 arrival frames), median
-error **0.71 mm**, p90 **1.37 mm**, p99 1.54 mm. Exactly **one** frame of 760
+760 of 760 frames locked (10/10 in every cell; 38 pose/profile cells x 20
+frames), median error **0.71 mm**, p90 **1.37 mm**, p99 1.54 mm. Exactly **one** frame of 760
 exceeded the 2 mm gate (2.37 mm, a6 at 20 mm under `measured-rig`, one bad
 settle draw of ten). **No confident-wrong frame.**
 
-The error is a bias, not noise: per pose the ten frames agree to hundredths of
-a millimetre, and the bias is **0.4–1.5 mm in board terms** (0.8–7.9 px),
+The error is a bias, not noise: the ten frames of a `still` burst are
+identical, and the bias is **0.4–1.5 mm in board terms** (0.8–7.9 px),
 always in image **−x**, growing as the standoff falls and on dark squares. That
 pattern is the signature of the three-parameter *similarity* fit mapping a
 projected 28 mm prior onto the printed **margin** quad, which is not similar to
@@ -76,7 +75,7 @@ execute it — the loop stops rather than oscillating.
 
 **Nothing here is an IRL prediction.** The largest caveat is that the sim's
 printed texture places the bright margin differently from the real board
-(§5.2), which is why the sim's mm/px is off by ±15 % where the real fixture was
+(§6.2), which is why the sim's mm/px is off by ±15 % where the real fixture was
 off by 0.7 %. The centre is unaffected; the millimetre readout is.
 
 ---
@@ -124,7 +123,7 @@ the camera, the board pose and the scene are the committed ones) and then:
    arm **cannot reach the far rank at grasp height** — at g7/h8 it drives the
    tip to −5…−13 mm *below the board plane* and misses by 43–55 mm. Those
    measurements were discarded as bench mis-specifications, and are kept in the
-   JSON for the record (§5.1). That is why the square list above stops at rank
+   JSON for the record (§6.1). That is why the square list above stops at rank
    6 and why the queen is at g2 rather than h8.
 
 Detection cost: **147 ms median, 152 ms p90** per call in this venv (7 Hz),
@@ -168,7 +167,7 @@ height, i.e. the jaws straddle it. That is the grasp pose, not an invalid one.)
 |---|---|
 | lock ≥ 8/10 | **pass** — 10/10 in every cell, 760/760 frames |
 | centre ≤ 2.0 mm | **pass** on the median everywhere; **1 frame of 760** over the gate (2.37 mm) |
-| stability ≤ 2 px | **pass for `still` (0.00 px, trivially)**; **fails for `arrival` under `measured-rig`** (32–47 px, §4) |
+| stability ≤ 2 px | **pass for `still` (0.00 px, trivially)**; **fails for `arrival` under `measured-rig`** (32–47 px, §6.6) |
 | confident-wrong | **none** — 0 frames with confidence ≥ 0.5 and error > 4 mm |
 | loop ≤ 2 mm | **pass** (§5) |
 
@@ -191,7 +190,7 @@ the gate even when a residual is 7.6 px.
 The **scale** error, by contrast, is systematic and parity-dependent — light
 cells +11…+20 %, dark cells −5…−11 % — because `mm_per_px = 28 mm / mean gap`
 assumes the detected bands bound the 28 mm cell, and in this print they do not
-(§5.2).
+(§6.2).
 
 ---
 
@@ -213,7 +212,8 @@ ways: by projection, and through the detector on the rendered frames.
 
 **Verdict: a frame/axis convention error in the round-2 analysis.** In the
 simulator the two Jacobians are the same matrix negated, to 0.15–0.37 px/mm on
-entries of 5–6 px/mm (2.5–6 %), at every pose and under both profiles. A camera
+entries of 5–6 px/mm (2.5–6 %), at every pose — and under `measured-rig` too,
+except where the play corrupts the probe itself (d4/30, called out below). A camera
 translation of +d is a world translation of −d; that is an identity, not a
 property of this rig. So:
 
@@ -311,7 +311,7 @@ concentric, and their projected diagonal intersections coincide.
 (one scale, one translation) to a projected 28 mm prior against a projected
 24 mm (or 31 mm) feature is not a similarity under perspective, so the fit
 absorbs the mismatch into a shift. Measured: 0.8–7.9 px, always image −x,
-0.2–1.5 mm in board terms, worst at 20 mm and on dark cells (the bigger size
+0.4–1.5 mm in board terms, worst at 20 mm and on dark cells (the bigger size
 mismatch), best at 40 mm on light cells. This is the entire error budget: the
 ten frames of a `still` burst are byte-identical (0.00 px). Because the sign is constant in
 *image* space while the board yaw varies by 180° across the board, the cause is
@@ -401,9 +401,9 @@ MUJOCO_GL=egl .venv/bin/python tools/task50_sim_round3.py
 ```
 
 **Code commit:** `59f39e0` (full `59f39e04fa1cc2a47de9448529770ac3f8178a98`) —
-the bench and tests. This report, its JSON and the three annotated frames are a
-follow-up commit, per the task-53 convention of recording the code hash in the
-report.
+the bench and tests, plus one test-fixture line in `2398da3` after the first
+full run. This report, its JSON and the three annotated frames are a follow-up
+commit, per the task-53 convention of recording the code hash in the report.
 
 **Arm motion this session: none.** No bridge call, no `/move`, no gripper, no
 `robot-live.service` restart, no `live_config.json` change. Everything above ran
