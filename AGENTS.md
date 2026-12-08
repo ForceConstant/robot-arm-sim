@@ -23,8 +23,11 @@ user; the roadmap is not authorization to implement all future phases at once.
   then reported "no markers" and a soft image — which looked like a camera
   fault and cost an hour of diagnosis. Home is the only pose from which the
   wrist camera is known to see the board. Use `POST /recover` (or
-  `tools/home_arm.py`), then confirm the tip is within ~15 mm of board centre
-  before commanding anything else. Homing does not actuate the gripper.
+  `tools/home_arm.py`), then confirm the tip is within 50 mm of board centre
+  (Brian, 2026-11-28: exact centring is not required; the stored pose is a
+  repeatable camera starting point). The actual distance is printed every run;
+  if it exceeds 50 mm, investigate the board pose or re-derive `recovery_joints`
+  rather than relaxing the gate again. Homing does not actuate the gripper.
 
 - Current-mount Phase 8 rerun: `docs/PHASE8_UPDATED_OFFSETS.md` and
   `reports/phase8_updated_*.json`. The unchanged CAD jaw passes 64/64 source
@@ -116,6 +119,53 @@ must use `tools/sim_harness.py` and follow `docs/SIM_HARNESS.md`. Short version:
 
 Reference result: a 576-cell sweep went from **1362 s to 22.7 s** with **576/576
 identical** outputs. If a new harness cannot show that, it is not ready.
+
+## Kanban board — keep it current (Brian, 2026-11-30)
+
+A self-hosted Vikunja board is the shared view of this project's work. The one
+canonical project is **Chess Robot Arm** (project id 4):
+
+- External (Pangolin): **https://board.search.dontexist.com**
+- LAN / API: `http://192.168.1.138:3456` (`/api/v1`; recipe: `vikunja-board` skill)
+- Kanban view id 29: Backlog 21, In progress 22, Done 23.
+
+The duplicate `Robot-arm` project was removed on 2026-11-30 to avoid confusion.
+`docs/ROADMAP.md` and the reports under `reports/` remain the authority — the
+board is a view, never the source of truth.
+
+**Refer to tasks by number and link.** In chat, reports and commit messages,
+name a task as `Chess Robot Arm #N` (its displayed task number) and give its
+direct link: `https://board.search.dontexist.com/tasks/<task-id>`. The link uses
+the task's numeric **id**, which may differ from `#N`; read both from
+`GET /projects/4/tasks` (`identifier` and `id`) rather than guessing. Example:
+`Chess Robot Arm #1 — Stage 4 lattice metrology`,
+`https://board.search.dontexist.com/tasks/1`. Do not cite a task by title alone.
+
+After any robot-arm work session that changes roadmap state, closes a task, or
+produces measured evidence, reconcile the board in the same session: create
+missing work, move finished work to **Done**, update descriptions with the
+measured result and report links, and record blockers explicitly. Do not invent
+progress — only mark done what the evidence supports. Verify the change by
+reading tasks/buckets back before reporting it, and cite the task number and
+link when reporting it. Tokens for the `agent` account are obtained through the
+documented login endpoint; never print credentials in logs or chat. The
+container stays bound to the LAN; external access is only through the Pangolin
+URL above.
+
+**Queued work goes in In progress, labelled `Queued`.** A task that is next up
+and will start as soon as the current one finishes belongs in the **In progress**
+bucket, not Backlog, and carries the **`Queued`** label (label id 10, `#ff9800`).
+Backlog is only for work that is not yet scheduled; a queued task is committed
+work, just not started. When it actually starts, drop the `Queued` label; when it
+finishes, move it to Done.
+
+**Closing a task carries its evidence (Brian, 2026-11-30).** When moving a task to
+Done, put the result and its verification *into the task itself* — update the
+description or add a comment — and **attach the artefacts** (GIF, plot, image,
+report), not just a path. A closed task must be auditable from the board alone:
+what was run, the measured numbers, the gate verdict, what it did NOT prove, the
+commit hash, and the file that shows it. Text in the description/comment, media
+via the attachment endpoint.
 
 ## Checks / release
 

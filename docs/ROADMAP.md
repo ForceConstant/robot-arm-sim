@@ -60,6 +60,44 @@ success never passes a physical gate.
   language/vision inference pass proves neither VLA action support nor precision.
   The inherited SmolVLA recipe failed; do not call it a fresh proven alternative.
 
+### Three stages of manipulation control (Brian, 2026-11-28)
+
+The milestone "reliably home in on a pickup piece" is reached through three
+stages. These are control/perception stages inside Phases 10–12, **not** three new
+numbered phases and not permission to implement all of them at once. Work only
+the stage the owner requests.
+
+1. **Scripted, fixed approach pose (current target).** Drive to one repeatable
+   approach pose, calibrate the camera-to-jaw offset once at that pose, and let
+   geometry/Cartesian control do the reaching. Homing in means detect piece
+   centre → add the stored offset → move → re-detect → close, with a numeric
+   convergence gate. This is the near-term reliable pickup: it reuses poses we
+   have already proven reachable and avoids the pose-dependent residual. It also
+   generates the clean, consistent demonstrations ACT will need, so the data is
+   not dead-end scripted output.
+2. **Bounded-skill ACT handoff.** Keep scripted Cartesian control for reaching
+   the approach pose and the square; hand only the last-centimetre alignment and
+   close/lift to a bounded goal-conditioned ACT skill. The policy is graded on
+   the capture family against the scripted baseline on a frozen held-out set;
+   scripted control stays the safety fallback. This is the earliest defensible
+   way to put a learned policy in the loop — a full-policy switch is not
+   justified while ACT move-family results are negative in 2 of 3 seeds. Chunk
+   length and re-planning cadence (replan every ~5 actions vs a full 30-step
+   chunk) qualify on the Pi 4 loop rather than being assumed.
+3. **General hand-eye, general ACT controller.** Solve the camera-to-jaw rigid
+   transform so observations are meaningful from any pose and standoff, then
+   allow ACT to be the whole controller over varied start poses. This is the end
+   state only if "pick up from anywhere" becomes the goal. It requires a proper
+   varied-roll **and** varied-standoff capture, a joint mount/board/depth fit and
+   an honest residual gate (today: 8–16 mm pose-dependent error, ~9 mm depth
+   valley). A wrong transform gives ACT systematically wrong observations in
+   both training and inference, and board registration remains per-session.
+   Do not start this stage to make a fixed-pose pickup work.
+
+**Exit from stage 1 → 2:** a measured convergence/success gate at the fixed pose,
+not a single lucky grab. **Exit from stage 2 → 3:** a measured general hand-eye
+residual plus ACT beating scripted control on both move and capture families.
+
 ## How to close a phase
 
 Every phase must deliver software or answer a named downstream decision with a

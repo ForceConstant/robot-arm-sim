@@ -37,7 +37,11 @@ earliest layer (§7), and report — never widen a threshold to make it pass.
    `dist` or virtualenvs. Record both heads in the receipt.
 3. **Home before every task:** any step that moves the arm starts with
    `tools/home_arm.py` to the stored `recovery_joints` pose; confirm the tip is
-   within ~15 mm of board centre first. Home does not actuate the gripper.
+   within 50 mm of board centre first (Brian, 2026-11-28: exact centring is not
+   required; the stored pose is a repeatable camera starting point). If the
+   printed distance exceeds 50 mm, investigate the board pose or re-derive
+   `recovery_joints` rather than relaxing the gate again. Home does not actuate
+   the gripper.
 4. **Rig state verified:** `tools/rig_state.py verify` must match
    `rig_state/MANIFEST.json` before any motion. A drifted rig invalidates the
    whole run. Restore/verify per `docs/RIG_STATE.md`; re-snapshot (and commit)
