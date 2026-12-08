@@ -37,6 +37,29 @@ import numpy as np
 #: When an escalated attempt must beat the incumbent by this much to replace it.
 IMPROVEMENT_MM = 5.0
 
+#: Continuity guard for the wrist-roll multi-start (task #53).  A candidate
+#: whose tip error is within ``CONTINUITY_MM`` and whose approach error is
+#: within ``CONTINUITY_DEG`` of the best candidate is treated as equally good;
+#: among those candidates the wrist roll closest to the previous solution wins.
+#: At these poses the roll is a null-space direction, so the guard normally
+#: costs nothing measurable -- it exists to stop the cost-only pick from
+#: flipping the wrist a half turn between 10 mm steps (measured 112.17 deg on
+#: a warm c3 descent, 2026-12-08).
+CONTINUITY_MM = 0.25
+CONTINUITY_DEG = 0.25
+#: The same bands expressed in the escalation score (mm + 15 x deg).
+CONTINUITY_SCORE = CONTINUITY_MM + 15.0 * CONTINUITY_DEG
+
+
+def _prev_roll_deg(prev_deg) -> float | None:
+    """The previous solution's wrist roll, or ``None`` when there is none."""
+    if prev_deg is None:
+        return None
+    prev = np.asarray(prev_deg, dtype=float).reshape(-1)
+    if prev.size < 5 or not np.all(np.isfinite(prev[:5])):
+        return None
+    return float(prev[4])
+
 
 class MoveSolver:
     """``ArmKinematics``'s solve API, backed by whichever solver is configured."""
@@ -117,11 +140,19 @@ class MoveSolver:
         goal = self._tip_goal(target_tool, tool_frame)
         return self._solve_multi_goal(goal, seed_deg, span_deg, freeze_roll)
 
-    def solve_tip(self, tip_position_m, seed_deg, jaw_frame, span_deg=0.0):
+    def solve_tip(self, tip_position_m, seed_deg, jaw_frame, span_deg=0.0,
+                  prev_deg=None):
+        """``ArmKinematics.solve_tip``, on whichever solver is configured.
+
+        ``prev_deg`` is the previous solution (or the posture the arm is in
+        now).  On the mink path it makes the wrist-roll multi-start prefer
+        continuity; the ``least_squares`` path ignores it and is unchanged.
+        """
         if not self.use_mink:
             return self.kinematics.solve_tip(tip_position_m, seed_deg, jaw_frame,
                                              span_deg)
-        return self._solve_tip_mink(tip_position_m, seed_deg, jaw_frame, span_deg)
+        return self._solve_tip_mink(tip_position_m, seed_deg, jaw_frame, span_deg,
+                                    prev_deg=prev_deg)
 
     # -- internals ---------------------------------------------------------
     def _tip_goal(self, target_tool, tool_frame):
@@ -131,32 +162,82 @@ class MoveSolver:
                  else np.eye(4))
         return goal @ frame
 
-    def _solve_multi_goal(self, tip_goal, seed_deg, span_deg, freeze_roll):
-        """Same roll multi-start as ``ArmKinematics.solve_multi``, on mink."""
+    def _solve_multi_goal(self, tip_goal, seed_deg, span_deg, freeze_roll,
+                          prev_deg=None):
+        """Same roll multi-start as ``ArmKinematics.solve_multi``, on mink.
+
+        Without ``prev_deg`` this is the original cost-only search: candidates
+        in ``(0, 180, 90, -90)`` order, the first one meeting the 4 mm / 3 deg
+        gate, otherwise the cheapest.  Existing callers keep that meaning
+        exactly.
+
+        With ``prev_deg`` the candidate set is unchanged but the *choice* is a
+        continuity one: among candidates whose tip and approach errors are
+        within ``CONTINUITY_MM`` / ``CONTINUITY_DEG`` of the best candidate,
+        take the wrist roll closest to the previous solution.  The wrist roll
+        is a null-space direction at these poses, so this normally costs no
+        accuracy at all; it stops the cost-only pick from flipping the wrist a
+        half turn between successive waypoints.
+        """
         seed = np.asarray(seed_deg, dtype=float)
         if seed.size < 6:
             seed = np.concatenate([seed, np.zeros(6 - seed.size)])
         roll_lo, roll_hi = self.kinematics.limits.get("wrist_roll", (-180.0, 180.0))
-        best = None
-        starts = 0
+        prev_roll = None if freeze_roll else _prev_roll_deg(prev_deg)
+        if prev_roll is None:
+            best = None
+            starts = 0
+            for delta in (0.0, 180.0, 90.0, -90.0):
+                attempt = seed.copy()
+                attempt[4] = (seed[4] if freeze_roll else
+                              float(np.clip(seed[4] + delta, roll_lo + 2.0,
+                                            roll_hi - 2.0)))
+                result = self._mink.solve(tip_goal, attempt, span_deg=span_deg,
+                                          freeze_roll=freeze_roll)
+                starts += 1
+                if best is None or result["cost"] < best["cost"]:
+                    best = dict(result, starts=starts)
+                if (result["position_error_mm"] < 4.0
+                        and result["approach_error_deg"] < 3.0):
+                    request = result
+                    request["starts"] = starts
+                    return request
+            best["starts"] = starts
+            return best
+
+        candidates = []
         for delta in (0.0, 180.0, 90.0, -90.0):
             attempt = seed.copy()
-            attempt[4] = (seed[4] if freeze_roll else
-                          float(np.clip(seed[4] + delta, roll_lo + 2.0, roll_hi - 2.0)))
-            result = self._mink.solve(tip_goal, attempt, span_deg=span_deg,
-                                      freeze_roll=freeze_roll)
-            starts += 1
-            if best is None or result["cost"] < best["cost"]:
-                best = dict(result, starts=starts)
-            if (result["position_error_mm"] < 4.0
-                    and result["approach_error_deg"] < 3.0):
-                request = result
-                request["starts"] = starts
-                return request
-        best["starts"] = starts
-        return best
+            attempt[4] = float(np.clip(seed[4] + delta, roll_lo + 2.0,
+                                       roll_hi - 2.0))
+            candidates.append(self._mink.solve(tip_goal, attempt, span_deg=span_deg,
+                                               freeze_roll=False,
+                                               roll_target_deg=prev_roll))
+        starts = len(candidates)
+        best = min(candidates, key=lambda r: float(r["cost"]))
+        pool = [r for r in candidates
+                if (r["position_error_mm"] <= best["position_error_mm"] + CONTINUITY_MM
+                    and r["approach_error_deg"]
+                    <= best["approach_error_deg"] + CONTINUITY_DEG)]
+        chosen = min(pool, key=lambda r: abs(
+            float(r["joints_deg"]["wrist_roll"]) - prev_roll))
+        result = dict(chosen)
+        result["starts"] = starts
+        result["continuity"] = {
+            "prev_roll_deg": round(prev_roll, 3),
+            "roll_delta_deg": round(
+                float(chosen["joints_deg"]["wrist_roll"]) - prev_roll, 3),
+            "chosen_cost": round(float(chosen["cost"]), 8),
+            "best_cost": round(float(best["cost"]), 8),
+            "cost_margin_mm": round(
+                (float(chosen["cost"]) - float(best["cost"])) * 1000.0, 4),
+            "candidates": starts,
+            "in_band": len(pool),
+        }
+        return result
 
-    def _solve_tip_mink(self, tip_position_m, seed_deg, jaw_frame, span_deg):
+    def _solve_tip_mink(self, tip_position_m, seed_deg, jaw_frame, span_deg,
+                        prev_deg=None):
         """``ArmKinematics.solve_tip``'s search, run on the mink solver.
 
         The goal construction and the seed list are copied from the chain's own
@@ -188,17 +269,42 @@ class MoveSolver:
         for pan in (0.0, -20.0, 20.0, -45.0, 45.0):
             seeds.append([pan, 58.0, -64.0, 90.0, 0.0, seed[5]])
 
+        prev_roll = _prev_roll_deg(prev_deg)
         chain_goal, tip_goal = goal_for(span_deg)
-        probe = self._solve_multi_goal(tip_goal, seeds[0], None, False)
+        probe = self._solve_multi_goal(tip_goal, seeds[0], None, False,
+                                       prev_deg=prev_deg)
         best = (probe["position_error_mm"] + 15.0 * probe["approach_error_deg"],
                 probe, chain_goal)
+        attempts = [best]
         if best[1]["position_error_mm"] > 15.0 or best[1]["approach_error_deg"] > 5.0:
             for seed_try in seeds:
                 for extra in (0.0, 90.0, 180.0, -90.0):
                     chain_try, tip_try = goal_for(span_deg + extra)
-                    attempt = self._solve_multi_goal(tip_try, seed_try, None, False)
+                    attempt = self._solve_multi_goal(tip_try, seed_try, None, False,
+                                                     prev_deg=prev_deg)
                     score = (attempt["position_error_mm"]
                              + 15.0 * attempt["approach_error_deg"])
+                    attempts.append((score, attempt, chain_try))
                     if score < best[0] - IMPROVEMENT_MM:
                         best = (score, attempt, chain_try)
-        return best[1], best[2]
+        if prev_roll is None:
+            return best[1], best[2]
+        # Escalation changes the goal pose, so continuity cannot be decided
+        # inside one multi-start call alone.  Among all attempts that are as
+        # accurate as the winner (within the same bands, in score units), take
+        # the roll closest to the previous solution.  A genuinely more accurate
+        # branch still wins: the bands are +-0.25 mm / 0.25 deg, not 5 mm.
+        floor = min(a[0] for a in attempts)
+        pool = [a for a in attempts if a[0] <= floor + CONTINUITY_SCORE]
+        pick = min(pool, key=lambda a: abs(
+            float(a[1]["joints_deg"]["wrist_roll"]) - prev_roll))
+        result = dict(pick[1])
+        note = dict(result.get("continuity") or {})
+        note.update({
+            "search_attempts": len(attempts),
+            "search_best_score": round(floor, 4),
+            "search_chosen_score": round(pick[0], 4),
+            "search_band": round(CONTINUITY_SCORE, 4),
+        })
+        result["continuity"] = note
+        return result, pick[2]

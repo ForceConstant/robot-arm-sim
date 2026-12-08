@@ -1873,9 +1873,14 @@ class Live:
                 # one chain->tip transform, so the app cannot drift from
                 # the regression test.
                 point = self.kinematics.board_point(x_mm, y_mm, z_mm)
+                # ``prev_deg`` is the posture the arm is in now (the last
+                # executed solution), so the mink roll multi-start prefers the
+                # wrist branch it is already on instead of flipping 90-180 deg
+                # between successive descents (task #53).  The
+                # ``least_squares`` path ignores it.
                 solved, goal = self._solved(
                     self.solver.solve_tip, point, start, self.jaw_frame(),
-                    float(span_arg or 0.0))
+                    float(span_arg or 0.0), prev_deg=start)
             else:
                 distance = float(body.get("distance_mm", 220.0))
                 # The floor used to be 120 mm because the old goal pinned the

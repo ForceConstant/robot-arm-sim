@@ -1,0 +1,1445 @@
+{
+  "task": 53,
+  "date": "2026-12-08",
+  "label": "after",
+  "host": "cachyos-x8664",
+  "head": "94e1be2",
+  "change_present": true,
+  "continuity_policy": {
+    "bands_mm_deg": [
+      0.25,
+      0.25
+    ],
+    "rule": "among candidates within the accuracy band of the best, pick the wrist roll closest to prev_deg; no prev_deg keeps the original cost-only multi-start"
+  },
+  "limits_deg": {
+    "so101:shoulder_pan": [
+      -110.0,
+      110.0
+    ],
+    "so101:shoulder_lift": [
+      -100.0,
+      100.0
+    ],
+    "so101:elbow_flex": [
+      -96.83,
+      96.83
+    ],
+    "so101:wrist_flex": [
+      -95.0,
+      95.0
+    ],
+    "so101:wrist_roll": [
+      -157.211,
+      162.789
+    ]
+  },
+  "home_deg": [
+    -21.1,
+    -13.05,
+    5.41,
+    94.99,
+    22.24,
+    38.4
+  ],
+  "squares": {
+    "c3": {
+      "warm_console_legacy": {
+        "use_prev": false,
+        "roll_step_max_deg": 112.17,
+        "max_joint_step_deg": 112.17,
+        "ik_error_max_mm": 0.39,
+        "approach_error_max_deg": 11.645,
+        "rows": [
+          {
+            "tip_mm": 120,
+            "joints_deg": [
+              3.198,
+              -3.078,
+              -8.519,
+              95.0,
+              43.215,
+              38.4
+            ],
+            "pan": 3.198,
+            "lift": -3.078,
+            "elbow": -8.519,
+            "wrist_flex": 95.0,
+            "roll": 43.215,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 11.645,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": null,
+            "max_step_deg": null
+          },
+          {
+            "tip_mm": 110,
+            "joints_deg": [
+              3.2,
+              0.426,
+              -8.781,
+              95.0,
+              155.385,
+              38.4
+            ],
+            "pan": 3.2,
+            "lift": 0.426,
+            "elbow": -8.781,
+            "wrist_flex": 95.0,
+            "roll": 155.385,
+            "ik_error_mm": 0.39,
+            "approach_error_deg": 8.404,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": 112.17,
+            "max_step_deg": 112.17
+          },
+          {
+            "tip_mm": 100,
+            "joints_deg": [
+              3.207,
+              4.284,
+              -9.45,
+              95.0,
+              155.385,
+              38.4
+            ],
+            "pan": 3.207,
+            "lift": 4.284,
+            "elbow": -9.45,
+            "wrist_flex": 95.0,
+            "roll": 155.385,
+            "ik_error_mm": 0.36,
+            "approach_error_deg": 5.215,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.858
+          },
+          {
+            "tip_mm": 90,
+            "joints_deg": [
+              3.214,
+              8.335,
+              -10.394,
+              95.0,
+              154.254,
+              38.4
+            ],
+            "pan": 3.214,
+            "lift": 8.335,
+            "elbow": -10.394,
+            "wrist_flex": 95.0,
+            "roll": 154.254,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 2.11,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 1.131,
+            "max_step_deg": 4.051
+          },
+          {
+            "tip_mm": 80,
+            "joints_deg": [
+              3.22,
+              11.053,
+              -9.667,
+              93.65,
+              154.198,
+              38.4
+            ],
+            "pan": 3.22,
+            "lift": 11.053,
+            "elbow": -9.667,
+            "wrist_flex": 93.65,
+            "roll": 154.198,
+            "ik_error_mm": 0.29,
+            "approach_error_deg": 0.12,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.056,
+            "max_step_deg": 2.718
+          },
+          {
+            "tip_mm": 70,
+            "joints_deg": [
+              3.226,
+              10.653,
+              -4.9,
+              89.286,
+              154.195,
+              38.4
+            ],
+            "pan": 3.226,
+            "lift": 10.653,
+            "elbow": -4.9,
+            "wrist_flex": 89.286,
+            "roll": 154.195,
+            "ik_error_mm": 0.39,
+            "approach_error_deg": 0.12,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.003,
+            "max_step_deg": 4.767
+          },
+          {
+            "tip_mm": 60,
+            "joints_deg": [
+              3.232,
+              10.723,
+              -0.759,
+              85.075,
+              154.12,
+              38.4
+            ],
+            "pan": 3.232,
+            "lift": 10.723,
+            "elbow": -0.759,
+            "wrist_flex": 85.075,
+            "roll": 154.12,
+            "ik_error_mm": 0.36,
+            "approach_error_deg": 0.121,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.075,
+            "max_step_deg": 4.211
+          },
+          {
+            "tip_mm": 50,
+            "joints_deg": [
+              3.239,
+              11.156,
+              2.931,
+              80.952,
+              154.191,
+              38.4
+            ],
+            "pan": 3.239,
+            "lift": 11.156,
+            "elbow": 2.931,
+            "wrist_flex": 80.952,
+            "roll": 154.191,
+            "ik_error_mm": 0.35,
+            "approach_error_deg": 0.121,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.071,
+            "max_step_deg": 4.123
+          },
+          {
+            "tip_mm": 40,
+            "joints_deg": [
+              3.245,
+              11.938,
+              6.201,
+              76.901,
+              154.195,
+              38.4
+            ],
+            "pan": 3.245,
+            "lift": 11.938,
+            "elbow": 6.201,
+            "wrist_flex": 76.901,
+            "roll": 154.195,
+            "ik_error_mm": 0.34,
+            "approach_error_deg": 0.122,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.004,
+            "max_step_deg": 4.051
+          },
+          {
+            "tip_mm": 30,
+            "joints_deg": [
+              3.251,
+              13.055,
+              9.073,
+              72.912,
+              154.195,
+              38.4
+            ],
+            "pan": 3.251,
+            "lift": 13.055,
+            "elbow": 9.073,
+            "wrist_flex": 72.912,
+            "roll": 154.195,
+            "ik_error_mm": 0.33,
+            "approach_error_deg": 0.122,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.989
+          },
+          {
+            "tip_mm": 20,
+            "joints_deg": [
+              3.257,
+              14.497,
+              11.564,
+              68.979,
+              154.195,
+              38.4
+            ],
+            "pan": 3.257,
+            "lift": 14.497,
+            "elbow": 11.564,
+            "wrist_flex": 68.979,
+            "roll": 154.195,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 0.123,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.933
+          },
+          {
+            "tip_mm": 10,
+            "joints_deg": [
+              3.264,
+              16.254,
+              13.682,
+              65.105,
+              154.195,
+              38.4
+            ],
+            "pan": 3.264,
+            "lift": 16.254,
+            "elbow": 13.682,
+            "wrist_flex": 65.105,
+            "roll": 154.195,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 0.123,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.874
+          }
+        ]
+      },
+      "warm_console_continuity": {
+        "use_prev": true,
+        "roll_step_max_deg": 0.018,
+        "max_joint_step_deg": 4.767,
+        "ik_error_max_mm": 0.39,
+        "approach_error_max_deg": 11.64,
+        "rows": [
+          {
+            "tip_mm": 120,
+            "joints_deg": [
+              3.198,
+              -3.066,
+              -8.526,
+              95.0,
+              22.246,
+              38.4
+            ],
+            "pan": 3.198,
+            "lift": -3.066,
+            "elbow": -8.526,
+            "wrist_flex": 95.0,
+            "roll": 22.246,
+            "ik_error_mm": 0.34,
+            "approach_error_deg": 11.64,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.24,
+              "roll_delta_deg": 0.006,
+              "chosen_cost": 0.00033862,
+              "best_cost": 0.00033728,
+              "cost_margin_mm": 0.0013,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 45,
+              "search_best_score": 174.875,
+              "search_chosen_score": 174.94,
+              "search_band": 4.0
+            },
+            "roll_step_deg": null,
+            "max_step_deg": null
+          },
+          {
+            "tip_mm": 110,
+            "joints_deg": [
+              3.201,
+              0.547,
+              -8.914,
+              95.0,
+              22.246,
+              38.4
+            ],
+            "pan": 3.201,
+            "lift": 0.547,
+            "elbow": -8.914,
+            "wrist_flex": 95.0,
+            "roll": 22.246,
+            "ik_error_mm": 0.25,
+            "approach_error_deg": 8.415,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.246,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00025183,
+              "best_cost": 0.0002504,
+              "cost_margin_mm": 0.0014,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 45,
+              "search_best_score": 126.45,
+              "search_chosen_score": 126.475,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.613
+          },
+          {
+            "tip_mm": 100,
+            "joints_deg": [
+              3.209,
+              4.309,
+              -9.491,
+              94.951,
+              22.247,
+              38.4
+            ],
+            "pan": 3.209,
+            "lift": 4.309,
+            "elbow": -9.491,
+            "wrist_flex": 94.951,
+            "roll": 22.247,
+            "ik_error_mm": 0.16,
+            "approach_error_deg": 5.28,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.246,
+              "roll_delta_deg": 0.001,
+              "chosen_cost": 0.00016338,
+              "best_cost": 0.00016173,
+              "cost_margin_mm": 0.0017,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 45,
+              "search_best_score": 78.665,
+              "search_chosen_score": 79.36,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.001,
+            "max_step_deg": 3.762
+          },
+          {
+            "tip_mm": 90,
+            "joints_deg": [
+              3.214,
+              8.326,
+              -10.388,
+              94.998,
+              22.265,
+              38.4
+            ],
+            "pan": 3.214,
+            "lift": 8.326,
+            "elbow": -10.388,
+            "wrist_flex": 94.998,
+            "roll": 22.265,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 2.116,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.247,
+              "roll_delta_deg": 0.018,
+              "chosen_cost": 0.00032026,
+              "best_cost": 0.00031935,
+              "cost_margin_mm": 0.0009,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 32.06,
+              "search_chosen_score": 32.06,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.018,
+            "max_step_deg": 4.017
+          },
+          {
+            "tip_mm": 80,
+            "joints_deg": [
+              3.22,
+              11.053,
+              -9.667,
+              93.65,
+              22.277,
+              38.4
+            ],
+            "pan": 3.22,
+            "lift": 11.053,
+            "elbow": -9.667,
+            "wrist_flex": 93.65,
+            "roll": 22.277,
+            "ik_error_mm": 0.29,
+            "approach_error_deg": 0.12,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.265,
+              "roll_delta_deg": 0.012,
+              "chosen_cost": 0.0002895,
+              "best_cost": 0.00028908,
+              "cost_margin_mm": 0.0004,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.09,
+              "search_chosen_score": 2.09,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.012,
+            "max_step_deg": 2.727
+          },
+          {
+            "tip_mm": 70,
+            "joints_deg": [
+              3.226,
+              10.653,
+              -4.9,
+              89.286,
+              22.277,
+              38.4
+            ],
+            "pan": 3.226,
+            "lift": 10.653,
+            "elbow": -4.9,
+            "wrist_flex": 89.286,
+            "roll": 22.277,
+            "ik_error_mm": 0.39,
+            "approach_error_deg": 0.12,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00039336,
+              "best_cost": 0.00038769,
+              "cost_margin_mm": 0.0057,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.19,
+              "search_chosen_score": 2.19,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.767
+          },
+          {
+            "tip_mm": 60,
+            "joints_deg": [
+              3.232,
+              10.723,
+              -0.759,
+              85.075,
+              22.277,
+              38.4
+            ],
+            "pan": 3.232,
+            "lift": 10.723,
+            "elbow": -0.759,
+            "wrist_flex": 85.075,
+            "roll": 22.277,
+            "ik_error_mm": 0.36,
+            "approach_error_deg": 0.121,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00036475,
+              "best_cost": 0.00036016,
+              "cost_margin_mm": 0.0046,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.175,
+              "search_chosen_score": 2.175,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.211
+          },
+          {
+            "tip_mm": 50,
+            "joints_deg": [
+              3.239,
+              11.156,
+              2.931,
+              80.952,
+              22.277,
+              38.4
+            ],
+            "pan": 3.239,
+            "lift": 11.156,
+            "elbow": 2.931,
+            "wrist_flex": 80.952,
+            "roll": 22.277,
+            "ik_error_mm": 0.35,
+            "approach_error_deg": 0.121,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00035059,
+              "best_cost": 0.0003465,
+              "cost_margin_mm": 0.0041,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.165,
+              "search_chosen_score": 2.165,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.123
+          },
+          {
+            "tip_mm": 40,
+            "joints_deg": [
+              3.245,
+              11.938,
+              6.201,
+              76.901,
+              22.277,
+              38.4
+            ],
+            "pan": 3.245,
+            "lift": 11.938,
+            "elbow": 6.201,
+            "wrist_flex": 76.901,
+            "roll": 22.277,
+            "ik_error_mm": 0.34,
+            "approach_error_deg": 0.122,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00034009,
+              "best_cost": 0.00033626,
+              "cost_margin_mm": 0.0038,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.17,
+              "search_chosen_score": 2.17,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.051
+          },
+          {
+            "tip_mm": 30,
+            "joints_deg": [
+              3.251,
+              13.055,
+              9.073,
+              72.912,
+              22.277,
+              38.4
+            ],
+            "pan": 3.251,
+            "lift": 13.055,
+            "elbow": 9.073,
+            "wrist_flex": 72.912,
+            "roll": 22.277,
+            "ik_error_mm": 0.33,
+            "approach_error_deg": 0.122,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00033158,
+              "best_cost": 0.00032789,
+              "cost_margin_mm": 0.0037,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.16,
+              "search_chosen_score": 2.16,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.989
+          },
+          {
+            "tip_mm": 20,
+            "joints_deg": [
+              3.257,
+              14.497,
+              11.564,
+              68.979,
+              22.277,
+              38.4
+            ],
+            "pan": 3.257,
+            "lift": 14.497,
+            "elbow": 11.564,
+            "wrist_flex": 68.979,
+            "roll": 22.277,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 0.123,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00032434,
+              "best_cost": 0.00032075,
+              "cost_margin_mm": 0.0036,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.165,
+              "search_chosen_score": 2.165,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.933
+          },
+          {
+            "tip_mm": 10,
+            "joints_deg": [
+              3.264,
+              16.254,
+              13.682,
+              65.105,
+              22.277,
+              38.4
+            ],
+            "pan": 3.264,
+            "lift": 16.254,
+            "elbow": 13.682,
+            "wrist_flex": 65.105,
+            "roll": 22.277,
+            "ik_error_mm": 0.32,
+            "approach_error_deg": 0.123,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.277,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00031725,
+              "best_cost": 0.00031381,
+              "cost_margin_mm": 0.0034,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 2.165,
+              "search_chosen_score": 2.165,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 3.874
+          }
+        ]
+      }
+    },
+    "e4": {
+      "warm_console_legacy": {
+        "use_prev": false,
+        "roll_step_max_deg": 93.999,
+        "max_joint_step_deg": 93.999,
+        "ik_error_max_mm": 0.47,
+        "approach_error_max_deg": 12.487,
+        "rows": [
+          {
+            "tip_mm": 120,
+            "joints_deg": [
+              -12.791,
+              -21.864,
+              9.326,
+              95.0,
+              125.469,
+              38.4
+            ],
+            "pan": -12.791,
+            "lift": -21.864,
+            "elbow": 9.326,
+            "wrist_flex": 95.0,
+            "roll": 125.469,
+            "ik_error_mm": 0.47,
+            "approach_error_deg": 12.487,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": null,
+            "max_step_deg": null
+          },
+          {
+            "tip_mm": 110,
+            "joints_deg": [
+              -12.871,
+              -17.424,
+              9.016,
+              95.0,
+              33.697,
+              38.4
+            ],
+            "pan": -12.871,
+            "lift": -17.424,
+            "elbow": 9.016,
+            "wrist_flex": 95.0,
+            "roll": 33.697,
+            "ik_error_mm": 0.42,
+            "approach_error_deg": 8.39,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": 91.772,
+            "max_step_deg": 91.772
+          },
+          {
+            "tip_mm": 100,
+            "joints_deg": [
+              -12.947,
+              -12.393,
+              8.173,
+              95.0,
+              -60.302,
+              38.4
+            ],
+            "pan": -12.947,
+            "lift": -12.393,
+            "elbow": 8.173,
+            "wrist_flex": 95.0,
+            "roll": -60.302,
+            "ik_error_mm": 0.4,
+            "approach_error_deg": 4.299,
+            "starts": 4,
+            "continuity": null,
+            "roll_step_deg": 93.999,
+            "max_step_deg": 93.999
+          },
+          {
+            "tip_mm": 90,
+            "joints_deg": [
+              -13.025,
+              -7.082,
+              6.983,
+              95.0,
+              -75.324,
+              38.4
+            ],
+            "pan": -13.025,
+            "lift": -7.082,
+            "elbow": 6.983,
+            "wrist_flex": 95.0,
+            "roll": -75.324,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.296,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 15.022,
+            "max_step_deg": 15.022
+          },
+          {
+            "tip_mm": 80,
+            "joints_deg": [
+              -13.103,
+              -7.917,
+              12.066,
+              90.489,
+              -64.872,
+              38.4
+            ],
+            "pan": -13.103,
+            "lift": -7.917,
+            "elbow": 12.066,
+            "wrist_flex": 90.489,
+            "roll": -64.872,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.324,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 10.452,
+            "max_step_deg": 10.452
+          },
+          {
+            "tip_mm": 70,
+            "joints_deg": [
+              -13.183,
+              -6.675,
+              15.026,
+              87.173,
+              -93.52,
+              38.4
+            ],
+            "pan": -13.183,
+            "lift": -6.675,
+            "elbow": 15.026,
+            "wrist_flex": 87.173,
+            "roll": -93.52,
+            "ik_error_mm": 0.36,
+            "approach_error_deg": 1.46,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 60,
+            "joints_deg": [
+              -13.264,
+              -8.319,
+              20.947,
+              81.589,
+              -64.872,
+              38.4
+            ],
+            "pan": -13.264,
+            "lift": -8.319,
+            "elbow": 20.947,
+            "wrist_flex": 81.589,
+            "roll": -64.872,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.471,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 50,
+            "joints_deg": [
+              -13.345,
+              -5.721,
+              22.569,
+              78.679,
+              -93.52,
+              38.4
+            ],
+            "pan": -13.345,
+            "lift": -5.721,
+            "elbow": 22.569,
+            "wrist_flex": 78.679,
+            "roll": -93.52,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.476,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 40,
+            "joints_deg": [
+              -13.427,
+              -6.64,
+              27.808,
+              73.038,
+              -64.872,
+              38.4
+            ],
+            "pan": -13.427,
+            "lift": -6.64,
+            "elbow": 27.808,
+            "wrist_flex": 73.038,
+            "roll": -64.872,
+            "ik_error_mm": 0.39,
+            "approach_error_deg": 1.487,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 30,
+            "joints_deg": [
+              -13.511,
+              -3.283,
+              28.724,
+              70.089,
+              -93.52,
+              38.4
+            ],
+            "pan": -13.511,
+            "lift": -3.283,
+            "elbow": 28.724,
+            "wrist_flex": 70.089,
+            "roll": -93.52,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.491,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 20,
+            "joints_deg": [
+              -13.595,
+              -3.444,
+              33.326,
+              64.314,
+              -64.872,
+              38.4
+            ],
+            "pan": -13.595,
+            "lift": -3.444,
+            "elbow": 33.326,
+            "wrist_flex": 64.314,
+            "roll": -64.872,
+            "ik_error_mm": 0.42,
+            "approach_error_deg": 1.502,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          },
+          {
+            "tip_mm": 10,
+            "joints_deg": [
+              -13.68,
+              0.677,
+              33.493,
+              61.364,
+              -93.52,
+              38.4
+            ],
+            "pan": -13.68,
+            "lift": 0.677,
+            "elbow": 33.493,
+            "wrist_flex": 61.364,
+            "roll": -93.52,
+            "ik_error_mm": 0.39,
+            "approach_error_deg": 1.507,
+            "starts": 1,
+            "continuity": null,
+            "roll_step_deg": 28.648,
+            "max_step_deg": 28.648
+          }
+        ]
+      },
+      "warm_console_continuity": {
+        "use_prev": true,
+        "roll_step_max_deg": 0.252,
+        "max_joint_step_deg": 5.275,
+        "ik_error_max_mm": 0.56,
+        "approach_error_max_deg": 12.487,
+        "rows": [
+          {
+            "tip_mm": 120,
+            "joints_deg": [
+              -12.791,
+              -21.864,
+              9.326,
+              95.0,
+              22.35,
+              38.4
+            ],
+            "pan": -12.791,
+            "lift": -21.864,
+            "elbow": 9.326,
+            "wrist_flex": 95.0,
+            "roll": 22.35,
+            "ik_error_mm": 0.47,
+            "approach_error_deg": 12.487,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.24,
+              "roll_delta_deg": 0.11,
+              "chosen_cost": 0.00046581,
+              "best_cost": 0.00044267,
+              "cost_margin_mm": 0.0231,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 45,
+              "search_best_score": 187.435,
+              "search_chosen_score": 187.775,
+              "search_band": 4.0
+            },
+            "roll_step_deg": null,
+            "max_step_deg": null
+          },
+          {
+            "tip_mm": 110,
+            "joints_deg": [
+              -12.886,
+              -17.67,
+              9.31,
+              94.82,
+              22.367,
+              38.4
+            ],
+            "pan": -12.886,
+            "lift": -17.67,
+            "elbow": 9.31,
+            "wrist_flex": 94.82,
+            "roll": 22.367,
+            "ik_error_mm": 0.56,
+            "approach_error_deg": 8.52,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.35,
+              "roll_delta_deg": 0.017,
+              "chosen_cost": 0.00056147,
+              "best_cost": 0.00055896,
+              "cost_margin_mm": 0.0025,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 45,
+              "search_best_score": 126.215,
+              "search_chosen_score": 128.36,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.017,
+            "max_step_deg": 4.194
+          },
+          {
+            "tip_mm": 100,
+            "joints_deg": [
+              -12.947,
+              -12.395,
+              8.18,
+              94.991,
+              22.116,
+              38.4
+            ],
+            "pan": -12.947,
+            "lift": -12.395,
+            "elbow": 8.18,
+            "wrist_flex": 94.991,
+            "roll": 22.116,
+            "ik_error_mm": 0.4,
+            "approach_error_deg": 4.303,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.367,
+              "roll_delta_deg": -0.251,
+              "chosen_cost": 0.00039981,
+              "best_cost": 0.00038818,
+              "cost_margin_mm": 0.0116,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 64.945,
+              "search_chosen_score": 64.945,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.251,
+            "max_step_deg": 5.275
+          },
+          {
+            "tip_mm": 90,
+            "joints_deg": [
+              -13.024,
+              -7.123,
+              7.02,
+              94.976,
+              21.864,
+              38.4
+            ],
+            "pan": -13.024,
+            "lift": -7.123,
+            "elbow": 7.02,
+            "wrist_flex": 94.976,
+            "roll": 21.864,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.296,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 22.116,
+              "roll_delta_deg": -0.252,
+              "chosen_cost": 0.00036817,
+              "best_cost": 0.00035869,
+              "cost_margin_mm": 0.0095,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 19.81,
+              "search_chosen_score": 19.81,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.252,
+            "max_step_deg": 5.272
+          },
+          {
+            "tip_mm": 80,
+            "joints_deg": [
+              -13.103,
+              -7.566,
+              11.704,
+              90.736,
+              21.864,
+              38.4
+            ],
+            "pan": -13.103,
+            "lift": -7.566,
+            "elbow": 11.704,
+            "wrist_flex": 90.736,
+            "roll": 21.864,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.302,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00037051,
+              "best_cost": 0.00036462,
+              "cost_margin_mm": 0.0059,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 19.9,
+              "search_chosen_score": 19.9,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.684
+          },
+          {
+            "tip_mm": 70,
+            "joints_deg": [
+              -13.183,
+              -7.64,
+              16.011,
+              86.501,
+              21.864,
+              38.4
+            ],
+            "pan": -13.183,
+            "lift": -7.64,
+            "elbow": 16.011,
+            "wrist_flex": 86.501,
+            "roll": 21.864,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.309,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00036864,
+              "best_cost": 0.0003653,
+              "cost_margin_mm": 0.0033,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.005,
+              "search_chosen_score": 20.005,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.307
+          },
+          {
+            "tip_mm": 60,
+            "joints_deg": [
+              -13.263,
+              -7.35,
+              19.954,
+              82.266,
+              21.864,
+              38.4
+            ],
+            "pan": -13.263,
+            "lift": -7.35,
+            "elbow": 19.954,
+            "wrist_flex": 82.266,
+            "roll": 21.864,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.316,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00036869,
+              "best_cost": 0.00036553,
+              "cost_margin_mm": 0.0032,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.11,
+              "search_chosen_score": 20.11,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.235
+          },
+          {
+            "tip_mm": 50,
+            "joints_deg": [
+              -13.345,
+              -6.694,
+              23.551,
+              78.012,
+              21.864,
+              38.4
+            ],
+            "pan": -13.345,
+            "lift": -6.694,
+            "elbow": 23.551,
+            "wrist_flex": 78.012,
+            "roll": 21.864,
+            "ik_error_mm": 0.37,
+            "approach_error_deg": 1.323,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.0003715,
+              "best_cost": 0.00036689,
+              "cost_margin_mm": 0.0046,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.215,
+              "search_chosen_score": 20.215,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.254
+          },
+          {
+            "tip_mm": 40,
+            "joints_deg": [
+              -13.427,
+              -5.667,
+              26.807,
+              73.727,
+              21.864,
+              38.4
+            ],
+            "pan": -13.427,
+            "lift": -5.667,
+            "elbow": 26.807,
+            "wrist_flex": 73.727,
+            "roll": 21.864,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.33,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00037524,
+              "best_cost": 0.00036822,
+              "cost_margin_mm": 0.007,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.33,
+              "search_chosen_score": 20.33,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.285
+          },
+          {
+            "tip_mm": 30,
+            "joints_deg": [
+              -13.51,
+              -4.261,
+              29.725,
+              69.401,
+              21.864,
+              38.4
+            ],
+            "pan": -13.51,
+            "lift": -4.261,
+            "elbow": 29.725,
+            "wrist_flex": 69.401,
+            "roll": 21.864,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.337,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00037922,
+              "best_cost": 0.0003695,
+              "cost_margin_mm": 0.0097,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.435,
+              "search_chosen_score": 20.435,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.326
+          },
+          {
+            "tip_mm": 20,
+            "joints_deg": [
+              -13.594,
+              -2.471,
+              32.3,
+              65.035,
+              21.864,
+              38.4
+            ],
+            "pan": -13.594,
+            "lift": -2.471,
+            "elbow": 32.3,
+            "wrist_flex": 65.035,
+            "roll": 21.864,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.344,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00038188,
+              "best_cost": 0.00036995,
+              "cost_margin_mm": 0.0119,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.54,
+              "search_chosen_score": 20.54,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.366
+          },
+          {
+            "tip_mm": 10,
+            "joints_deg": [
+              -13.679,
+              -0.293,
+              34.524,
+              60.631,
+              21.864,
+              38.4
+            ],
+            "pan": -13.679,
+            "lift": -0.293,
+            "elbow": 34.524,
+            "wrist_flex": 60.631,
+            "roll": 21.864,
+            "ik_error_mm": 0.38,
+            "approach_error_deg": 1.351,
+            "starts": 4,
+            "continuity": {
+              "prev_roll_deg": 21.864,
+              "roll_delta_deg": 0.0,
+              "chosen_cost": 0.00038287,
+              "best_cost": 0.0003701,
+              "cost_margin_mm": 0.0128,
+              "candidates": 4,
+              "in_band": 4,
+              "search_attempts": 1,
+              "search_best_score": 20.645,
+              "search_chosen_score": 20.645,
+              "search_band": 4.0
+            },
+            "roll_step_deg": 0.0,
+            "max_step_deg": 4.404
+          }
+        ]
+      }
+    }
+  },
+  "mink_legacy_c3": {
+    "match": true,
+    "diffs": []
+  },
+  "least_squares_baseline": {
+    "match": true,
+    "policies": [
+      "console_home",
+      "console_warm",
+      "home",
+      "warm"
+    ],
+    "diffs": []
+  }
+}

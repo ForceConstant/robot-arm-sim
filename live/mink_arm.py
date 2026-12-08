@@ -69,6 +69,13 @@ SITE_IN_TIP = np.array([[0.0, -1.0, 0.0],
                         [0.0, 0.0, 1.0],
                         [-1.0, 0.0, 0.0]])
 
+#: Weight of the wrist-roll continuity pull added when a caller supplies the
+#: previous solution's roll (task #53).  Same order as ``POSTURE_COST``: the
+#: position and approach tasks still own the pose, this only decides the
+#: leftover null-space direction, so the solver returns its own real solution
+#: with its own IK error instead of a clamped roll.
+ROLL_FOLLOW_COST = 0.3
+
 
 def _quat_from_matrix(rotation: np.ndarray) -> list[float]:
     """(w, x, y, z) quaternion for a rotation matrix, MuJoCo's order."""
@@ -266,13 +273,15 @@ class MinkArm:
 
     # -- solve -------------------------------------------------------------
     def solve(self, goal_chain: np.ndarray, seed_deg, span_deg: float | None = None,
-              freeze_roll: bool = False) -> dict:
+              freeze_roll: bool = False, roll_target_deg: float | None = None) -> dict:
         """Place the tip at ``goal_chain``'s origin with the tip's +z along
         ``goal_chain``'s +z, exactly as ``ArmKinematics.solve`` contracts.
 
         ``span_deg`` is the jaw-span azimuth in the goal's own x/y plane (the
         same convention ``ArmKinematics.solve`` uses).  ``freeze_roll`` pins
         wrist_roll to the seed, which the relative-move path asks for.
+        ``roll_target_deg`` adds a weak pull on the otherwise free wrist roll
+        toward that angle; the returned solution is still the QP's own.
         """
         import math
 
@@ -298,6 +307,9 @@ class MinkArm:
         data = self._set(seed_q, float(np.radians(seed[5])))
         if freeze_roll:
             result = self._solve_frozen_roll(target, span, seed_q)
+        elif roll_target_deg is not None:
+            result = self._solve_with_roll_target(target, span, seed_q,
+                                                  roll_target_deg)
         else:
             result = self.ik.solve(data, target, offset=np.zeros(3), span=span,
                                    seed_q=seed_q)
@@ -317,6 +329,35 @@ class MinkArm:
                 "cost": float(result.position_error),
                 "starts": 1,
                 "solver": "mink"}
+
+    def _solve_with_roll_target(self, target, span, seed_q, roll_target_deg):
+        """``ik.solve`` with the free wrist roll pulled toward a target angle.
+
+        Position and approach do not determine the wrist roll -- it is the last
+        arm degree of freedom -- so an unregularised QP leaves it wherever the
+        numerical path ends, which on the c3/e4 descents was a 15-30 deg drift
+        between 10 mm steps (task #53).  A weak posture pull on that one joint
+        makes the null-space choice explicit.  It is a soft weight, not a
+        clamp: the position and approach tasks still decide the pose, and the
+        result is the QP's own solution with its own measured IK error.
+        """
+        posture = self.ik._posture
+        dof = int(self.ik._arm_dof[4])
+        qpos = int(self.ik._arm_qpos[4])
+        original_cost = posture.cost.copy()
+        original_target = posture.target_q.copy()
+        cost = original_cost.copy()
+        cost[dof] = ROLL_FOLLOW_COST
+        target_q = original_target.copy()
+        target_q[qpos] = float(np.radians(roll_target_deg)) - self.references[4]
+        posture.set_cost(cost)
+        posture.set_target(target_q)
+        try:
+            return self.ik.solve(self._data, target, offset=np.zeros(3),
+                                 span=span, seed_q=seed_q)
+        finally:
+            posture.set_cost(original_cost)
+            posture.set_target(original_target)
 
     def _solve_frozen_roll(self, target, span, seed_q):
         """Solve with wrist_roll held at the seed by narrowing its hinge range.
