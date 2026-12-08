@@ -233,4 +233,7 @@ python -m pytest -q tests/test_layout_search.py
 * `reports/task53_mink_roll_20261208.md`, `reports/task53_mink_roll_20261208.json`
   (plus the `*_before` / `*_after` runs it merges).
 
-Commit: see the `task53:` commit on `main` (not pushed).
+**Commit (code + reports).** `867afad` — `task53: keep the mink solve_tip
+wrist roll continuous`, on base HEAD `94e1be2`. Local only, not pushed. (This
+hash line itself lands in the immediately following `task53: record the commit
+hash` commit, so the deliverable names the code commit exactly.)
