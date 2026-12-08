@@ -273,6 +273,18 @@ class ArmKinematics:
             return np.concatenate(parts)
 
         lows, highs = self._bounds(1.6)
+        # A joint the arm is already holding INSIDE its physical limit is a
+        # legal answer: the 1.6 deg margin is planning headroom, not an
+        # exclusion of the present pose.  Task 56 measured the cost of getting
+        # this wrong: wrist_flex sat at 98.07 deg against a 98.79 deg limit, so
+        # its margin box ended at 97.19 and every lateral rel leg solved 1.6 mm
+        # low, because the seed itself was clipped before the solve began.
+        # Widening only to the seed's own value never asks a servo to go
+        # anywhere it is not already.
+        for index in range(min(len(ARM_JOINTS), seed.size)):
+            lo, hi = self.limits.get(ARM_JOINTS[index], (-180.0, 180.0))
+            lows[index] = min(lows[index], max(lo, float(seed[index])))
+            highs[index] = max(highs[index], min(hi, float(seed[index])))
         if freeze_roll:
             # Four unknowns for five constraints: the solver finds the best
             # position it can reach with the jaws held still, and reports the

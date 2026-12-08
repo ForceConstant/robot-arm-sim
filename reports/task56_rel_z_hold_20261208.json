@@ -1,0 +1,2990 @@
+{
+  "schema": "task56-rel-z-hold/1",
+  "date": "2026-12-08",
+  "target_square": "e4",
+  "target_xy_mm": [
+    14.0,
+    -14.0
+  ],
+  "start_z_mm": 40.0,
+  "floor_mm": 38.0,
+  "legs_per_phase": 8,
+  "phases": {
+    "control": {
+      "z_hold_requested": false,
+      "legs": [
+        {
+          "label": "control leg 1/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -12.81,
+            "shoulder_lift": -5.52,
+            "elbow_flex": 24.13,
+            "wrist_flex": 77.43,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            16.7,
+            -12.2,
+            40.0
+          ],
+          "joints_deg": {
+            "shoulder_pan": -12.75,
+            "shoulder_lift": -5.23,
+            "elbow_flex": 24.31,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 41.108,
+            "start_z_mm": 41.108,
+            "solved_z_mm": 41.11,
+            "achieved_z_mm": 40.071,
+            "solve_error_mm": 0.001,
+            "exec_error_mm": -1.038,
+            "total_error_mm": -1.037,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.11,
+                "error_mm": -0.001
+              }
+            ],
+            "ok": false
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              0.966,
+              0.983,
+              -1.037
+            ],
+            "residual_mm": [
+              -2.034,
+              0.983,
+              -1.037
+            ],
+            "error_mm": 2.49,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.322,
+            "before_mm": [
+              14.075,
+              -13.12,
+              41.108
+            ],
+            "after_mm": [
+              15.041,
+              -12.137,
+              40.071
+            ]
+          },
+          "clearance": "steps 3  worst |x| 11.4  |y| 15.6  min z 44.9   violations 0"
+        },
+        {
+          "label": "control leg 2/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -12.74,
+            "shoulder_lift": -6.55,
+            "elbow_flex": 25.67,
+            "wrist_flex": 77.4,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            16.7,
+            -7.2,
+            37.2
+          ],
+          "joints_deg": {
+            "shoulder_pan": -12.75,
+            "shoulder_lift": -5.41,
+            "elbow_flex": 25.8,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 40.035,
+            "start_z_mm": 40.035,
+            "solved_z_mm": 40.085,
+            "achieved_z_mm": 37.202,
+            "solve_error_mm": 0.05,
+            "exec_error_mm": -2.883,
+            "total_error_mm": -2.833,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 40.085,
+                "error_mm": -0.05
+              }
+            ],
+            "ok": false
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.033,
+              4.958,
+              -2.833
+            ],
+            "residual_mm": [
+              -0.033,
+              1.958,
+              -2.833
+            ],
+            "error_mm": 3.44,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 1.653,
+            "before_mm": [
+              16.749,
+              -12.158,
+              40.035
+            ],
+            "after_mm": [
+              16.716,
+              -7.2,
+              37.202
+            ]
+          },
+          "clearance": "steps 3  worst |x| 11.2  |y| 14.6  min z 44.0   violations 0"
+        },
+        {
+          "label": "control leg 3/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -13.8,
+            "shoulder_lift": -5.42,
+            "elbow_flex": 25.78,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.09,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            19.0,
+            -6.8,
+            36.5
+          ],
+          "joints_deg": {
+            "shoulder_pan": -13.63,
+            "shoulder_lift": -5.14,
+            "elbow_flex": 25.8,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 37.202,
+            "start_z_mm": 37.202,
+            "solved_z_mm": 37.202,
+            "achieved_z_mm": 37.171,
+            "solve_error_mm": 0.0,
+            "exec_error_mm": -0.03,
+            "total_error_mm": -0.03,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 37.202,
+                "error_mm": -0.0
+              }
+            ],
+            "ok": true
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              1.385,
+              -0.003,
+              -0.03
+            ],
+            "residual_mm": [
+              -1.615,
+              -0.003,
+              -0.03
+            ],
+            "error_mm": 1.62,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.462,
+            "before_mm": [
+              16.716,
+              -7.2,
+              37.202
+            ],
+            "after_mm": [
+              18.101,
+              -7.203,
+              37.171
+            ]
+          },
+          "clearance": "steps 3  worst |x| 14.0  |y| 9.4  min z 41.6   violations 0"
+        },
+        {
+          "label": "control leg 4/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -13.64,
+            "shoulder_lift": -6.46,
+            "elbow_flex": 27.16,
+            "wrist_flex": 77.39,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            18.9,
+            -1.4,
+            33.4
+          ],
+          "joints_deg": {
+            "shoulder_pan": -13.63,
+            "shoulder_lift": -5.14,
+            "elbow_flex": 27.3,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 36.538,
+            "start_z_mm": 36.538,
+            "solved_z_mm": 36.582,
+            "achieved_z_mm": 33.424,
+            "solve_error_mm": 0.044,
+            "exec_error_mm": -3.158,
+            "total_error_mm": -3.114,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 36.582,
+                "error_mm": -0.044
+              }
+            ],
+            "ok": false
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.122,
+              5.354,
+              -3.114
+            ],
+            "residual_mm": [
+              -0.122,
+              2.354,
+              -3.114
+            ],
+            "error_mm": 3.91,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 1.785,
+            "before_mm": [
+              19.042,
+              -6.789,
+              36.538
+            ],
+            "after_mm": [
+              18.919,
+              -1.435,
+              33.424
+            ]
+          },
+          "clearance": "steps 3  worst |x| 13.5  |y| 8.9  min z 41.0   violations 0"
+        },
+        {
+          "label": "control leg 5/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -14.69,
+            "shoulder_lift": -5.13,
+            "elbow_flex": 27.26,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            21.8,
+            -0.7,
+            32.6
+          ],
+          "joints_deg": {
+            "shoulder_pan": -14.77,
+            "shoulder_lift": -4.88,
+            "elbow_flex": 27.38,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 33.424,
+            "start_z_mm": 33.424,
+            "solved_z_mm": 33.427,
+            "achieved_z_mm": 33.03,
+            "solve_error_mm": 0.004,
+            "exec_error_mm": -0.397,
+            "total_error_mm": -0.393,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 33.427,
+                "error_mm": -0.004
+              }
+            ],
+            "ok": true
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              1.543,
+              0.451,
+              -0.393
+            ],
+            "residual_mm": [
+              -1.457,
+              0.451,
+              -0.393
+            ],
+            "error_mm": 1.58,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.514,
+            "before_mm": [
+              18.919,
+              -1.435,
+              33.424
+            ],
+            "after_mm": [
+              20.462,
+              -0.983,
+              33.03
+            ]
+          },
+          "clearance": "steps 3  worst |x| 16.2  |y| 3.3  min z 38.4   violations 0"
+        },
+        {
+          "label": "control leg 6/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -14.8,
+            "shoulder_lift": -6.19,
+            "elbow_flex": 28.75,
+            "wrist_flex": 77.38,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            21.6,
+            4.7,
+            30.1
+          ],
+          "joints_deg": {
+            "shoulder_pan": -14.77,
+            "shoulder_lift": -5.14,
+            "elbow_flex": 28.97,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 32.631,
+            "start_z_mm": 32.631,
+            "solved_z_mm": 32.67,
+            "achieved_z_mm": 30.056,
+            "solve_error_mm": 0.039,
+            "exec_error_mm": -2.614,
+            "total_error_mm": -2.575,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 32.67,
+                "error_mm": -0.039
+              }
+            ],
+            "ok": false
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.22,
+              5.353,
+              -2.575
+            ],
+            "residual_mm": [
+              -0.22,
+              2.353,
+              -2.575
+            ],
+            "error_mm": 3.49,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 1.784,
+            "before_mm": [
+              21.796,
+              -0.682,
+              32.631
+            ],
+            "after_mm": [
+              21.576,
+              4.671,
+              30.056
+            ]
+          },
+          "clearance": "steps 3  worst |x| 16.4  |y| 2.5  min z 37.7   violations 0"
+        },
+        {
+          "label": "control leg 7/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -15.84,
+            "shoulder_lift": -5.1,
+            "elbow_flex": 28.9,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.26,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            24.1,
+            5.2,
+            29.5
+          ],
+          "joints_deg": {
+            "shoulder_pan": -15.82,
+            "shoulder_lift": -4.88,
+            "elbow_flex": 28.97,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 30.056,
+            "start_z_mm": 30.056,
+            "solved_z_mm": 30.062,
+            "achieved_z_mm": 29.657,
+            "solve_error_mm": 0.006,
+            "exec_error_mm": -0.405,
+            "total_error_mm": -0.399,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 30.062,
+                "error_mm": -0.006
+              }
+            ],
+            "ok": true
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              1.911,
+              0.346,
+              -0.399
+            ],
+            "residual_mm": [
+              -1.089,
+              0.346,
+              -0.399
+            ],
+            "error_mm": 1.21,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.637,
+            "before_mm": [
+              21.576,
+              4.671,
+              30.056
+            ],
+            "after_mm": [
+              23.487,
+              5.016,
+              29.657
+            ]
+          },
+          "clearance": "steps 3  worst |x| 18.8  |y| 3.1  min z 35.6   violations 0"
+        },
+        {
+          "label": "control leg 8/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0,
+            "z_hold": false
+          },
+          "target_joints": {
+            "shoulder_pan": -15.87,
+            "shoulder_lift": -6.19,
+            "elbow_flex": 30.34,
+            "wrist_flex": 77.38,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            23.8,
+            10.7,
+            26.9
+          ],
+          "joints_deg": {
+            "shoulder_pan": -15.82,
+            "shoulder_lift": -5.05,
+            "elbow_flex": 30.55,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.5,
+            "y_mm": -35.0,
+            "z_mm": 444.8,
+            "yaw_deg": -171.12
+          },
+          "z_hold": {
+            "want_z_mm": 29.456,
+            "start_z_mm": 29.456,
+            "solved_z_mm": 29.489,
+            "achieved_z_mm": 26.861,
+            "solve_error_mm": 0.033,
+            "exec_error_mm": -2.628,
+            "total_error_mm": -2.595,
+            "attempts": [],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 29.489,
+                "error_mm": -0.033
+              }
+            ],
+            "ok": false
+          },
+          "take_up": {
+            "deg": 0.0,
+            "applied": false,
+            "reason": "off (default is off; pass take_up: true to pre-load)",
+            "moving": []
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.332,
+              5.534,
+              -2.595
+            ],
+            "residual_mm": [
+              -0.332,
+              2.534,
+              -2.595
+            ],
+            "error_mm": 3.64,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 1.845,
+            "before_mm": [
+              24.109,
+              5.192,
+              29.456
+            ],
+            "after_mm": [
+              23.778,
+              10.726,
+              26.861
+            ]
+          },
+          "clearance": "steps 3  worst |x| 18.7  |y| 6.4  min z 35.1   violations 0"
+        }
+      ],
+      "z_before_mm": [
+        41.1,
+        40.0,
+        37.2,
+        36.5,
+        33.4,
+        32.6,
+        30.1,
+        29.5
+      ],
+      "z_after_mm": [
+        40.0,
+        37.2,
+        36.5,
+        33.4,
+        32.6,
+        30.1,
+        29.5,
+        26.9
+      ],
+      "per_leg_dz_mm": [
+        -1.1,
+        -2.8,
+        -0.7,
+        -3.1,
+        -0.8,
+        -2.5,
+        -0.6,
+        -2.6
+      ],
+      "cumulative_dz_mm": -14.2,
+      "max_abs_leg_dz_mm": 3.1,
+      "pass_per_leg": false,
+      "pass_cumulative": false,
+      "pass": false
+    },
+    "guard": {
+      "request": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 25.0,
+        "tolerance_mm": 2.0,
+        "min_tip_z_mm": 38.0
+      },
+      "reply": {
+        "http_error": 409,
+        "detail": {
+          "error": "tip floor: target tip z 25.00 mm is below min_tip_z_mm 38.00 mm",
+          "reason": "tip_floor",
+          "report": {
+            "requested_z_mm": 25.0,
+            "start_tip_z_mm": 26.860831827922873,
+            "min_tip_z_mm": 38.0
+          }
+        },
+        "error": "tip floor: target tip z 25.00 mm is below min_tip_z_mm 38.00 mm",
+        "reason": "tip_floor",
+        "report": {
+          "requested_z_mm": 25.0,
+          "start_tip_z_mm": 26.860831827922873,
+          "min_tip_z_mm": 38.0
+        }
+      },
+      "reason": "tip_floor",
+      "error": "tip floor: target tip z 25.00 mm is below min_tip_z_mm 38.00 mm",
+      "http_error": 409,
+      "tip_before_mm": [
+        23.8,
+        10.7,
+        26.9
+      ],
+      "tip_after_mm": [
+        23.8,
+        10.7,
+        26.9
+      ],
+      "max_joint_move_deg": 0.0,
+      "settle_before": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "settle_after": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "refused": true,
+      "no_motion": true,
+      "pass": true
+    },
+    "fixed": {
+      "z_hold_requested": null,
+      "legs": [
+        {
+          "label": "fixed leg 1/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -12.63,
+            "shoulder_lift": -5.61,
+            "elbow_flex": 23.78,
+            "wrist_flex": 77.43,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            17.3,
+            -14.2,
+            41.5
+          ],
+          "joints_deg": {
+            "shoulder_pan": -12.75,
+            "shoulder_lift": -5.41,
+            "elbow_flex": 23.78,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 41.944,
+            "start_z_mm": 41.944,
+            "solved_z_mm": 41.943,
+            "achieved_z_mm": 41.469,
+            "solve_error_mm": -0.001,
+            "exec_error_mm": -0.474,
+            "total_error_mm": -0.474,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  16.343,
+                  -14.208,
+                  41.49
+                ],
+                "error_mm": [
+                  0.769,
+                  -0.203,
+                  0.453
+                ],
+                "settle": {
+                  "moved_deg": 0.17,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.227,
+                  -0.698,
+                  0.004,
+                  0.024,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.943,
+                "error_mm": 0.001
+              }
+            ],
+            "ok": true
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              3.209,
+              0.196,
+              -0.474
+            ],
+            "residual_mm": [
+              0.209,
+              0.196,
+              -0.474
+            ],
+            "error_mm": 0.55,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 1.07,
+            "before_mm": [
+              14.111,
+              -14.411,
+              41.944
+            ],
+            "after_mm": [
+              17.32,
+              -14.215,
+              41.469
+            ]
+          },
+          "clearance": "steps 3  worst |x| 10.9  |y| 17.0  min z 45.8   violations 0"
+        },
+        {
+          "label": "fixed leg 2/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -12.75,
+            "shoulder_lift": -6.73,
+            "elbow_flex": 25.14,
+            "wrist_flex": 77.4,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            17.3,
+            -11.3,
+            42.0
+          ],
+          "joints_deg": {
+            "shoulder_pan": -12.75,
+            "shoulder_lift": -7.16,
+            "elbow_flex": 25.36,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 41.469,
+            "start_z_mm": 41.469,
+            "solved_z_mm": 41.521,
+            "achieved_z_mm": 42.027,
+            "solve_error_mm": 0.052,
+            "exec_error_mm": 0.506,
+            "total_error_mm": 0.558,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  17.272,
+                  -8.962,
+                  38.359
+                ],
+                "error_mm": [
+                  0.048,
+                  -2.253,
+                  3.11
+                ],
+                "settle": {
+                  "moved_deg": 0.0,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  0.004,
+                  -1.649,
+                  -0.222,
+                  -0.006,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.521,
+                "error_mm": -0.052
+              }
+            ],
+            "ok": true
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              0.023,
+              2.952,
+              0.558
+            ],
+            "residual_mm": [
+              0.023,
+              -0.048,
+              0.558
+            ],
+            "error_mm": 0.56,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 0.984,
+            "before_mm": [
+              17.32,
+              -14.215,
+              41.469
+            ],
+            "after_mm": [
+              17.343,
+              -11.264,
+              42.027
+            ]
+          },
+          "clearance": "steps 3  worst |x| 11.2  |y| 16.8  min z 45.5   violations 0"
+        },
+        {
+          "label": "fixed leg 3/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -13.8,
+            "shoulder_lift": -7.16,
+            "elbow_flex": 25.34,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            20.4,
+            -10.7,
+            41.4
+          ],
+          "joints_deg": {
+            "shoulder_pan": -13.89,
+            "shoulder_lift": -6.99,
+            "elbow_flex": 25.45,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 42.027,
+            "start_z_mm": 42.027,
+            "solved_z_mm": 42.025,
+            "achieved_z_mm": 41.356,
+            "solve_error_mm": -0.002,
+            "exec_error_mm": -0.669,
+            "total_error_mm": -0.672,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  19.73,
+                  -10.574,
+                  41.163
+                ],
+                "error_mm": [
+                  0.614,
+                  -0.69,
+                  0.865
+                ],
+                "settle": {
+                  "moved_deg": 0.27,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.166,
+                  -0.762,
+                  -0.115,
+                  0.026,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 42.025,
+                "error_mm": 0.002
+              }
+            ],
+            "ok": false
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              3.103,
+              0.57,
+              -0.672
+            ],
+            "residual_mm": [
+              0.103,
+              0.57,
+              -0.672
+            ],
+            "error_mm": 0.89,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 1.034,
+            "before_mm": [
+              17.343,
+              -11.264,
+              42.027
+            ],
+            "after_mm": [
+              20.446,
+              -10.694,
+              41.356
+            ]
+          },
+          "clearance": "steps 3  worst |x| 14.1  |y| 13.9  min z 46.3   violations 0"
+        },
+        {
+          "label": "fixed leg 4/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -13.91,
+            "shoulder_lift": -8.32,
+            "elbow_flex": 26.79,
+            "wrist_flex": 77.43,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            20.4,
+            -8.3,
+            42.2
+          ],
+          "joints_deg": {
+            "shoulder_pan": -13.89,
+            "shoulder_lift": -8.75,
+            "elbow_flex": 26.86,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 41.356,
+            "start_z_mm": 41.356,
+            "solved_z_mm": 41.404,
+            "achieved_z_mm": 42.226,
+            "solve_error_mm": 0.048,
+            "exec_error_mm": 0.822,
+            "total_error_mm": 0.87,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  20.307,
+                  -6.033,
+                  38.616
+                ],
+                "error_mm": [
+                  0.14,
+                  -1.661,
+                  2.74
+                ],
+                "settle": {
+                  "moved_deg": 0.0,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.017,
+                  -1.657,
+                  -0.074,
+                  0.024,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.404,
+                "error_mm": -0.048
+              }
+            ],
+            "ok": false
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.017,
+              2.354,
+              0.87
+            ],
+            "residual_mm": [
+              -0.017,
+              -0.646,
+              0.87
+            ],
+            "error_mm": 1.08,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.785,
+            "before_mm": [
+              20.446,
+              -10.694,
+              41.356
+            ],
+            "after_mm": [
+              20.429,
+              -8.34,
+              42.226
+            ]
+          },
+          "clearance": "steps 3  worst |x| 14.3  |y| 13.3  min z 45.7   violations 0"
+        },
+        {
+          "label": "fixed leg 5/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -14.95,
+            "shoulder_lift": -8.73,
+            "elbow_flex": 26.81,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            23.2,
+            -7.7,
+            41.5
+          ],
+          "joints_deg": {
+            "shoulder_pan": -14.95,
+            "shoulder_lift": -8.57,
+            "elbow_flex": 26.95,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 42.226,
+            "start_z_mm": 42.226,
+            "solved_z_mm": 42.223,
+            "achieved_z_mm": 41.542,
+            "solve_error_mm": -0.003,
+            "exec_error_mm": -0.682,
+            "total_error_mm": -0.684,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  23.228,
+                  -7.461,
+                  41.154
+                ],
+                "error_mm": [
+                  0.201,
+                  -0.879,
+                  1.072
+                ],
+                "settle": {
+                  "moved_deg": 0.36,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.004,
+                  -0.826,
+                  -0.143,
+                  0.028,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 42.223,
+                "error_mm": 0.003
+              }
+            ],
+            "ok": false
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              2.818,
+              0.636,
+              -0.684
+            ],
+            "residual_mm": [
+              -0.182,
+              0.636,
+              -0.684
+            ],
+            "error_mm": 0.95,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 0.939,
+            "before_mm": [
+              20.429,
+              -8.34,
+              42.226
+            ],
+            "after_mm": [
+              23.246,
+              -7.704,
+              41.542
+            ]
+          },
+          "clearance": "steps 3  worst |x| 17.1  |y| 11.0  min z 46.8   violations 0"
+        },
+        {
+          "label": "fixed leg 6/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -14.99,
+            "shoulder_lift": -9.9,
+            "elbow_flex": 28.26,
+            "wrist_flex": 77.47,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            23.2,
+            -5.1,
+            42.1
+          ],
+          "joints_deg": {
+            "shoulder_pan": -14.95,
+            "shoulder_lift": -10.33,
+            "elbow_flex": 28.44,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 41.542,
+            "start_z_mm": 41.542,
+            "solved_z_mm": 41.586,
+            "achieved_z_mm": 42.134,
+            "solve_error_mm": 0.045,
+            "exec_error_mm": 0.547,
+            "total_error_mm": 0.592,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  22.994,
+                  -2.65,
+                  38.439
+                ],
+                "error_mm": [
+                  0.253,
+                  -2.054,
+                  3.103
+                ],
+                "settle": {
+                  "moved_deg": 0.0,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.037,
+                  -1.745,
+                  -0.177,
+                  0.055,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.586,
+                "error_mm": -0.045
+              }
+            ],
+            "ok": true
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.076,
+              2.63,
+              0.592
+            ],
+            "residual_mm": [
+              -0.076,
+              -0.37,
+              0.592
+            ],
+            "error_mm": 0.7,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 0.877,
+            "before_mm": [
+              23.246,
+              -7.704,
+              41.542
+            ],
+            "after_mm": [
+              23.17,
+              -5.074,
+              42.134
+            ]
+          },
+          "clearance": "steps 3  worst |x| 17.1  |y| 10.3  min z 46.2   violations 0"
+        },
+        {
+          "label": "fixed leg 7/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dx_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -16.03,
+            "shoulder_lift": -10.28,
+            "elbow_flex": 28.36,
+            "wrist_flex": 77.44,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            25.9,
+            -4.5,
+            41.3
+          ],
+          "joints_deg": {
+            "shoulder_pan": -16.0,
+            "shoulder_lift": -9.98,
+            "elbow_flex": 28.44,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 42.134,
+            "start_z_mm": 42.134,
+            "solved_z_mm": 42.134,
+            "achieved_z_mm": 41.283,
+            "solve_error_mm": -0.0,
+            "exec_error_mm": -0.851,
+            "total_error_mm": -0.851,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  25.888,
+                  -4.458,
+                  41.283
+                ],
+                "error_mm": [
+                  0.282,
+                  -0.616,
+                  0.851
+                ],
+                "settle": {
+                  "moved_deg": 0.0,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.033,
+                  -0.802,
+                  -0.079,
+                  0.028,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 42.134,
+                "error_mm": 0.0
+              }
+            ],
+            "ok": false
+          },
+          "achieved": {
+            "commanded_mm": [
+              3.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              2.718,
+              0.616,
+              -0.851
+            ],
+            "residual_mm": [
+              -0.282,
+              0.616,
+              -0.851
+            ],
+            "error_mm": 1.09,
+            "tolerance_mm": 1.0,
+            "within_goal": false,
+            "frac_of_command": 0.906,
+            "before_mm": [
+              23.17,
+              -5.074,
+              42.134
+            ],
+            "after_mm": [
+              25.888,
+              -4.458,
+              41.283
+            ]
+          },
+          "clearance": "steps 3  worst |x| 19.9  |y| 7.7  min z 47.0   violations 0"
+        },
+        {
+          "label": "fixed leg 8/8",
+          "body": {
+            "mode": "rel",
+            "tolerance_mm": 1.0,
+            "tolerance_deg": 1.5,
+            "dy_mm": 3.0
+          },
+          "target_joints": {
+            "shoulder_pan": -16.06,
+            "shoulder_lift": -11.32,
+            "elbow_flex": 29.73,
+            "wrist_flex": 77.49,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "settle": {
+            "moved_deg": 0.0,
+            "moved_px": 0.0,
+            "settled": true
+          },
+          "tip_mm": [
+            25.8,
+            -2.1,
+            42.0
+          ],
+          "joints_deg": {
+            "shoulder_pan": -16.0,
+            "shoulder_lift": -11.74,
+            "elbow_flex": 29.85,
+            "wrist_flex": 77.41,
+            "wrist_roll": 0.18,
+            "gripper": 73.52
+          },
+          "gripper_deg": 73.52,
+          "board": {
+            "x_mm": -5.0,
+            "y_mm": -34.9,
+            "z_mm": 445.0,
+            "yaw_deg": -171.24
+          },
+          "z_hold": {
+            "want_z_mm": 41.283,
+            "start_z_mm": 41.283,
+            "solved_z_mm": 41.325,
+            "achieved_z_mm": 41.969,
+            "solve_error_mm": 0.042,
+            "exec_error_mm": 0.644,
+            "total_error_mm": 0.686,
+            "attempts": [
+              {
+                "attempt": 0,
+                "measured_mm": [
+                  25.593,
+                  -0.068,
+                  38.916
+                ],
+                "error_mm": [
+                  0.295,
+                  -1.389,
+                  2.367
+                ],
+                "settle": {
+                  "moved_deg": 0.0,
+                  "moved_px": 0.0,
+                  "settled": true
+                },
+                "pushed_residual_deg": [
+                  -0.058,
+                  -1.493,
+                  -0.117,
+                  0.082,
+                  0.0
+                ],
+                "limit_blocked": true
+              }
+            ],
+            "solve_trail": [
+              {
+                "attempt": 0,
+                "solved_tip_z_mm": 41.325,
+                "error_mm": -0.042
+              }
+            ],
+            "ok": false
+          },
+          "achieved": {
+            "commanded_mm": [
+              0.0,
+              3.0,
+              0.0
+            ],
+            "achieved_mm": [
+              -0.106,
+              2.35,
+              0.686
+            ],
+            "residual_mm": [
+              -0.106,
+              -0.65,
+              0.686
+            ],
+            "error_mm": 0.95,
+            "tolerance_mm": 1.0,
+            "within_goal": true,
+            "frac_of_command": 0.783,
+            "before_mm": [
+              25.888,
+              -4.458,
+              41.283
+            ],
+            "after_mm": [
+              25.782,
+              -2.107,
+              41.969
+            ]
+          },
+          "clearance": "steps 3  worst |x| 19.8  |y| 7.0  min z 46.3   violations 0"
+        }
+      ],
+      "z_before_mm": [
+        41.9,
+        41.5,
+        42.0,
+        41.4,
+        42.2,
+        41.5,
+        42.1,
+        41.3
+      ],
+      "z_after_mm": [
+        41.5,
+        42.0,
+        41.4,
+        42.2,
+        41.5,
+        42.1,
+        41.3,
+        42.0
+      ],
+      "per_leg_dz_mm": [
+        -0.4,
+        0.5,
+        -0.6,
+        0.8,
+        -0.7,
+        0.6,
+        -0.8,
+        0.7
+      ],
+      "cumulative_dz_mm": 0.1,
+      "max_abs_leg_dz_mm": 0.8,
+      "pass_per_leg": true,
+      "pass_cumulative": true,
+      "pass": true
+    }
+  },
+  "console_board": {
+    "x_mm": -5.4,
+    "y_mm": -35.0,
+    "z_mm": 444.8,
+    "yaw_deg": -171.17
+  },
+  "bridge_armed": true,
+  "descend": [
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -12.33,
+        "shoulder_lift": -3.74,
+        "elbow_flex": 21.1,
+        "wrist_flex": 77.84,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.18,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.0,
+        -13.7,
+        41.3
+      ],
+      "joints_deg": {
+        "shoulder_pan": -12.22,
+        "shoulder_lift": -3.47,
+        "elbow_flex": 21.23,
+        "wrist_flex": 77.93,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -0.956,
+          -8.608,
+          -54.931
+        ],
+        "achieved_mm": [
+          -1.274,
+          -6.959,
+          -55.893
+        ],
+        "residual_mm": [
+          -0.318,
+          1.649,
+          -0.962
+        ],
+        "error_mm": 1.94,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.013,
+        "before_mm": [
+          14.271,
+          -6.159,
+          97.248
+        ],
+        "after_mm": [
+          12.998,
+          -13.118,
+          41.355
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.0  |y| 23.7  min z 47.0   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.59,
+        "shoulder_lift": -5.72,
+        "elbow_flex": 23.71,
+        "wrist_flex": 77.27,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.9,
+        -14.1,
+        41.8
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.78,
+        "shoulder_lift": -5.49,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.7,
+        "y_mm": -34.8,
+        "z_mm": 444.9,
+        "yaw_deg": -171.11
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -3.681,
+          -4.134,
+          -56.025
+        ],
+        "achieved_mm": [
+          -3.173,
+          -2.073,
+          -56.742
+        ],
+        "residual_mm": [
+          0.509,
+          2.061,
+          -0.717
+        ],
+        "error_mm": 2.24,
+        "tolerance_mm": 2.0,
+        "within_goal": false,
+        "frac_of_command": 1.009,
+        "before_mm": [
+          17.09,
+          -10.968,
+          98.539
+        ],
+        "after_mm": [
+          13.917,
+          -13.041,
+          41.797
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.4  |y| 21.2  min z 46.3   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.61,
+        "shoulder_lift": -5.75,
+        "elbow_flex": 23.72,
+        "wrist_flex": 77.29,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.8,
+        -13.8,
+        41.5
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.78,
+        "shoulder_lift": -5.49,
+        "elbow_flex": 23.87,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.7,
+        "y_mm": -34.8,
+        "z_mm": 445.0,
+        "yaw_deg": -171.12
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.184,
+          -4.047,
+          -56.02
+        ],
+        "achieved_mm": [
+          -2.714,
+          -2.816,
+          -56.974
+        ],
+        "residual_mm": [
+          0.47,
+          1.23,
+          -0.953
+        ],
+        "error_mm": 1.63,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.015,
+        "before_mm": [
+          16.536,
+          -11.006,
+          98.496
+        ],
+        "after_mm": [
+          13.822,
+          -13.823,
+          41.522
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.0  |y| 21.2  min z 46.3   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.51,
+        "shoulder_lift": -5.76,
+        "elbow_flex": 23.76,
+        "wrist_flex": 77.25,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.08,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.6,
+        -14.0,
+        41.5
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.6,
+        "shoulder_lift": -5.41,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.4,
+        "y_mm": -34.8,
+        "z_mm": 445.0,
+        "yaw_deg": -171.16
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -4.218,
+          -3.982,
+          -56.209
+        ],
+        "achieved_mm": [
+          -3.955,
+          -2.714,
+          -57.142
+        ],
+        "residual_mm": [
+          0.264,
+          1.268,
+          -0.934
+        ],
+        "error_mm": 1.6,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.015,
+        "before_mm": [
+          17.592,
+          -11.066,
+          98.685
+        ],
+        "after_mm": [
+          13.637,
+          -13.78,
+          41.543
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.7  |y| 21.2  min z 46.2   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.52,
+        "shoulder_lift": -5.72,
+        "elbow_flex": 23.74,
+        "wrist_flex": 77.24,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.6,
+        -14.0,
+        41.7
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.6,
+        "shoulder_lift": -5.41,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.5,
+        "y_mm": -34.8,
+        "z_mm": 444.8,
+        "yaw_deg": -171.18
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.737,
+          -4.04,
+          -56.136
+        ],
+        "achieved_mm": [
+          -3.477,
+          -2.999,
+          -56.946
+        ],
+        "residual_mm": [
+          0.26,
+          1.041,
+          -0.81
+        ],
+        "error_mm": 1.34,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.013,
+        "before_mm": [
+          17.1,
+          -11.014,
+          98.612
+        ],
+        "after_mm": [
+          13.623,
+          -14.012,
+          41.667
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.2  |y| 21.2  min z 46.2   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.53,
+        "shoulder_lift": -5.82,
+        "elbow_flex": 23.87,
+        "wrist_flex": 77.22,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        14.5,
+        -13.3,
+        41.3
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.78,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 24.13,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.1,
+        "y_mm": -35.0,
+        "z_mm": 444.8,
+        "yaw_deg": -171.31
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.895,
+          -3.807,
+          -56.401
+        ],
+        "achieved_mm": [
+          -3.198,
+          -2.007,
+          -57.546
+        ],
+        "residual_mm": [
+          0.697,
+          1.799,
+          -1.145
+        ],
+        "error_mm": 2.24,
+        "tolerance_mm": 2.0,
+        "within_goal": false,
+        "frac_of_command": 1.017,
+        "before_mm": [
+          17.734,
+          -11.254,
+          98.839
+        ],
+        "after_mm": [
+          14.537,
+          -13.261,
+          41.292
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.4  |y| 21.1  min z 46.1   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.51,
+        "shoulder_lift": -5.79,
+        "elbow_flex": 23.79,
+        "wrist_flex": 77.26,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.6,
+        -13.7,
+        41.6
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.6,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 23.96,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.5,
+        "y_mm": -34.9,
+        "z_mm": 444.9,
+        "yaw_deg": -171.2
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.776,
+          -3.897,
+          -56.403
+        ],
+        "achieved_mm": [
+          -3.472,
+          -2.582,
+          -57.158
+        ],
+        "residual_mm": [
+          0.304,
+          1.315,
+          -0.755
+        ],
+        "error_mm": 1.55,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.011,
+        "before_mm": [
+          17.092,
+          -11.112,
+          98.728
+        ],
+        "after_mm": [
+          13.62,
+          -13.694,
+          41.571
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.2  |y| 21.2  min z 46.3   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.57,
+        "shoulder_lift": -5.77,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.25,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        14.0,
+        -13.7,
+        41.5
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.78,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 23.96,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.6,
+        "y_mm": -34.8,
+        "z_mm": 445.0,
+        "yaw_deg": -171.04
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -4.066,
+          -3.974,
+          -56.135
+        ],
+        "achieved_mm": [
+          -3.445,
+          -2.583,
+          -57.158
+        ],
+        "residual_mm": [
+          0.621,
+          1.391,
+          -1.023
+        ],
+        "error_mm": 1.83,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.016,
+        "before_mm": [
+          17.438,
+          -11.07,
+          98.609
+        ],
+        "after_mm": [
+          13.993,
+          -13.653,
+          41.451
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.7  |y| 21.2  min z 46.2   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.51,
+        "shoulder_lift": -5.8,
+        "elbow_flex": 23.86,
+        "wrist_flex": 77.2,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.08,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.9,
+        -13.2,
+        41.4
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.69,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 24.13,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.4,
+        "y_mm": -35.0,
+        "z_mm": 444.8,
+        "yaw_deg": -171.15
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.95,
+          -3.843,
+          -56.42
+        ],
+        "achieved_mm": [
+          -3.434,
+          -1.757,
+          -57.538
+        ],
+        "residual_mm": [
+          0.516,
+          2.086,
+          -1.118
+        ],
+        "error_mm": 2.42,
+        "tolerance_mm": 2.0,
+        "within_goal": false,
+        "frac_of_command": 1.016,
+        "before_mm": [
+          17.317,
+          -11.214,
+          98.907
+        ],
+        "after_mm": [
+          13.883,
+          -12.971,
+          41.37
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.4  |y| 21.2  min z 46.1   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.53,
+        "shoulder_lift": -5.83,
+        "elbow_flex": 23.9,
+        "wrist_flex": 77.19,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        14.1,
+        -13.1,
+        41.1
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.78,
+        "shoulder_lift": -5.49,
+        "elbow_flex": 24.13,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.5,
+        "y_mm": -35.0,
+        "z_mm": 444.8,
+        "yaw_deg": -171.12
+      },
+      "z_hold": null,
+      "take_up": {
+        "deg": 0.0,
+        "applied": false,
+        "reason": "off (default is off; pass take_up: true to pre-load)",
+        "moving": []
+      },
+      "achieved": {
+        "commanded_mm": [
+          -3.917,
+          -3.801,
+          -56.397
+        ],
+        "achieved_mm": [
+          -3.19,
+          -1.872,
+          -57.761
+        ],
+        "residual_mm": [
+          0.727,
+          1.93,
+          -1.364
+        ],
+        "error_mm": 2.47,
+        "tolerance_mm": 2.0,
+        "within_goal": false,
+        "frac_of_command": 1.021,
+        "before_mm": [
+          17.265,
+          -11.248,
+          98.869
+        ],
+        "after_mm": [
+          14.075,
+          -13.12,
+          41.108
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.4  |y| 21.1  min z 46.1   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.53,
+        "shoulder_lift": -5.78,
+        "elbow_flex": 23.73,
+        "wrist_flex": 77.31,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        13.9,
+        -14.4,
+        42.0
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.69,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.4,
+        "y_mm": -34.9,
+        "z_mm": 444.9,
+        "yaw_deg": -171.17
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -3.72,
+          -3.948,
+          -56.103
+        ],
+        "achieved_mm": [
+          -3.223,
+          -3.248,
+          -56.543
+        ],
+        "residual_mm": [
+          0.497,
+          0.701,
+          -0.441
+        ],
+        "error_mm": 0.97,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.006,
+        "before_mm": [
+          17.082,
+          -11.114,
+          98.586
+        ],
+        "after_mm": [
+          13.859,
+          -14.361,
+          42.043
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.2  |y| 21.1  min z 46.4   violations 0"
+    },
+    {
+      "label": "descend z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 2.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.51,
+        "shoulder_lift": -5.84,
+        "elbow_flex": 23.8,
+        "wrist_flex": 77.3,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "tip_mm": [
+        14.1,
+        -14.4,
+        41.9
+      ],
+      "joints_deg": {
+        "shoulder_pan": -11.6,
+        "shoulder_lift": -5.58,
+        "elbow_flex": 23.78,
+        "wrist_flex": 77.41,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "gripper_deg": 73.52,
+      "board": {
+        "x_mm": -5.0,
+        "y_mm": -34.9,
+        "z_mm": 445.0,
+        "yaw_deg": -171.24
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -3.972,
+          -3.824,
+          -56.195
+        ],
+        "achieved_mm": [
+          -3.707,
+          -3.202,
+          -56.744
+        ],
+        "residual_mm": [
+          0.265,
+          0.621,
+          -0.549
+        ],
+        "error_mm": 0.87,
+        "tolerance_mm": 2.0,
+        "within_goal": true,
+        "frac_of_command": 1.009,
+        "before_mm": [
+          17.818,
+          -11.209,
+          98.688
+        ],
+        "after_mm": [
+          14.111,
+          -14.411,
+          41.944
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 12  worst |x| 10.4  |y| 21.1  min z 46.4   violations 0"
+    }
+  ],
+  "finished_at": "2026-12-08T12:21:39",
+  "title": "Task 56 - lateral rel z loss: root cause, tip z-hold, tip floor",
+  "rig": {
+    "host": "cachyos (BC-250)",
+    "bridge": "192.168.1.167:8100",
+    "console": "127.0.0.1:8080",
+    "service": "robot-live.service",
+    "gripper_deg": 73.52,
+    "gripper_commanded": false
+  },
+  "root_cause": {
+    "summary": "execution dominates at 40 mm; a solver bound margin explains the 90-100 mm posture; the flange-vs-tip transform is exact and is not a cause",
+    "a_flange_vs_tip_mm": 0.0,
+    "a_note": "a flange translation with the orientation held is an exact tip translation; the defect was that the solve and the gate graded the flange, so a miss reached the arm unchecked",
+    "b_solver_margin_mm": -1.6,
+    "b_note": "wrist_flex 98.07 deg vs a 98.79 deg limit; _bounds(1.6) clipped the seed to 97.19 and the solve missed 1.6 mm of z. Fixed by widening the box to include the held joint; now 0.03 mm.",
+    "c_execution": {
+      "lift_settle_short_deg": 1.0,
+      "tip_z_per_deg_mm": 1.9,
+      "measured_rel_dz": {
+        "-2": -2.0,
+        "-8": -8.0,
+        "+2": 0.1,
+        "+3": 0.2,
+        "+5": 1.1,
+        "+8": 3.3
+      },
+      "band_mm": 3.5,
+      "note": "down is gravity-assisted and exact; up is swallowed until the command passes ~3.5 mm. A 3 mm lateral leg needs ~1.3 deg of lift, so it sits inside the band and lands 2.5-3.1 mm low on the y legs (0.6-1.1 on x)."
+    }
+  },
+  "rejected": {
+    "take_up_true": {
+      "result": "y leg lost 6.8 mm",
+      "verdict": "worse"
+    },
+    "tip_space_reask": {
+      "asked_mm": 2.86,
+      "moved_mm": 0.52,
+      "side_effect": "y ran +39 mm over 8 legs"
+    },
+    "tip_reask_lead_all_joints": {
+      "result": "+3 mm step became +4.7 mm"
+    },
+    "joint_space_trim": {
+      "result": "one trim per leg; 2.87 -> 0.24 mm",
+      "verdict": "shipped"
+    }
+  },
+  "prefix_control_old_code": {
+    "note": "the first 8-leg run, taken before the service was restarted onto the fixed code (old app + old kinematics), z_hold false",
+    "per_leg_dz_mm": [
+      -1.0,
+      -2.7,
+      -0.5,
+      -3.0,
+      -0.8,
+      -3.0,
+      -0.8,
+      -2.3
+    ],
+    "cumulative_dz_mm": -14.1,
+    "max_abs_leg_dz_mm": 3.0,
+    "repeat_fixed_40mm": {
+      "per_leg_dz_mm": [
+        -0.4,
+        0.5,
+        -0.6,
+        0.6,
+        -0.8,
+        1.0,
+        -0.9,
+        0.1
+      ],
+      "cumulative_dz_mm": -0.5,
+      "max_abs_leg_dz_mm": 1.0,
+      "pass": true
+    }
+  },
+  "tests": {
+    "new_file": "tests/test_task56_rel_z_hold.py",
+    "new_tests": 14,
+    "result": "14 passed",
+    "related": "tests/test_task27_lift_grading.py, test_rig_profile_contract.py, test_tool_orientation.py, test_play_model.py: 57 passed, 15 skipped",
+    "preexisting_failures": [
+      "tests/test_frame_pins.py::test_rig_state_snapshot_matches_manifest (board.json canonical drift)",
+      "MuJoCo EGL abort in test_board_registration.py and test_hand_eye.py"
+    ]
+  },
+  "accepted": {
+    "legs_8_at_40mm": {
+      "pass": true,
+      "per_leg": [
+        -0.4,
+        0.5,
+        -0.6,
+        0.8,
+        -0.7,
+        0.6,
+        -0.8,
+        0.7
+      ],
+      "cumulative": 0.1
+    },
+    "guard": true,
+    "settle_helper": true,
+    "tests": true
+  },
+  "promoted_at": "2026-12-08T12:22:46"
+}

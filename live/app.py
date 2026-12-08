@@ -36,6 +36,8 @@ from starlette.concurrency import run_in_threadpool
 import camera_yaw
 import move_grading
 import play_model
+import rel_hold
+import settle
 from aim import (CameraMount, PlaneTracker, aim_translation,
                  evaluate as aim_evaluate, evaluate_frame as aim_evaluate_frame,
                  plane_from_solution)
@@ -95,6 +97,24 @@ class StuckError(BridgeError):
     request (unknown mode, missing field) stays a plain ``BridgeError`` — it is
     not something driving the arm home would fix.
     """
+
+
+class FloorError(BridgeError):
+    """A tip height below the caller's declared floor.
+
+    Task 56: ``min_tip_z_mm`` is a per-request floor, checked before the leg
+    solves and again on the settled achieved tip.  The refusal is named
+    (``reason: tip_floor``) and carries the numbers, so a caller can tell a
+    floor refusal from an unreachable pose.  Deliberately not a ``StuckError``:
+    driving home does not fix a request that is outside the envelope, and the
+    point is that the move does not happen.
+    """
+
+    def __init__(self, message: str, *, reason: str = "tip_floor",
+                 report: dict | None = None) -> None:
+        super().__init__(message)
+        self.reason = str(reason)
+        self.report = dict(report or {})
 
 
 class GoalError(BridgeError):
@@ -1827,40 +1847,10 @@ class Live:
             # untouched; this is the mode that says "put the aim there".
             return self._aim_point_locked(body, state, start)
         elif mode == "rel":
-            # Nudge the tool along the board axes while keeping the current
-            # orientation.  Needs the board's axes, not its origin, so it
-            # works before the board pose has been derived.
-            delta = np.array([float(body.get("dx_mm", 0.0)),
-                              float(body.get("dy_mm", 0.0)),
-                              float(body.get("dz_mm", 0.0))]) / 1000.0
-            if float(np.linalg.norm(delta)) <= 1e-9:
-                raise BridgeError("a relative move needs dx_mm, dy_mm or dz_mm")
-            if float(np.linalg.norm(delta)) > 0.12:
-                raise BridgeError("a relative move is limited to 120 mm")
-            current = self.kinematics.fk(
-                [float(state["joints"][n]) for n in JOINTS])
-            goal = current.copy()
-            goal[:3, 3] = current[:3, 3] + self.kinematics.board[:3, :3] @ delta
-            solved = self.solver.solve_multi(
-                goal, start, freeze_roll=bool(body.get("roll_lock", True)))
-            # A small nudge near the edge of reach lands a few millimetres
-            # short; tolerate that rather than refusing the whole move.
-            # Task 27: that default budget is as large as a 5 mm step, so it
-            # grades the SOLVE, not the motion.  A caller that cares passes
-            # tolerance_mm / min_dz_frac; with neither key this is byte-for-byte
-            # today's acceptance.
-            legacy_allowed = max(5.0, 0.6 * float(np.linalg.norm(delta)) * 1000.0)
-            allowed, allow_deg, _explicit = move_grading.leg_tolerance(
-                body, legacy_mm=legacy_allowed, legacy_deg=3.0)
-            if (solved["position_error_mm"] > allowed
-                    or solved["approach_error_deg"] > allow_deg):
-                raise BridgeError(
-                    "no reachable pose: off by "
-                    f"{solved['position_error_mm']} mm / "
-                    f"{solved['approach_error_deg']} deg")
-            target = [float(solved["joints_deg"][name]) for name in JOINTS]
-            detail = solved
-            goal_mm = (delta * 1000.0).tolist()
+            # Nudge the tool along the board axes with the jaw-tip height held
+            # (task 56).  Needs the board's axes, not its origin, so it works
+            # before the board pose has been derived.
+            return self._rel_locked(body, state, start)
         elif mode in ("xyz", "look_at"):
             x_mm = float(body.get("x_mm", 0.0))
             y_mm = float(body.get("y_mm", 0.0))
@@ -1868,6 +1858,19 @@ class Live:
             if mode == "xyz":
                 if not -40.0 <= z_mm <= 260.0:
                     raise BridgeError("tool height must be within -40..260 mm")
+                # Task 56: the per-request tip floor, checked on the REQUEST
+                # before the solve, so a refused command never moves.  This is
+                # how the #50 closed loop asks for a 38 mm floor; it is not a
+                # global clamp, because a grasp approach legitimately goes to
+                # ~23 mm and passes no floor at all.
+                floor_problem = rel_hold.floor_problem(
+                    target_z_mm=z_mm,
+                    min_tip_z_mm=body.get("min_tip_z_mm"))
+                if floor_problem:
+                    raise FloorError(floor_problem, report={
+                        "requested_z_mm": z_mm,
+                        "start_tip_z_mm": self._tip_mm(start)[2],
+                        "min_tip_z_mm": float(body["min_tip_z_mm"])})
                 # z is the jaw-tip height.  solve_tip owns the whole
                 # search (fast path, pan seeds, quarter-turn spans) and the
                 # one chain->tip transform, so the app cannot drift from
@@ -1914,12 +1917,242 @@ class Live:
                     f"{solved['position_error_mm']} mm / "
                     f"{solved['approach_error_deg']} deg")
             target = [float(solved["joints_deg"][name]) for name in JOINTS]
+            if mode == "xyz" and body.get("min_tip_z_mm") is not None:
+                # The solve can land below the request; that is still "before
+                # motion" and must not be streamed either.
+                floor_problem = rel_hold.floor_problem(
+                    target_z_mm=self._tip_mm(target)[2],
+                    min_tip_z_mm=body.get("min_tip_z_mm"),
+                    label="solved")
+                if floor_problem:
+                    raise FloorError(floor_problem, report={
+                        "requested_z_mm": z_mm,
+                        "solved_tip_z_mm": self._tip_mm(target)[2],
+                        "min_tip_z_mm": float(body["min_tip_z_mm"])})
             detail = solved
         else:
             raise BridgeError(f"unknown move mode {mode!r}")
         if body.get("jaw") is not None:
             target[5] = float(body["jaw"])
-        return self._execute_target(target, start, body, detail, goal_mm=goal_mm)
+        result = self._execute_target(target, start, body, detail,
+                                      goal_mm=goal_mm)
+        if mode == "xyz" and not body.get("dry_run"):
+            achieved = (result.get("achieved") or {}).get("after_mm") or []
+            if achieved:
+                floor_problem = rel_hold.floor_problem(
+                    target_z_mm=achieved[2],
+                    min_tip_z_mm=body.get("min_tip_z_mm"),
+                    label="achieved")
+                if floor_problem:
+                    raise FloorError(floor_problem, report={
+                        "requested_z_mm": float(body.get("z_mm", 0.0)),
+                        "achieved_tip_z_mm": achieved[2],
+                        "min_tip_z_mm": float(body["min_tip_z_mm"]),
+                        "achieved": result.get("achieved")})
+        return result
+
+    def _read_settle(self) -> dict:
+        """One settle read for ``settle.wait_settled`` (joints only).
+
+        A Cartesian leg is measured from the encoder readback; no camera frame
+        is involved, so the marker term of the verdict is zero by absence.
+        """
+        state = self.bridge.state()
+        joints = state.get("joints") or {}
+        return {"joints": {name: float(joints[name]) for name in JOINTS}}
+
+    def _rel_locked(self, body: dict, state: dict, start: list[float]) -> dict:
+        """A board-frame nudge with the jaw-tip height held (task 56).
+
+        The old branch translated the FLANGE and solved without a tool frame,
+        so the solve and the gate both graded the flange and a low solution was
+        accepted.  Measured on the rig (task #50): ten lateral legs at 40 mm
+        lost 2.5-3.5 mm of z each and walked the tip to 15.4 mm.
+
+        Here the goal is built at the TIP and solved with ``tool_frame``, so
+        the reported error is the tip error, and the solve is re-asked until
+        the commanded tip height is right (a 1.6 deg bound margin used to
+        clip 1.6 mm of z at the 97 mm posture).  After the leg a SETTLED
+        measurement drives a bounded joint-space trim: the solved joint
+        target already has the right FK tip, so re-commanding it past itself
+        by the measured residual is what makes the servo leave its deadband
+        - a tip-space re-ask did not (it bought height with several
+        millimetres of lateral drift).  Nothing clamps: a solve that cannot
+        hold the height, or an achieved tip under ``min_tip_z_mm``, is a
+        named refusal.
+        """
+        delta = np.array([float(body.get("dx_mm", 0.0)),
+                          float(body.get("dy_mm", 0.0)),
+                          float(body.get("dz_mm", 0.0))]) / 1000.0
+        if float(np.linalg.norm(delta)) <= 1e-9:
+            raise BridgeError("a relative move needs dx_mm, dy_mm or dz_mm")
+        if float(np.linalg.norm(delta)) > 0.12:
+            raise BridgeError("a relative move is limited to 120 mm")
+        floor = body.get("min_tip_z_mm")
+        if floor is not None:
+            floor = float(floor)
+            if not math.isfinite(floor):
+                raise ValueError("min_tip_z_mm must be a finite number")
+        roll_lock = bool(body.get("roll_lock", True))
+        tip_in_chain = self.jaw_frame()
+        board_rotation = self.kinematics.board[:3, :3]
+        current = self.kinematics.fk(
+            [float(state["joints"][n]) for n in JOINTS])
+        want_tip = rel_hold.tip_goal(current, tip_in_chain, board_rotation,
+                                     delta * 1000.0)
+        want_z_mm = float(self.kinematics.to_board(want_tip[:3, 3])[2] * 1000.0)
+
+        def tip_z_of(joints_deg) -> float:
+            values = [float(joints_deg[name]) for name in JOINTS]
+            tip = (self.kinematics.fk(values) @ tip_in_chain)[:3, 3]
+            return float(self.kinematics.to_board(tip)[2] * 1000.0)
+
+        start_z_mm = tip_z_of(dict(zip(JOINTS, start)))
+        # Task 56: the floor is checked on the REQUEST, before any solve or
+        # motion, so a refused command leaves the arm exactly where it is.
+        problem = rel_hold.floor_problem(target_z_mm=want_z_mm,
+                                        min_tip_z_mm=floor)
+        if problem:
+            raise FloorError(problem, report={
+                "target_tip_z_mm": round(want_z_mm, 3),
+                "start_tip_z_mm": round(start_z_mm, 3),
+                "min_tip_z_mm": floor,
+                "requested_mm": (delta * 1000.0).tolist()})
+        goal = want_tip @ np.linalg.inv(tip_in_chain)
+
+        def solve_at(goal_frame):
+            return self._solved(self.solver.solve_multi, goal_frame, start,
+                                freeze_roll=roll_lock, tool_frame=tip_in_chain)
+
+        solve_tol = float(body.get("z_hold_solve_tol_mm",
+                                   rel_hold.SOLVE_TOL_MM))
+        solved, solve_trail = rel_hold.solve_z_hold(
+            solve_at, tip_z_of, goal, start, want_z_mm=want_z_mm,
+            attempts=int(body.get("z_hold_solve_attempts", 3)),
+            tol_mm=solve_tol)
+        solved_z = tip_z_of(solved["joints_deg"])
+        if abs(solved_z - want_z_mm) > solve_tol:
+            raise BridgeError(
+                "z hold: the solve missed the requested tip height by "
+                f"{solved_z - want_z_mm:+.2f} mm "
+                f"({want_z_mm:.2f} -> {solved_z:.2f} mm); refusing the leg "
+                "rather than moving off height")
+        # A small nudge near the edge of reach lands a few millimetres short;
+        # tolerate that rather than refusing the whole move.  Task 27: that
+        # default budget is as large as a 5 mm step, so it grades the SOLVE,
+        # not the motion.  With neither key this is today's acceptance.
+        legacy_allowed = max(5.0, 0.6 * float(np.linalg.norm(delta)) * 1000.0)
+        allowed, allow_deg, _explicit = move_grading.leg_tolerance(
+            body, legacy_mm=legacy_allowed, legacy_deg=3.0)
+        if (solved["position_error_mm"] > allowed
+                or solved["approach_error_deg"] > allow_deg):
+            raise BridgeError(
+                "no reachable pose: off by "
+                f"{solved['position_error_mm']} mm / "
+                f"{solved['approach_error_deg']} deg")
+        target = [float(solved["joints_deg"][name]) for name in JOINTS]
+        detail = dict(solved)
+        result = self._execute_target(target, start, body, detail,
+                                      goal_mm=(delta * 1000.0).tolist())
+        if body.get("dry_run"):
+            result["z_hold"] = rel_hold.z_hold_report(
+                want_z_mm=want_z_mm, start_z_mm=start_z_mm,
+                solved_z_mm=solved_z, achieved_z_mm=solved_z,
+                attempts=[])
+            result["z_hold"]["solve_trail"] = solve_trail
+            return result
+        achieved_joints = dict(result.get("joints") or {})
+        want_tip_mm = [float(v) for v in
+                       self.kinematics.to_board(want_tip[:3, 3]) * 1000.0]
+
+        def tip_point(joints_deg) -> list[float]:
+            values = [float(joints_deg[n]) for n in JOINTS]
+            tip = (self.kinematics.fk(values) @ tip_in_chain)[:3, 3]
+            return [float(v) for v in self.kinematics.to_board(tip) * 1000.0]
+
+        trail: list[dict] = []
+        lateral = abs(float(delta[2])) <= 5e-4      # a z-hold only makes sense
+        tol_mm = float(body.get("z_hold_tol_mm", rel_hold.Z_HOLD_TOL_MM))
+        allowed_attempts = int(body.get("z_hold_attempts",
+                                        rel_hold.Z_HOLD_ATTEMPTS))
+        if bool(body.get("z_hold", True)) and lateral:
+            for attempt in range(max(0, allowed_attempts)):
+                # Task 56: never measure a moving arm.  The stream's own settle
+                # is joint-based; this is the second confirmation, and it is
+                # the rule the 28 mm confident-wrong first frame violated.
+                read, settled = settle.wait_settled(self._read_settle)
+                measured = {n: float(read["joints"][n]) for n in JOINTS}
+                point = tip_point(measured)
+                error = [want_tip_mm[i] - point[i] for i in range(3)]
+                entry = {"attempt": attempt,
+                         "measured_mm": [round(v, 3) for v in point],
+                         "error_mm": [round(v, 3) for v in error],
+                         "settle": settled}
+                if max(abs(v) for v in error) <= tol_mm:
+                    trail.append(entry)
+                    achieved_joints = dict(measured)
+                    break
+                # Push the joint target past itself by the residual.  The
+                # servo stops a few tenths of a degree short of a command, so
+                # a command that stops at the target stops short of it; the
+                # extra lead is what crosses the band.  Bounded to the limits.
+                pushed = list(target)
+                blocked = False
+                for index, name in enumerate(JOINTS[:5]):
+                    lo, hi = self.kinematics.limits.get(name, (-180.0, 180.0))
+                    # The deadband is gravity's: only the loaded joint gets the
+                    # extra lead.  Leading every joint overshot the lateral
+                    # step (measured +4.7 mm on a +3 mm ask) because pan and
+                    # wrist have no such band to cross.
+                    lead = (rel_hold.TRIM_LEAD_DEG
+                            if name == "shoulder_lift" else 0.0)
+                    value, residual = rel_hold.trim_target_deg(
+                        float(target[index]), measured[name], lead_deg=lead,
+                        limit=(lo, hi))
+                    if abs(value - (float(target[index]) + residual)) > 1e-9:
+                        blocked = True
+                    pushed[index] = value
+                entry["pushed_residual_deg"] = [round(pushed[i] - target[i], 3)
+                                                for i in range(5)]
+                entry["limit_blocked"] = blocked
+                if max(abs(pushed[i] - target[i]) for i in range(5)) < 0.05:
+                    trail.append(entry)
+                    break
+                trim_body = {"mode": "joint", "_z_hold_trim": True,
+                             "settle_deg": 0.2}
+                full = [pushed[i] if i < 5 else measured[JOINTS[i]]
+                        for i in range(6)]
+                step = self._execute_target(full, [measured[n] for n in JOINTS],
+                                            trim_body, {})
+                trail.append(entry)
+                result = step
+                achieved_joints = dict(step.get("joints") or {})
+                if blocked:
+                    break
+        # Grade the whole request (all legs together) against the original
+        # start, because a corrective leg makes the last leg's own delta small
+        # and grading only that would hide the result.
+        before = self._tip_mm(start)
+        if achieved_joints:
+            after = self._tip_mm([float(achieved_joints[n]) for n in JOINTS])
+            result["achieved"] = move_grading.grade_leg(
+                (delta * 1000.0).tolist(), before, after, allowed)
+        result["requested"] = detail
+        result["pose"] = self.pose_now()
+        achieved_z = (tip_point(achieved_joints)[2] if achieved_joints
+                      else solved_z)
+        result["z_hold"] = rel_hold.z_hold_report(
+            want_z_mm=want_z_mm, start_z_mm=start_z_mm, solved_z_mm=solved_z,
+            achieved_z_mm=achieved_z, attempts=trail)
+        result["z_hold"]["solve_trail"] = solve_trail
+        result["z_hold"]["ok"] = bool(abs(achieved_z - want_z_mm) <= tol_mm)
+        problem = rel_hold.floor_problem(target_z_mm=achieved_z,
+                                        min_tip_z_mm=floor, label="achieved")
+        if problem:
+            raise FloorError(problem, report=dict(
+                result["z_hold"], min_tip_z_mm=floor,
+                achieved_mm=(delta * 1000.0).tolist()))
+        return result
 
     def _tip_mm(self, joints_deg) -> list[float]:
         """Jaw-tip position in board mm - the same frame a ``rel`` asks in."""
@@ -2010,9 +2243,15 @@ class Live:
         report["min_dz_frac"] = needed_frac
         report["max_dz_frac"] = max_frac
         result["achieved"] = report
-        problem = (move_grading.min_fraction_error(report, needed_frac)
-                   or move_grading.max_fraction_error(
-                       report, max_frac, explicit_tolerance=explicit_tol))
+        # A z-hold trim is a correction onto a measured height, not the leg the
+        # caller asked for: grading its dz fraction would refuse the very
+        # descent that removes the error (measured 2026-12-08: a 2.7 mm trim
+        # that landed 1.0 mm past the goal, 135% of a command that is a trim).
+        # Its acceptance is the measured tip, checked by `_rel_locked`.
+        problem = None if body.get("_z_hold_trim") else (
+            move_grading.min_fraction_error(report, needed_frac)
+            or move_grading.max_fraction_error(
+                report, max_frac, explicit_tolerance=explicit_tol))
         timing = dict(result.get("timing_s") or {})
         timing["solve_and_guards"] = round(t_solved - t_exec0, 3)
         timing["grade_and_pose"] = round(time.perf_counter() - t_solved
@@ -3305,6 +3544,11 @@ async def move(request: Request):
         # the error instead of a bare message.
         raise HTTPException(409, {"error": str(exc),
                                   "achieved": exc.report}) from exc
+    except FloorError as exc:
+        # Named refusal (Task 56): the tip floor was not met, so the move did
+        # not happen (or the achieved tip broke it); both cases carry numbers.
+        raise HTTPException(409, {"error": str(exc), "reason": exc.reason,
+                                  "report": exc.report}) from exc
     except BridgeError as exc:
         raise HTTPException(409, str(exc)) from exc
     except (TypeError, ValueError) as exc:
