@@ -41,6 +41,8 @@ from chess_sim.board_authority import BoardPose      # noqa: E402
 from chess_sim.projection import FLIP                # noqa: E402
 import kinematics as kin                             # noqa: E402
 import edge_locate as el                             # noqa: E402
+import aim as aimmod                                 # noqa: E402
+import settle as settle_mod                          # noqa: E402
 
 CONSOLE = "http://127.0.0.1:8080"
 BRIDGE = "http://192.168.1.167:8100"
@@ -55,6 +57,14 @@ TARGET_XY = (14.0, -14.0)          # e4 centre in board mm (28 mm pitch, a1 at -
 SQUARE_COL, SQUARE_RANK = 4, 3     # e4
 JOINTS = kin.JOINTS
 GRIPPER_START = None
+
+# Task 56 loop re-run: the #50 measured rig Jacobian (px per board mm).
+# x column from the first probe, y column from the recentred retry; full 2x2
+# stored in reports/task50_irl_20261208.state.json ("J_from").
+J_MOVE = np.array([[-1.1725, -8.3300],
+                   [-3.7625, 0.1925]], float)
+FLOOR_MM = 38.0
+LOOP_JSON = REPORT_DIR / "task50_loop_20261208.json"
 
 
 # --------------------------------------------------------------------- http
@@ -147,8 +157,14 @@ def aim_now():
 
 
 # ------------------------------------------------------------------ measures
-def measure(image, joints, board_mm, promos=None):
-    """One frame: marker count, marker/marker-solve truth, edge fix vs prior, aim."""
+def measure(image, joints, board_mm, promos=None, prior_mode="auto"):
+    """One frame: marker count, marker/marker-solve truth, edge fix vs prior, aim.
+
+    ``prior_mode="marker"`` seeds the edge detector only from the SAME frame
+    (marker 19 expanded to its 28 mm cell, then the multi-marker solve).  It
+    never uses the carried ``GET /board`` projection: at 40 mm that prior is
+    69-87 px off (task 50 sec. 1.5) and is what produced the false lock.
+    """
     gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     dets = fiducials.detect_markers(image)
     ids = sorted(d.marker_id for d in dets)
@@ -180,8 +196,11 @@ def measure(image, joints, board_mm, promos=None):
                                             for v in solved["camera_in_board_mm"]]}
     if truth_marker is not None:
         truth = truth_marker
-    fix = el.locate_square_edges(gray, prior_corners=quad)
-    prior_used = "get_board"
+    fix = None
+    prior_used = None
+    if prior_mode != "marker":
+        fix = el.locate_square_edges(gray, prior_corners=quad)
+        prior_used = "get_board"
     if fix is None and marker19:
         corners = np.asarray(marker19[0].corners, float)
         centre = corners.mean(axis=0)
@@ -207,7 +226,8 @@ def measure(image, joints, board_mm, promos=None):
                                "padded:marker19"))
         if solve_quad is not None:
             candidates.append((solve_quad, "padded:marker_solve"))
-        candidates.append((quad, "padded:get_board"))
+        if prior_mode != "marker":
+            candidates.append((quad, "padded:get_board"))
         for prior_c, label in candidates:
             f = el.locate_square_edges(padded, prior_corners=prior_c + pad)
             if f is not None:
@@ -249,7 +269,8 @@ def clearance(start, target):
 
 
 def move_leg(body: dict, label: str, *, min_z: float | None = 40.0,
-             expect_gripper: float | None = None):
+             expect_gripper: float | None = None, settle_after: bool = False,
+             min_path_z: float | None = None):
     print(f"\n[leg] {label}: {json.dumps(body)}")
     body = dict(body)
     body["dry_run"] = True
@@ -264,10 +285,35 @@ def move_leg(body: dict, label: str, *, min_z: float | None = 40.0,
     print("  clearance:", text.splitlines()[-1] if text else "(none)")
     if ok != 0:
         raise SystemExit(f"[refused] {label}: clearance exit {ok}\n{text}")
+    if min_path_z is not None:
+        # The endpoint floor is not enough: the interpolated path can dip
+        # below it between two legal endpoints.  Measured once in the loop
+        # re-run (plan min z 37.1 mm on a leg whose endpoints were 39.1 and
+        # 38.8); refuse before streaming, not after.
+        import re as _re
+        match = _re.search(r"min z\s+(-?\d+(?:\.\d+)?)", text)
+        if match is None:
+            raise SystemExit(f"[refused] {label}: no path min z in clearance")
+        path_z = float(match.group(1))
+        if path_z < float(min_path_z):
+            raise SystemExit(
+                f"[refused] {label}: path min z {path_z:.1f} below "
+                f"{float(min_path_z):.1f} mm\n{text}")
     body.pop("dry_run")
     result = http_post(CONSOLE + "/move", body)
     if "http_error" in result:
         raise SystemExit(f"[refused] {label}: {result}")
+    settle_note = None
+    if settle_after:
+        # Task 50 sec. 7 / task 56: a moving read is not a measurement.
+        try:
+            _, settle_note = settle_mod.wait_settled(
+                lambda: {"joints": {n: float(http_get(
+                    CONSOLE + "/state")["bridge"]["joints"][n])
+                    for n in JOINTS}},
+                interval_s=0.35, timeout_s=8.0)
+        except settle_mod.SettleTimeout as exc:
+            settle_note = {"settled": False, "error": str(exc)}
     pose = http_get(CONSOLE + "/pose")
     joints_after = [float(pose["joints_deg"][n]) for n in JOINTS]
     gripper = joints_after[5]
@@ -279,7 +325,10 @@ def move_leg(body: dict, label: str, *, min_z: float | None = 40.0,
             "target_joints": dict(zip(JOINTS, [round(v, 2) for v in target])),
             "measured_joints": dict(zip(JOINTS, [round(v, 2) for v in joints_after])),
             "tip_mm": pose["tip_mm"], "camera_height_mm": pose["camera_height_mm"],
-            "gripper_deg": round(gripper, 2), "clearance": text.splitlines()[-1]}
+            "gripper_deg": round(gripper, 2), "settle": settle_note,
+            "z_hold": result.get("z_hold"),
+            "achieved": result.get("achieved"),
+            "clearance": text.splitlines()[-1]}
 
 
 def phase_goto(state, z=80.0):
@@ -611,10 +660,359 @@ def phase_home(state):
     return state
 
 
+# ------------------------------------------------- task 56 loop re-run
+# Everything below is the #50 closed-loop line run again on the code that
+# holds the tip height (#56).  It is a separate phase so the #50 raw data is
+# untouched: nothing here writes task50_irl_20261208.state.json.
+
+def _loop_read():
+    """One capture + the pose it was taken at, for settle.wait_settled."""
+    image, payload = capture()
+    dets = fiducials.detect_markers(image)
+    markers = {int(d.marker_id): [[float(x), float(y)]
+                                  for x, y in np.asarray(d.corners, float)]
+               for d in dets}
+    joints = payload.get("joints")
+    if joints is None:
+        joints = http_get(CONSOLE + "/state")["bridge"]["joints"]
+    return {"joints": {n: float(joints[n]) for n in JOINTS},
+            "markers": markers, "image": image}
+
+
+def _settled_read():
+    started = time.monotonic()
+    read, verdict = settle_mod.wait_settled(
+        _loop_read, interval_s=0.35, timeout_s=8.0)
+    return read, verdict, round(time.monotonic() - started, 2)
+
+
+def same_frame_aim(image, joints, board_mm):
+    """AIM_PIXEL from THIS frame's marker solve, never the carried frame.
+
+    ``plane_from_solution`` builds the board plane in the arm-base frame from
+    the solve and the tool pose paired with it; the configured board frame
+    cancels out of that lift, so a stale ``GET /board`` cannot bias it.  The
+    aim board point and the square centre are both unprojected through the
+    same solve, so their difference is a same-frame millimetre error.
+    """
+    solved, dets = BOARD.solve(image)
+    ids = sorted(int(d.marker_id) for d in dets)
+    if solved is None:
+        return {"ok": False, "reason": "marker solve needs two ids", "ids": ids}
+    kj = kinematics(board_mm)
+    pose_tool = kj.fk(joints)
+    pose_board_tool = np.linalg.inv(kj.board) @ pose_tool
+    mount = aimmod.CameraMount.from_calibration(CAL)
+    normal, point, info = aimmod.plane_from_solution(
+        solved, pose_board_tool, mount, kj.board)
+    if normal is None:
+        return {"ok": False, "reason": info.get("reason", "no plane"),
+                "ids": ids}
+    plane = aimmod.Plane(normal=normal,
+                         offset=float(np.dot(normal, point)),
+                         source="same_frame", rms_px=float(solved["rms_px"]),
+                         ids=len(solved["ids"]))
+    readout = aimmod.evaluate(pose_tool, mount, plane, board_frame=kj.board,
+                              plane_max_age_s=None)
+    if readout.get("aim_pixel") is None:
+        return {"ok": False, "reason": readout.get("reason") or "no aim pixel",
+                "ids": ids}
+    aim_uv = np.array(readout["aim_pixel"], float)
+    aim_board = BOARD.unproject(solved, aim_uv, 0.0)
+    # Frame stability: the same-frame board pose in the arm base, meters/mm.
+    cam_board = aimmod.cam_board_from_result(solved)
+    mount_block = np.array([[*(mount.rotation_gl @ aimmod.GL_TO_CV)[0],
+                             mount.position[0]],
+                            [*(mount.rotation_gl @ aimmod.GL_TO_CV)[1],
+                             mount.position[1]],
+                            [*(mount.rotation_gl @ aimmod.GL_TO_CV)[2],
+                             mount.position[2]], [0, 0, 0, 1]], float)
+    frame = {}
+    if cam_board is not None:
+        base_board = (pose_tool @ mount_block) @ cam_board
+        frame = {"board_origin_mm": [round(float(v), 2) for v in
+                                     base_board[:3, 3] * 1000.0],
+                 "board_yaw_deg": round(float(np.degrees(np.arctan2(
+                     base_board[1, 0], base_board[0, 0]))), 2),
+                 "board_normal": [round(float(v), 5) for v in
+                                  base_board[:3, 2]]}
+    square_uv = None
+    for centre in BOARD.grid(solved)["centres"]:
+        if centre["name"] == TARGET:
+            square_uv = np.array(centre["uv"], float)
+            break
+    if square_uv is None:
+        return {"ok": False, "reason": "target square not in grid", "ids": ids}
+    square_board = BOARD.unproject(solved, square_uv, 0.0)
+    return {"ok": True, "reason": "",
+            "aim_pixel": [round(float(v), 2) for v in aim_uv],
+            "aim_board_mm": [round(float(v), 2) for v in aim_board],
+            "square_pixel": [round(float(v), 2) for v in square_uv],
+            "square_board_mm": [round(float(v), 2) for v in square_board],
+            "rms_px": round(float(solved["rms_px"]), 3),
+            "ids": ids, "markers": len(ids),
+            "aim_readout_ok": bool(readout.get("ok")),
+            "aim_readout_reason": readout.get("reason"), **frame}
+
+
+def _home_json(tag: str):
+    print(f"\n[home] {tag}: tools/home_arm.py")
+    proc = subprocess.run(
+        [str(ROOT / ".venv/bin/python"), str(ROOT / "tools/home_arm.py")],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=300)
+    text = (proc.stdout + proc.stderr).strip()
+    print(text[-1200:])
+    entry = {"label": tag, "exit": proc.returncode,
+             "output_last": text.splitlines()[-1] if text else "",
+             "tip_mm": tip_now(),
+             "moved": "nothing to move" not in text}
+    if proc.returncode != 0:
+        raise SystemExit(f"[blocked] {tag} failed exit {proc.returncode}")
+    return entry
+
+
+def phase_loop56(state, iterations=8):
+    """#50 loop again: 3 mm start, measured J_move, tip z held (#56)."""
+    board_mm = live_board()
+    out = {"schema": "task50-loop/1",
+           "date": time.strftime("%Y-%m-%d"),
+           "rig": "BC-250 cachyos, SO-101, Pi bridge 192.168.1.167:8100",
+           "target": TARGET, "target_xy_mm": list(TARGET_XY),
+           "square_empty": True, "floor_mm": FLOOR_MM,
+           "J_move_px_per_mm": J_MOVE.tolist(),
+           "J_source": ("reports/task50_irl_20261208.state.json "
+                        "J_move_px_per_mm (x first probe, y retry)"),
+           "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "setup": [], "rows": [], "legs": [], "refusal": None,
+           "passed": False}
+    legs = out["legs"]
+    inv = np.linalg.inv(J_MOVE)
+    rows = out["rows"]
+
+    def save():
+        LOOP_JSON.parent.mkdir(parents=True, exist_ok=True)
+        LOOP_JSON.write_text(json.dumps(out, indent=2) + "\n")
+
+    def leg_locked(body, label):
+        before = tip_now()
+        entry = move_leg(body, label, min_z=FLOOR_MM,
+                         expect_gripper=GRIPPER_START, settle_after=True,
+                         min_path_z=FLOOR_MM)
+        entry["tip_before_mm"] = before
+        entry["dz_mm"] = round(float(entry["tip_mm"][2])
+                               - float(before[2]), 3)
+        legs.append(entry)
+        save()
+        if float(entry["tip_mm"][2]) < FLOOR_MM:
+            raise SystemExit(
+                f"[abort] tip z {entry['tip_mm'][2]} below {FLOOR_MM}")
+        moved = sum(1 for e in legs if e.get("moved", True))
+        if moved > 12:
+            raise SystemExit(f"[abort] leg budget exceeded: {moved} moved")
+        return entry
+
+    def take(iteration, leg_before):
+        read, verdict, settle_s = _settled_read()
+        joints = [read["joints"][n] for n in JOINTS]
+        m = measure(read["image"], joints, board_mm, prior_mode="marker")
+        a = same_frame_aim(read["image"], joints, board_mm)
+        pose = http_get(CONSOLE + "/pose")
+        row = {"iteration": iteration, "settle": verdict,
+               "settle_time_s": settle_s,
+               "markers": m["markers"], "ids": m["ids"],
+               "prior_used": m["prior_used"],
+               "marker_truth_px": m["marker_truth"],
+               "detector_confidence": (None if m["fix"] is None
+                                       else m["fix"]["confidence"]),
+               "edge_fix_centre": (None if m["fix"] is None
+                                   else m["fix"]["centre"]),
+               "mm_per_px": (None if m["fix"] is None
+                             else m["fix"]["mm_per_px"]),
+               "aim": a, "tip_mm": pose["tip_mm"],
+               "leg_before": leg_before,
+               "error_mm": None, "passed": False}
+        delta = None
+        if m["fix"] is not None and a.get("ok"):
+            centre = np.array(m["fix"]["centre"], float)
+            aim_px = np.array(a["aim_pixel"], float)
+            offset = centre - aim_px
+            scale = float(m["fix"]["mm_per_px"])
+            e_board = (np.array(a["square_board_mm"], float)
+                       - np.array(a["aim_board_mm"], float))
+            delta = -inv @ offset
+            row.update({
+                "offset_px": [round(float(v), 2) for v in offset],
+                "error_px": round(float(np.linalg.norm(offset)), 2),
+                "error_mm_px": round(float(np.linalg.norm(offset) * scale), 3),
+                "board_error_mm": [round(float(v), 3) for v in e_board],
+                "error_mm": round(float(np.linalg.norm(e_board)), 3),
+                "delta_from_J_mm": [round(float(v), 3) for v in delta],
+                "J_minus_board_mm": [round(float(v), 3)
+                                      for v in (delta - e_board)]})
+            row["passed"] = bool(row["error_mm"] <= 2.0)
+        else:
+            row["no_lock"] = True
+            row["reason"] = ("no edge fix" if m["fix"] is None
+                             else a.get("reason"))
+        rows.append(row)
+        save()
+        return row, delta
+
+    try:
+        out["home_before"] = _home_json("home before loop56")
+        legs.append(out["home_before"])
+        save()
+
+        # The carried frame is what the task says not to trust.  Measure it
+        # from this frame's six markers; if the console's planning frame has
+        # drifted from it, refresh the console frame with the measurement
+        # (POST /board writes live/board.json and updates the kinematics).
+        # Recorded: old frame, measured frame, and the shift.  Without this
+        # the tip z the console reports (and the 38 mm guard enforces) is
+        # measured from a plane up to 20 mm from the real one.
+        frame_read, frame_verdict, _ = _settled_read()
+        fa = same_frame_aim(frame_read["image"],
+                            [frame_read["joints"][n] for n in JOINTS],
+                            board_mm)
+        out["frame_check"] = {k: fa.get(k) for k in
+                              ("ok", "reason", "board_origin_mm",
+                               "board_yaw_deg", "board_normal", "markers",
+                               "ids", "rms_px")}
+        out["frame_check"]["settle"] = frame_verdict
+        if not fa.get("ok"):
+            raise SystemExit(f"[abort] frame check: {fa.get('reason')}")
+        shift = (np.array(fa["board_origin_mm"], float)
+                 - np.array([board_mm["x_mm"], board_mm["y_mm"],
+                             board_mm["z_mm"]], float))
+        out["frame_shift_mm"] = [round(float(v), 2) for v in shift]
+        if float(np.linalg.norm(shift)) > 5.0:
+            body = {"x_mm": fa["board_origin_mm"][0],
+                    "y_mm": fa["board_origin_mm"][1],
+                    "z_mm": fa["board_origin_mm"][2],
+                    "yaw_deg": fa["board_yaw_deg"],
+                    "normal": fa["board_normal"]}
+            reply = http_post(CONSOLE + "/board", body)
+            out["board_refresh"] = {"old": board_mm, "request": body,
+                                    "reply": reply}
+            if "http_error" in reply:
+                raise SystemExit(f"[abort] board refresh refused: {reply}")
+            board_mm = live_board()
+            out["board_after"] = board_mm
+            save()
+
+        leg_locked({"mode": "xyz", "x_mm": TARGET_XY[0],
+                    "y_mm": TARGET_XY[1], "z_mm": 40.0,
+                    "tolerance_mm": 4.0, "min_tip_z_mm": FLOOR_MM},
+                   "loop56 goto e4 z40")
+
+        # Recentre in the SAME frame first, then make the 3 mm start its own
+        # lateral leg.  Combining the two (run 1) left a 7 mm start because a
+        # large lateral rel moves the AIM ~1.2x its command at 40 mm: the
+        # tool axis tilts a little under the IK, so aim-space and tip-space
+        # do not share a gain.  The recentre measures and repeats, capped at
+        # two legs and 0.9 mm.
+        reading = 0
+
+        def next_reading(leg_before):
+            nonlocal reading
+            reading += 1
+            return take(reading, leg_before)
+
+        for attempt in (1, 2):
+            row, _ = next_reading(None if attempt == 1
+                                 else out["legs"][-1]["body"])
+            out["setup"].append(row)
+            if row.get("no_lock"):
+                raise SystemExit(f"[abort] setup reading: {row.get('reason')}")
+            e_board = np.array(row["board_error_mm"], float)
+            out[f"recentre_{attempt}_error_mm"] = row["error_mm"]
+            if float(row["error_mm_px"]) <= 0.9:
+                break
+            if math.hypot(e_board[0], e_board[1]) > 30.0:
+                raise SystemExit(f"[abort] recentre {e_board} too large")
+            leg_locked({"mode": "rel", "dx_mm": float(e_board[0]),
+                        "dy_mm": float(e_board[1]), "tolerance_mm": 1.5,
+                        "tolerance_deg": 1.5, "min_tip_z_mm": FLOOR_MM},
+                       f"loop56 recentre {attempt}")
+
+        leg_locked({"mode": "rel", "dx_mm": 3.0, "dy_mm": 0.0,
+                    "tolerance_mm": 1.5, "tolerance_deg": 1.5,
+                    "min_tip_z_mm": FLOOR_MM},
+                   "loop56 start 3 mm off (+x)")
+        out["start_offset_mm"] = [3.0, 0.0]
+
+        row, delta = next_reading(out["legs"][-1]["body"])
+        out["start_error_mm"] = row.get("error_mm")
+        out["start_error_mm_px"] = row.get("error_mm_px")
+        converged = bool(row.get("error_mm") is not None
+                         and row["error_mm"] <= 2.0)
+        corrections = 0
+        for i in range(1, iterations + 1):
+            if converged:
+                break
+            if delta is None:
+                out["stopped"] = "no usable delta"
+                break
+            norm = float(np.linalg.norm(delta))
+            if norm > 6.0:
+                delta = delta * (6.0 / norm)
+                norm = 6.0
+            if norm < 0.35:
+                out["stopped"] = "step inside the servo deadband"
+                break
+            corrections += 1
+            leg_locked({"mode": "rel", "dx_mm": float(delta[0]),
+                        "dy_mm": float(delta[1]), "tolerance_mm": 1.5,
+                        "tolerance_deg": 1.5, "min_tip_z_mm": FLOOR_MM},
+                       f"loop56 correction {corrections}")
+            row, delta = next_reading(out["legs"][-1]["body"])
+            converged = bool(row.get("error_mm") is not None
+                             and row["error_mm"] <= 2.0)
+        out["corrections"] = corrections
+        out["converged"] = converged
+
+        loop_entries = [e for e in legs if e.get("tip_before_mm")]
+        lateral = [e for e in loop_entries
+                   if e.get("body", {}).get("mode") == "rel"]
+        tips = [float(e["tip_mm"][2]) for e in loop_entries]
+        per_leg = [float(e["dz_mm"]) for e in lateral]
+        out["z"] = {
+            "lateral_legs": len(lateral),
+            "legs": [e["label"] for e in loop_entries],
+            "tip_z_after_mm": tips,
+            "per_leg_dz_mm": per_leg,
+            "max_abs_leg_dz_mm": (round(max(abs(v) for v in per_leg), 3)
+                                  if per_leg else None),
+            "min_tip_z_mm": min(tips) if tips else None}
+        out["passed"] = bool(converged
+                             and out["z"]["max_abs_leg_dz_mm"] is not None
+                             and out["z"]["max_abs_leg_dz_mm"] <= 1.0
+                             and out["z"]["min_tip_z_mm"] >= FLOOR_MM)
+    except (SystemExit, Exception) as exc:      # noqa: BLE001 - reported, not hidden
+        out["refusal"] = str(exc) or repr(exc)
+        out["stopped"] = out.get("stopped") or "aborted"
+        print(f"\n[STOPPED] {out['refusal']}")
+    finally:
+        try:
+            out["home_after"] = _home_json("home after loop56")
+            legs.append(out["home_after"])
+        except (SystemExit, Exception) as exc:  # noqa: BLE001
+            out["home_after"] = {"label": "home after loop56",
+                                 "error": str(exc)}
+        out["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        out["leg_count"] = len(legs)
+        save()
+    state["loop56"] = out
+    print(f"\n[loop56] converged {out.get('converged')} corrections "
+          f"{out.get('corrections')} legs {out.get('leg_count')} -> "
+          f"{'PASS' if out['passed'] else 'FAIL'}")
+    return state
+
+
 PHASES = {"preflight": phase_preflight, "heights": phase_heights,
           "truth": phase_truth, "jacobian": phase_jacobian,
           "loop": phase_loop, "low": phase_low, "home": phase_home,
-          "goto": phase_goto, "jacy": phase_jacy}
+          "goto": phase_goto, "jacy": phase_jacy, "loop56": phase_loop56}
 
 
 def main():
@@ -635,6 +1033,8 @@ def main():
         state = phase_home(state)
     elif args.phase == "loop":
         state = phase_loop(state, args.iterations)
+    elif args.phase == "loop56":
+        state = phase_loop56(state, args.iterations)
     elif args.phase == "goto":
         state = phase_goto(state, args.z)
     else:
