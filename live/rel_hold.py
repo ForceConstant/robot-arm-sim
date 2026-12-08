@@ -56,18 +56,13 @@ Z_HOLD_TOL_MM = 0.6
 SOLVE_TOL_MM = 0.5
 #: How many corrective legs one request may add.
 Z_HOLD_ATTEMPTS = 4
-#: A corrective command may not chase the target further than this.
-Z_HOLD_LEAD_MM = 12.0
 #: A joint trim must over-ask by this much or the servo ignores it: the
 #: measured residual after a 3 mm lateral leg is ~0.5 deg and the deadband is
 #: the same size, so a push equal to the residual does nothing (measured).
 TRIM_LEAD_DEG = 0.5
-#: Measured on the rig (2026-12-08): raising the tip at 40 mm needs about
-#: 3.5 mm of command before the servo moves at all (gravity + stiction), while a
-#: downward tip move is accurate to a few tenths of a millimetre.  A corrective
-#: "come back up" leg must therefore over-ask by this band or it does nothing:
-#: measured +5 -> +1.1 mm, +8 -> +3.3 mm, -2/-8 -> exact.
-Z_HOLD_DEADBAND_MM = 3.5
+#: The tip-space equivalent, for a caller reading the numbers: at 40 mm an
+#: upward tip move is swallowed until the command passes ~3.5 mm (+5 asked ->
+#: +1.1 achieved, +8 -> +3.3), while a downward move is exact.
 
 
 def tip_goal(current_flange, tip_in_chain, board_rotation, delta_mm):
@@ -148,20 +143,6 @@ def trim_target_deg(target_deg: float, measured_deg: float, *,
         clamped = min(max(command, lo), hi)
         return clamped, residual
     return command, residual
-
-
-def corrective_lead_mm(error_mm: float, *, deadband_mm: float = Z_HOLD_DEADBAND_MM,
-                       cap_mm: float = Z_HOLD_LEAD_MM) -> float:
-    """The tip-z ask that actually crosses the rig's upward deadband.
-
-    ``error_mm`` is positive when the tip must rise.  Downward asks need no
-    offset (gravity does the work and the servo follows); upward asks are
-    swallowed below ~3.5 mm, so the ask is ``error + deadband`` there.  The
-    caller measures again afterwards, so an over-ask is a datum, not a guess.
-    """
-    error = float(error_mm)
-    lead = error + (float(deadband_mm) if error > 0.0 else 0.0)
-    return max(-float(cap_mm), min(float(cap_mm), lead))
 
 
 def z_hold_report(*, want_z_mm: float, start_z_mm: float,
