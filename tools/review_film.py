@@ -273,7 +273,8 @@ class ReviewRenderer:
     """
 
     def __init__(self, manifest: dict | None = None, *,
-                 _test_lens_override_deg: float | None = None):
+                 _test_lens_override_deg: float | None = None,
+                 servo_model=None):
         self.manifest = manifest or load_manifest()
         self._profile = _pin_reference_rig()
         #: Test hook ONLY: simulates a harness that quietly re-lensed the
@@ -283,6 +284,15 @@ class ReviewRenderer:
         self._test_lens_override = _test_lens_override_deg
         self._scenes: dict[str, object] = {}
         self._cams: dict[str, int] = {}
+        #: Opt-in joint-boundary hardware-error profile (task #54).  ``None``
+        #: or an inert profile leaves the rigid sim exactly as it was; a
+        #: non-inert profile makes the achieved qpos (and therefore FK and the
+        #: camera) differ from the commanded one.
+        self._servo_model = servo_model
+
+    def set_servo_model(self, servo_model) -> None:
+        """Attach (or clear) the joint-boundary error model."""
+        self._servo_model = servo_model
 
     # -- scene ----------------------------------------------------------
     @property
@@ -398,6 +408,8 @@ class ReviewRenderer:
         solved = env.ik.solve(env.data, target)
         joints = home.copy()
         joints[:5] = solved.q
+        if self._servo_model is not None:
+            joints = np.asarray(self._servo_model.apply_radians(joints), dtype=float)
         env.data.qpos[env._joint_qpos] = joints
         env.data.qvel[:] = 0.0
         mujoco.mj_forward(env.model, env.data)
@@ -405,7 +417,7 @@ class ReviewRenderer:
         tip = None if site < 0 else np.asarray(env.data.site_xpos[site], dtype=float)
         tip_mm_out = None if tip is None else [round(float(v) * 1000.0, 3) for v in tip]
         error = None if tip is None else round(float(np.linalg.norm(tip - target)) * 1000.0, 3)
-        return {
+        result = {
             "square": square,
             "tip_mm": float(tip_mm),
             "target_world_mm": [round(float(v) * 1000.0, 3) for v in target],
@@ -415,6 +427,10 @@ class ReviewRenderer:
             "joints": [round(float(v), 6) for v in joints],
             "qpos": [round(float(v), 9) for v in joints],
         }
+        if self._servo_model is not None and not self._servo_model.is_inert:
+            result["servo"] = dict(self._servo_model.profile_receipt,
+                                   move=self._servo_model.last_receipt)
+        return result
 
     def frame(self, square: str, tip_mm: float, *, kind: str = "reference",
               lens_override_deg: float | None = None) -> np.ndarray:
@@ -449,7 +465,10 @@ class ReviewRenderer:
         import mujoco
 
         env = self.scene(kind)
-        env.data.qpos[env._joint_qpos] = _joints_to_qpos(env, joints_deg)
+        qpos = _joints_to_qpos(env, joints_deg)
+        if self._servo_model is not None:
+            qpos = np.asarray(self._servo_model.apply_radians(qpos), dtype=float)
+        env.data.qpos[env._joint_qpos] = qpos
         env.data.qvel[:] = 0.0
         mujoco.mj_forward(env.model, env.data)
         lens = lens_override_deg

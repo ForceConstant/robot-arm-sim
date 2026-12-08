@@ -1,0 +1,2427 @@
+{
+  "schema": "task54-servo-profile/1",
+  "created": "2026-12-08T10:12:18-0500",
+  "host": "cachyos (BC-250)",
+  "repo_head_at_run": "04fab6d",
+  "receipt": {
+    "square": "e4",
+    "height_mm": 50.0,
+    "board_origin_mm": [
+      -11.5,
+      -37.7
+    ],
+    "board_yaw_deg": -165.5,
+    "board_top_mm": 423.8,
+    "frame": "board frame: +x files, +y ranks, +z up; tip = so101:gripperframe site; sim scene 'reference'; board pose from live/board.json (session snapshot, not live GET /board; #55)",
+    "irl_prediction": false
+  },
+  "deadband_deg": 0.878906,
+  "deg_per_count": 0.087890625,
+  "profiles": {
+    "ideal": {
+      "schema": "servo-profile-receipt/1",
+      "profile": "ideal",
+      "inert": true,
+      "deadband_deg": 0.0,
+      "deg_per_count": 0.087890625,
+      "quantize": false,
+      "play_deg": {
+        "shoulder_pan": [
+          0.0,
+          0.0
+        ],
+        "shoulder_lift": [
+          0.0,
+          0.0
+        ],
+        "elbow_flex": [
+          0.0,
+          0.0
+        ],
+        "wrist_flex": [
+          0.0,
+          0.0
+        ],
+        "wrist_roll": [
+          0.0,
+          0.0
+        ],
+        "gripper": [
+          0.0,
+          0.0
+        ]
+      },
+      "settle_sd_deg": {
+        "shoulder_pan": 0.0,
+        "shoulder_lift": 0.0,
+        "elbow_flex": 0.0,
+        "wrist_flex": 0.0,
+        "wrist_roll": 0.0,
+        "gripper": 0.0
+      },
+      "seed": 0,
+      "provenance": {
+        "play_deg": "all zero (no play)",
+        "settle_sd_deg": "all zero (no scatter)",
+        "deadband_deg": "zero (no no-motion band)",
+        "quantize": "off (continuous state)",
+        "sources": [
+          "definition of the rigid simulator"
+        ]
+      }
+    },
+    "measured-rig": {
+      "schema": "servo-profile-receipt/1",
+      "profile": "measured-rig",
+      "inert": false,
+      "deadband_deg": 0.878906,
+      "deg_per_count": 0.087890625,
+      "quantize": true,
+      "play_deg": {
+        "shoulder_pan": [
+          -0.375,
+          0.375
+        ],
+        "shoulder_lift": [
+          0.71,
+          -0.16
+        ],
+        "elbow_flex": [
+          1.715,
+          0.22
+        ],
+        "wrist_flex": [
+          -0.57,
+          0.57
+        ],
+        "wrist_roll": [
+          -0.365,
+          0.365
+        ],
+        "gripper": [
+          0.0,
+          0.0
+        ]
+      },
+      "settle_sd_deg": {
+        "shoulder_pan": 0.2,
+        "shoulder_lift": 0.42,
+        "elbow_flex": 0.42,
+        "wrist_flex": 0.26,
+        "wrist_roll": 0.13,
+        "gripper": 0.0
+      },
+      "seed": 0,
+      "provenance": {
+        "play_deg": {
+          "shoulder_lift": "live/play_model.json measured landing offsets (+0.71 / -0.16 deg, 2026-12-01, P=32 take-up ON 3.5 deg)",
+          "elbow_flex": "live/play_model.json measured landing offsets (+1.715 / +0.22 deg, 2026-12-01, P=32 take-up ON 3.5 deg)",
+          "shoulder_pan": "UNMEASURED on our rig: holdcheck median lost motion 0.75 deg",
+          "wrist_flex": "UNMEASURED on our rig: holdcheck median lost motion 1.14 deg",
+          "wrist_roll": "UNMEASURED on our rig: holdcheck median lost motion 0.73 deg",
+          "gripper": "0 (jaw, not a positioning joint; never in take-up)"
+        },
+        "settle_sd_deg": "holdcheck median settle sd 0.20/0.42/0.42/0.26/0.13",
+        "deadband_deg": "10 counts = 0.879 deg (robonine bench, n=1 at P=16; #44 uses ~0.9 deg for this rig; P=32 band unmeasured)",
+        "quantize": "4096 counts/rev",
+        "sources": [
+          "live/play_model.json",
+          "reports/task44_so101_repeatability_20261208.md",
+          "reports/task36_repeatability_20261201.md"
+        ]
+      }
+    },
+    "population-p95": {
+      "schema": "servo-profile-receipt/1",
+      "profile": "population-p95",
+      "inert": false,
+      "deadband_deg": 0.878906,
+      "deg_per_count": 0.087890625,
+      "quantize": true,
+      "play_deg": {
+        "shoulder_pan": [
+          -0.375,
+          0.375
+        ],
+        "shoulder_lift": [
+          -0.395,
+          0.395
+        ],
+        "elbow_flex": [
+          -1.295,
+          1.295
+        ],
+        "wrist_flex": [
+          -0.57,
+          0.57
+        ],
+        "wrist_roll": [
+          -0.365,
+          0.365
+        ],
+        "gripper": [
+          0.0,
+          0.0
+        ]
+      },
+      "settle_sd_deg": {
+        "shoulder_pan": 0.2,
+        "shoulder_lift": 0.42,
+        "elbow_flex": 0.42,
+        "wrist_flex": 0.26,
+        "wrist_roll": 0.13,
+        "gripper": 0.0
+      },
+      "seed": 0,
+      "provenance": {
+        "play_deg": "holdcheck median lost motion for all five arm joints (0.75/0.79/2.59/1.14/0.73 deg), symmetric band",
+        "settle_sd_deg": "holdcheck median settle sd 0.20/0.42/0.42/0.26/0.13",
+        "deadband_deg": "10 counts = 0.879 deg (same as measured-rig)",
+        "quantize": "4096 counts/rev",
+        "sources": [
+          "reports/task44_so101_repeatability_20261208.md"
+        ]
+      }
+    }
+  },
+  "ideal_inertness": {
+    "no_model_qpos": [
+      -0.194997694,
+      -0.341933007,
+      0.677566921,
+      1.233488547,
+      -1.225671191,
+      -1.598132809
+    ],
+    "ideal_model_qpos": [
+      -0.194997694,
+      -0.341933007,
+      0.677566921,
+      1.233488547,
+      -1.225671191,
+      -1.598132809
+    ],
+    "qpos_identical": true,
+    "tip_identical": true
+  },
+  "same_pose_repeats": {
+    "ideal": {
+      "p2p_mm": 0.0,
+      "range_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "profile": "ideal",
+      "repeats": 5,
+      "seed_base": 20261208,
+      "tips_mm": [
+        [
+          -28.581,
+          -27.538,
+          473.97
+        ],
+        [
+          -28.581,
+          -27.538,
+          473.97
+        ],
+        [
+          -28.581,
+          -27.538,
+          473.97
+        ],
+        [
+          -28.581,
+          -27.538,
+          473.97
+        ],
+        [
+          -28.581,
+          -27.538,
+          473.97
+        ]
+      ],
+      "horizontal_error_mm": [
+        0.116,
+        0.116,
+        0.116,
+        0.116,
+        0.116
+      ],
+      "horizontal_error_p2p_mm": 0.0,
+      "horizontal_error_median_mm": 0.116,
+      "achieved_joints_deg": [
+        [
+          -11.1725,
+          -19.5913,
+          38.8217,
+          70.6737,
+          -70.2258,
+          -91.5663
+        ],
+        [
+          -11.1725,
+          -19.5913,
+          38.8217,
+          70.6737,
+          -70.2258,
+          -91.5663
+        ],
+        [
+          -11.1725,
+          -19.5913,
+          38.8217,
+          70.6737,
+          -70.2258,
+          -91.5663
+        ],
+        [
+          -11.1725,
+          -19.5913,
+          38.8217,
+          70.6737,
+          -70.2258,
+          -91.5663
+        ],
+        [
+          -11.1725,
+          -19.5913,
+          38.8217,
+          70.6737,
+          -70.2258,
+          -91.5663
+        ]
+      ],
+      "receipt": {
+        "schema": "servo-profile-receipt/1",
+        "profile": "ideal",
+        "inert": true,
+        "deadband_deg": 0.0,
+        "deg_per_count": 0.087890625,
+        "quantize": false,
+        "play_deg": {
+          "shoulder_pan": [
+            0.0,
+            0.0
+          ],
+          "shoulder_lift": [
+            0.0,
+            0.0
+          ],
+          "elbow_flex": [
+            0.0,
+            0.0
+          ],
+          "wrist_flex": [
+            0.0,
+            0.0
+          ],
+          "wrist_roll": [
+            0.0,
+            0.0
+          ],
+          "gripper": [
+            0.0,
+            0.0
+          ]
+        },
+        "settle_sd_deg": {
+          "shoulder_pan": 0.0,
+          "shoulder_lift": 0.0,
+          "elbow_flex": 0.0,
+          "wrist_flex": 0.0,
+          "wrist_roll": 0.0,
+          "gripper": 0.0
+        },
+        "seed": 20261212,
+        "provenance": {
+          "play_deg": "all zero (no play)",
+          "settle_sd_deg": "all zero (no scatter)",
+          "deadband_deg": "zero (no no-motion band)",
+          "quantize": "off (continuous state)",
+          "sources": [
+            "definition of the rigid simulator"
+          ]
+        }
+      }
+    },
+    "measured-rig": {
+      "p2p_mm": 7.224,
+      "range_mm": [
+        1.851,
+        5.981,
+        3.603
+      ],
+      "profile": "measured-rig",
+      "repeats": 5,
+      "seed_base": 20261208,
+      "tips_mm": [
+        [
+          -27.189,
+          -27.404,
+          472.579
+        ],
+        [
+          -28.72,
+          -26.692,
+          473.268
+        ],
+        [
+          -27.4,
+          -28.726,
+          472.258
+        ],
+        [
+          -26.869,
+          -32.673,
+          469.665
+        ],
+        [
+          -27.473,
+          -27.127,
+          472.297
+        ]
+      ],
+      "horizontal_error_mm": [
+        1.393,
+        0.972,
+        1.581,
+        5.299,
+        1.206
+      ],
+      "horizontal_error_p2p_mm": 4.327,
+      "horizontal_error_median_mm": 1.393,
+      "achieved_joints_deg": [
+        [
+          -10.6348,
+          -19.4238,
+          39.2871,
+          70.0488,
+          -70.6641,
+          -91.582
+        ],
+        [
+          -11.1621,
+          -18.8965,
+          38.4961,
+          70.4004,
+          -70.752,
+          -91.582
+        ],
+        [
+          -10.8105,
+          -19.0723,
+          39.1113,
+          70.4883,
+          -70.5762,
+          -91.582
+        ],
+        [
+          -10.8984,
+          -18.6328,
+          39.9023,
+          70.5762,
+          -70.5762,
+          -91.582
+        ],
+        [
+          -10.7227,
+          -18.8086,
+          38.8477,
+          70.1367,
+          -70.5762,
+          -91.582
+        ]
+      ],
+      "receipt": {
+        "schema": "servo-profile-receipt/1",
+        "profile": "measured-rig",
+        "inert": false,
+        "deadband_deg": 0.878906,
+        "deg_per_count": 0.087890625,
+        "quantize": true,
+        "play_deg": {
+          "shoulder_pan": [
+            -0.375,
+            0.375
+          ],
+          "shoulder_lift": [
+            0.71,
+            -0.16
+          ],
+          "elbow_flex": [
+            1.715,
+            0.22
+          ],
+          "wrist_flex": [
+            -0.57,
+            0.57
+          ],
+          "wrist_roll": [
+            -0.365,
+            0.365
+          ],
+          "gripper": [
+            0.0,
+            0.0
+          ]
+        },
+        "settle_sd_deg": {
+          "shoulder_pan": 0.2,
+          "shoulder_lift": 0.42,
+          "elbow_flex": 0.42,
+          "wrist_flex": 0.26,
+          "wrist_roll": 0.13,
+          "gripper": 0.0
+        },
+        "seed": 20261212,
+        "provenance": {
+          "play_deg": {
+            "shoulder_lift": "live/play_model.json measured landing offsets (+0.71 / -0.16 deg, 2026-12-01, P=32 take-up ON 3.5 deg)",
+            "elbow_flex": "live/play_model.json measured landing offsets (+1.715 / +0.22 deg, 2026-12-01, P=32 take-up ON 3.5 deg)",
+            "shoulder_pan": "UNMEASURED on our rig: holdcheck median lost motion 0.75 deg",
+            "wrist_flex": "UNMEASURED on our rig: holdcheck median lost motion 1.14 deg",
+            "wrist_roll": "UNMEASURED on our rig: holdcheck median lost motion 0.73 deg",
+            "gripper": "0 (jaw, not a positioning joint; never in take-up)"
+          },
+          "settle_sd_deg": "holdcheck median settle sd 0.20/0.42/0.42/0.26/0.13",
+          "deadband_deg": "10 counts = 0.879 deg (robonine bench, n=1 at P=16; #44 uses ~0.9 deg for this rig; P=32 band unmeasured)",
+          "quantize": "4096 counts/rev",
+          "sources": [
+            "live/play_model.json",
+            "reports/task44_so101_repeatability_20261208.md",
+            "reports/task36_repeatability_20261201.md"
+          ]
+        }
+      }
+    },
+    "population-p95": {
+      "p2p_mm": 7.436,
+      "range_mm": [
+        1.87,
+        6.129,
+        3.773
+      ],
+      "profile": "population-p95",
+      "repeats": 5,
+      "seed_base": 20261208,
+      "tips_mm": [
+        [
+          -26.797,
+          -29.492,
+          472.357
+        ],
+        [
+          -28.338,
+          -28.633,
+          473.244
+        ],
+        [
+          -26.968,
+          -30.987,
+          472.029
+        ],
+        [
+          -26.467,
+          -34.762,
+          469.472
+        ],
+        [
+          -27.105,
+          -29.069,
+          472.276
+        ]
+      ],
+      "horizontal_error_mm": [
+        2.548,
+        1.006,
+        3.696,
+        7.412,
+        2.031
+      ],
+      "horizontal_error_p2p_mm": 6.406,
+      "horizontal_error_median_mm": 2.548,
+      "achieved_joints_deg": [
+        [
+          -10.6348,
+          -20.4785,
+          40.3418,
+          70.0488,
+          -70.6641,
+          -91.582
+        ],
+        [
+          -11.1621,
+          -20.0391,
+          39.5508,
+          70.4004,
+          -70.752,
+          -91.582
+        ],
+        [
+          -10.8105,
+          -20.2148,
+          40.2539,
+          70.4883,
+          -70.5762,
+          -91.582
+        ],
+        [
+          -10.8984,
+          -19.6875,
+          40.957,
+          70.5762,
+          -70.5762,
+          -91.582
+        ],
+        [
+          -10.7227,
+          -19.9512,
+          39.9023,
+          70.1367,
+          -70.5762,
+          -91.582
+        ]
+      ],
+      "receipt": {
+        "schema": "servo-profile-receipt/1",
+        "profile": "population-p95",
+        "inert": false,
+        "deadband_deg": 0.878906,
+        "deg_per_count": 0.087890625,
+        "quantize": true,
+        "play_deg": {
+          "shoulder_pan": [
+            -0.375,
+            0.375
+          ],
+          "shoulder_lift": [
+            -0.395,
+            0.395
+          ],
+          "elbow_flex": [
+            -1.295,
+            1.295
+          ],
+          "wrist_flex": [
+            -0.57,
+            0.57
+          ],
+          "wrist_roll": [
+            -0.365,
+            0.365
+          ],
+          "gripper": [
+            0.0,
+            0.0
+          ]
+        },
+        "settle_sd_deg": {
+          "shoulder_pan": 0.2,
+          "shoulder_lift": 0.42,
+          "elbow_flex": 0.42,
+          "wrist_flex": 0.26,
+          "wrist_roll": 0.13,
+          "gripper": 0.0
+        },
+        "seed": 20261212,
+        "provenance": {
+          "play_deg": "holdcheck median lost motion for all five arm joints (0.75/0.79/2.59/1.14/0.73 deg), symmetric band",
+          "settle_sd_deg": "holdcheck median settle sd 0.20/0.42/0.42/0.26/0.13",
+          "deadband_deg": "10 counts = 0.879 deg (same as measured-rig)",
+          "quantize": "4096 counts/rev",
+          "sources": [
+            "reports/task44_so101_repeatability_20261208.md"
+          ]
+        }
+      }
+    }
+  },
+  "same_pose_p2p_ensemble": {
+    "measured-rig": {
+      "draws": 200,
+      "repeats_per_draw": 5,
+      "median_mm": 5.303,
+      "p05_mm": 2.874,
+      "p25_mm": 3.969,
+      "p75_mm": 6.681,
+      "p95_mm": 8.995,
+      "min_mm": 1.18,
+      "max_mm": 14.165
+    },
+    "population-p95": {
+      "draws": 200,
+      "repeats_per_draw": 5,
+      "median_mm": 5.235,
+      "p05_mm": 2.799,
+      "p25_mm": 3.966,
+      "p75_mm": 6.662,
+      "p95_mm": 8.836,
+      "min_mm": 0.952,
+      "max_mm": 14.519
+    }
+  },
+  "stall": {
+    "ideal": {
+      "profile": "ideal",
+      "deadband_deg": 0.878906,
+      "deadband_counts": 10.0,
+      "rows": [
+        {
+          "commanded_tip_shift_mm": 1.0,
+          "achieved_tip_move_mm": 0.0,
+          "fraction_of_command": 0.0,
+          "joint_deltas_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 2.0,
+          "achieved_tip_move_mm": 2.029,
+          "fraction_of_command": 1.014,
+          "joint_deltas_deg": [
+            0.7573,
+            -0.0865,
+            0.1542,
+            0.0258,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 3.0,
+          "achieved_tip_move_mm": 3.022,
+          "fraction_of_command": 1.007,
+          "joint_deltas_deg": [
+            1.136,
+            -0.185,
+            0.2441,
+            0.0345,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 4.0,
+          "achieved_tip_move_mm": 4.016,
+          "fraction_of_command": 1.004,
+          "joint_deltas_deg": [
+            1.5148,
+            -0.2836,
+            0.3339,
+            0.0432,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 5.0,
+          "achieved_tip_move_mm": 5.008,
+          "fraction_of_command": 1.002,
+          "joint_deltas_deg": [
+            1.8936,
+            -0.3821,
+            0.4238,
+            0.0518,
+            0.0001,
+            0.0
+          ]
+        }
+      ]
+    },
+    "measured-rig": {
+      "profile": "measured-rig",
+      "deadband_deg": 0.878906,
+      "deadband_counts": 10.0,
+      "rows": [
+        {
+          "commanded_tip_shift_mm": 1.0,
+          "achieved_tip_move_mm": 0.072,
+          "fraction_of_command": 0.072,
+          "joint_deltas_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 2.0,
+          "achieved_tip_move_mm": 0.072,
+          "fraction_of_command": 0.036,
+          "joint_deltas_deg": [
+            0.7573,
+            -0.0865,
+            0.1542,
+            0.0258,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 3.0,
+          "achieved_tip_move_mm": 1.849,
+          "fraction_of_command": 0.616,
+          "joint_deltas_deg": [
+            1.136,
+            -0.185,
+            0.2441,
+            0.0345,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 4.0,
+          "achieved_tip_move_mm": 3.442,
+          "fraction_of_command": 0.86,
+          "joint_deltas_deg": [
+            1.5148,
+            -0.2836,
+            0.3339,
+            0.0432,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 5.0,
+          "achieved_tip_move_mm": 3.897,
+          "fraction_of_command": 0.779,
+          "joint_deltas_deg": [
+            1.8936,
+            -0.3821,
+            0.4238,
+            0.0518,
+            0.0001,
+            0.0
+          ]
+        }
+      ]
+    },
+    "population-p95": {
+      "profile": "population-p95",
+      "deadband_deg": 0.878906,
+      "deadband_counts": 10.0,
+      "rows": [
+        {
+          "commanded_tip_shift_mm": 1.0,
+          "achieved_tip_move_mm": 0.072,
+          "fraction_of_command": 0.072,
+          "joint_deltas_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 2.0,
+          "achieved_tip_move_mm": 0.072,
+          "fraction_of_command": 0.036,
+          "joint_deltas_deg": [
+            0.7573,
+            -0.0865,
+            0.1542,
+            0.0258,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 3.0,
+          "achieved_tip_move_mm": 1.849,
+          "fraction_of_command": 0.616,
+          "joint_deltas_deg": [
+            1.136,
+            -0.185,
+            0.2441,
+            0.0345,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 4.0,
+          "achieved_tip_move_mm": 3.442,
+          "fraction_of_command": 0.86,
+          "joint_deltas_deg": [
+            1.5148,
+            -0.2836,
+            0.3339,
+            0.0432,
+            0.0001,
+            0.0
+          ]
+        },
+        {
+          "commanded_tip_shift_mm": 5.0,
+          "achieved_tip_move_mm": 3.897,
+          "fraction_of_command": 0.779,
+          "joint_deltas_deg": [
+            1.8936,
+            -0.3821,
+            0.4238,
+            0.0518,
+            0.0001,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "gate_demo": {
+    "measured-rig/direct": {
+      "profile": "measured-rig",
+      "strategy": "direct",
+      "repeats": 5,
+      "iterations": 8,
+      "seed_base": 20261708,
+      "initial_offset_mm": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "final_error_mm": [
+        2.096,
+        2.096,
+        2.096,
+        2.096,
+        2.096
+      ],
+      "final_error_median_mm": 2.096,
+      "final_error_p2p_mm": 0.0,
+      "final_error_max_mm": 2.096,
+      "traces": [
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.096,
+            "achieved_joints_deg": [
+              -10.3711,
+              -19.7754,
+              39.0234,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          }
+        ]
+      ]
+    },
+    "measured-rig/constant-approach": {
+      "profile": "measured-rig",
+      "strategy": "constant-approach",
+      "repeats": 5,
+      "iterations": 8,
+      "seed_base": 20261708,
+      "initial_offset_mm": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "final_error_mm": [
+        0.755,
+        0.714,
+        1.372,
+        3.546,
+        2.301
+      ],
+      "final_error_median_mm": 1.372,
+      "final_error_p2p_mm": 2.832,
+      "final_error_max_mm": 3.546,
+      "traces": [
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 1.317,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.3359,
+              39.1113,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 0.839,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.0723,
+              38.7598,
+              70.4004,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 1.508,
+            "achieved_joints_deg": [
+              -11.0742,
+              -19.5996,
+              38.584,
+              70.5762,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 0.738,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.5996,
+              39.1113,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 3.15,
+            "achieved_joints_deg": [
+              -11.3379,
+              -20.3027,
+              38.6719,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 1.748,
+            "achieved_joints_deg": [
+              -10.8105,
+              -19.6875,
+              38.4961,
+              70.8398,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 0.936,
+            "achieved_joints_deg": [
+              -10.9863,
+              -18.8965,
+              38.4961,
+              70.9277,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 0.755,
+            "achieved_joints_deg": [
+              -10.8984,
+              -18.8965,
+              38.3203,
+              71.0156,
+              -70.1367,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 1.88,
+            "achieved_joints_deg": [
+              -10.9863,
+              -20.127,
+              38.584,
+              71.3672,
+              -70.0488,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 0.975,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.1602,
+              38.584,
+              70.4883,
+              -69.873,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 1.545,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.6328,
+              38.584,
+              70.752,
+              -69.873,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 3.202,
+            "achieved_joints_deg": [
+              -11.3379,
+              -18.9844,
+              39.1992,
+              70.752,
+              -69.6094,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 1.133,
+            "achieved_joints_deg": [
+              -11.6016,
+              -19.4238,
+              38.6719,
+              70.752,
+              -69.6094,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 1.961,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.5117,
+              38.6719,
+              70.2246,
+              -69.5215,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 0.725,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.7754,
+              38.7598,
+              70.9277,
+              -69.6973,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 0.714,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.7754,
+              38.9355,
+              70.8398,
+              -69.6973,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 1.311,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.1602,
+              38.9355,
+              70.5762,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 1.919,
+            "achieved_joints_deg": [
+              -11.1621,
+              -19.5996,
+              39.0234,
+              71.1035,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 1.279,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.7207,
+              38.584,
+              70.3125,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 1.17,
+            "achieved_joints_deg": [
+              -11.1621,
+              -18.0176,
+              37.9688,
+              70.9277,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 1.573,
+            "achieved_joints_deg": [
+              -11.1621,
+              -18.1055,
+              37.793,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 4.338,
+            "achieved_joints_deg": [
+              -11.1621,
+              -20.2148,
+              38.0566,
+              71.0156,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.25,
+            "achieved_joints_deg": [
+              -11.4258,
+              -19.7754,
+              38.584,
+              70.4883,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 1.372,
+            "achieved_joints_deg": [
+              -11.5137,
+              -19.248,
+              38.2324,
+              71.0156,
+              -69.9609,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 1.116,
+            "achieved_joints_deg": [
+              -11.0742,
+              -19.5117,
+              38.7598,
+              71.1035,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 3.584,
+            "achieved_joints_deg": [
+              -10.6348,
+              -19.5996,
+              39.1113,
+              71.4551,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.818,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.3359,
+              37.9688,
+              70.8398,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.667,
+            "achieved_joints_deg": [
+              -10.9863,
+              -18.9844,
+              39.2871,
+              70.3125,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 0.405,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.0723,
+              38.4961,
+              70.9277,
+              -70.4883,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 1.085,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.457,
+              38.3203,
+              70.752,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 0.891,
+            "achieved_joints_deg": [
+              -11.1621,
+              -18.1055,
+              37.793,
+              70.9277,
+              -70.4883,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 3.546,
+            "achieved_joints_deg": [
+              -11.25,
+              -18.0176,
+              37.2656,
+              70.5762,
+              -70.5762,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 10.863,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.3359,
+              36.2109,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.638,
+            "achieved_joints_deg": [
+              -11.0742,
+              -20.3906,
+              38.6719,
+              70.8398,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 0.834,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.3359,
+              39.0234,
+              70.3125,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 1.261,
+            "achieved_joints_deg": [
+              -11.6016,
+              -18.9844,
+              38.584,
+              70.752,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 2.867,
+            "achieved_joints_deg": [
+              -11.5137,
+              -19.9512,
+              38.4082,
+              70.752,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 3.739,
+            "achieved_joints_deg": [
+              -11.1621,
+              -19.8633,
+              38.3203,
+              70.4004,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 1.165,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.7754,
+              39.0234,
+              70.9277,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.301,
+            "achieved_joints_deg": [
+              -11.5137,
+              -19.8633,
+              38.4961,
+              70.752,
+              -70.1367,
+              -91.582
+            ]
+          }
+        ]
+      ]
+    },
+    "measured-rig/per-joint-take-up": {
+      "profile": "measured-rig",
+      "strategy": "per-joint-take-up",
+      "repeats": 5,
+      "iterations": 8,
+      "seed_base": 20261708,
+      "initial_offset_mm": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "final_error_mm": [
+        0.755,
+        0.776,
+        1.372,
+        3.799,
+        2.301
+      ],
+      "final_error_median_mm": 1.372,
+      "final_error_p2p_mm": 3.044,
+      "final_error_max_mm": 3.799,
+      "traces": [
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 10.937,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.3359,
+              36.2988,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 1.182,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.248,
+              38.4082,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 2.826,
+            "achieved_joints_deg": [
+              -11.0742,
+              -19.7754,
+              38.2324,
+              70.8398,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 0.738,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.5996,
+              39.1113,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 3.15,
+            "achieved_joints_deg": [
+              -11.3379,
+              -20.3027,
+              38.6719,
+              70.4883,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 1.748,
+            "achieved_joints_deg": [
+              -10.8105,
+              -19.6875,
+              38.4961,
+              70.8398,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 0.936,
+            "achieved_joints_deg": [
+              -10.9863,
+              -18.8965,
+              38.4961,
+              70.9277,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 0.755,
+            "achieved_joints_deg": [
+              -10.8984,
+              -18.8965,
+              38.3203,
+              71.0156,
+              -70.1367,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 8.539,
+            "achieved_joints_deg": [
+              -10.9863,
+              -20.127,
+              36.8262,
+              71.3672,
+              -70.0488,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 0.65,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.248,
+              38.6719,
+              70.5762,
+              -69.873,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 1.833,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.7207,
+              38.6719,
+              70.8398,
+              -69.873,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 3.202,
+            "achieved_joints_deg": [
+              -11.3379,
+              -18.9844,
+              39.1992,
+              70.752,
+              -69.6094,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 8.644,
+            "achieved_joints_deg": [
+              -11.6016,
+              -19.4238,
+              36.7383,
+              70.752,
+              -69.6094,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 1.631,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.6875,
+              38.8477,
+              70.2246,
+              -69.5215,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 7.509,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.7754,
+              37.0898,
+              70.9277,
+              -69.6973,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 0.776,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.5117,
+              39.0234,
+              70.5762,
+              -69.6973,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 10.656,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.1602,
+              36.2109,
+              70.5762,
+              -70.4004,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 1.526,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.9512,
+              38.8477,
+              71.2793,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 8.035,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.7207,
+              36.7383,
+              70.3125,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 0.553,
+            "achieved_joints_deg": [
+              -11.25,
+              -18.8086,
+              38.1445,
+              71.2793,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 1.275,
+            "achieved_joints_deg": [
+              -11.25,
+              -18.8965,
+              37.9688,
+              71.0156,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 5.281,
+            "achieved_joints_deg": [
+              -11.1621,
+              -19.5996,
+              37.2656,
+              71.3672,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 2.25,
+            "achieved_joints_deg": [
+              -11.4258,
+              -19.7754,
+              38.584,
+              70.4883,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 1.372,
+            "achieved_joints_deg": [
+              -11.5137,
+              -19.248,
+              38.2324,
+              71.0156,
+              -69.9609,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 10.183,
+            "achieved_joints_deg": [
+              -11.0742,
+              -19.5117,
+              36.2109,
+              71.1035,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 2.709,
+            "achieved_joints_deg": [
+              -10.7227,
+              -19.6875,
+              39.1992,
+              71.1035,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 8.123,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.3359,
+              36.7383,
+              70.8398,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 2.826,
+            "achieved_joints_deg": [
+              -10.9863,
+              -18.9844,
+              39.2871,
+              70.4004,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 10.169,
+            "achieved_joints_deg": [
+              -11.25,
+              -20.6543,
+              37.002,
+              70.9277,
+              -70.4883,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 0.728,
+            "achieved_joints_deg": [
+              -10.9863,
+              -18.9844,
+              38.584,
+              70.6641,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 0.88,
+            "achieved_joints_deg": [
+              -11.0742,
+              -18.6328,
+              38.0566,
+              70.8398,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 3.799,
+            "achieved_joints_deg": [
+              -11.1621,
+              -18.5449,
+              37.5293,
+              70.4883,
+              -70.3125,
+              -91.582
+            ]
+          }
+        ],
+        [
+          {
+            "iter": 0,
+            "tip_error_mm": 4.05,
+            "achieved_joints_deg": [
+              -10.9863,
+              -19.3359,
+              37.793,
+              70.6641,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 1,
+            "tip_error_mm": 4.029,
+            "achieved_joints_deg": [
+              -11.0742,
+              -20.918,
+              38.6719,
+              70.8398,
+              -70.3125,
+              -91.582
+            ]
+          },
+          {
+            "iter": 2,
+            "tip_error_mm": 0.681,
+            "achieved_joints_deg": [
+              -11.25,
+              -19.4238,
+              39.0234,
+              70.3125,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 3,
+            "tip_error_mm": 1.172,
+            "achieved_joints_deg": [
+              -11.6016,
+              -19.0723,
+              38.584,
+              70.752,
+              -70.2246,
+              -91.582
+            ]
+          },
+          {
+            "iter": 4,
+            "tip_error_mm": 3.088,
+            "achieved_joints_deg": [
+              -11.5137,
+              -20.0391,
+              38.4082,
+              70.752,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 5,
+            "tip_error_mm": 3.739,
+            "achieved_joints_deg": [
+              -11.1621,
+              -19.8633,
+              38.3203,
+              70.4004,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 6,
+            "tip_error_mm": 1.165,
+            "achieved_joints_deg": [
+              -11.3379,
+              -19.7754,
+              39.0234,
+              70.9277,
+              -70.1367,
+              -91.582
+            ]
+          },
+          {
+            "iter": 7,
+            "tip_error_mm": 2.301,
+            "achieved_joints_deg": [
+              -11.5137,
+              -19.8633,
+              38.4961,
+              70.752,
+              -70.1367,
+              -91.582
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}
