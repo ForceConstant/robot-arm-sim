@@ -2987,6 +2987,6 @@
     "tests": true
   },
   "promoted_at": "2026-12-08T12:22:46",
-  "commit": "10534ef74caa5a123262f376e22900feb490ffae",
+  "commit": "f435527",
   "report": "reports/task56_rel_z_hold_20261208.md"
 }

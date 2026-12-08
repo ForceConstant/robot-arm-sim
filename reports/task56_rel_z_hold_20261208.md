@@ -6,8 +6,8 @@
 **Measured console frame during the runs:** origin (−5.4, −34.9, 444.9) mm,
 yaw −171.2° · **Ladder:** board 28 mm, tip 110.45 mm below the flange
 **Raw data:** `reports/task56_rel_z_hold_20261208.json`
-**Code commit:** `10534ef74caa5a123262f376e22900feb490ffae` (this report and its
-JSON are the follow-up commit)
+**Code commits:** `10534ef` (fix and tests), `03230c9`/`f435527` (cleanup);
+final HEAD `f435527`, which is what `robot-live.service` is running
 
 ---
 
@@ -18,7 +18,7 @@ JSON are the follow-up commit)
 | 1 | 8 lateral `rel` legs at 40 mm: tip z ±1 mm per leg, ±3 mm cumulative | **PASS** — per leg −0.8…+0.8 mm, cumulative **+0.1 mm** (prior run: −0.5 mm, max 1.0) |
 | 2 | `min_tip_z_mm` below the floor refused, named reason, no motion | **PASS** — 409 `reason: tip_floor`, `moved 0.000 deg` |
 | 3 | Bounded loop with the #50 `J_move` holds z and converges | **not run** (see §8; the z-hold was the deliverable and it is the piece that loop was missing) |
-| 4 | Tests for the z-hold maths, the guard and the settle helper | **PASS** — 14 new tests; 25 relevant tests green |
+| 4 | Tests for the z-hold maths, the guard and the settle helper | **PASS** — 13 new tests; 70 relevant tests green |
 | 5 | No gripper, no config default change, no unrelated behaviour change | **PASS** — gripper 73.52 throughout, `live_config.json` untouched |
 
 The bug reproduces exactly as reported. On the fixed code with the hold
@@ -213,7 +213,7 @@ runs `tools/phase2_path_clearance.py` and never touches the gripper.
 
 `live/rel_hold.py` (new), `live/settle.py` (new), `live/app.py`
 (`_rel_locked`, xyz floor, `FloorError`, `_z_hold_trim`),
-`live/kinematics.py` (seed bounds), `tests/test_task56_rel_z_hold.py` (new),
+`live/kinematics.py` (seed bounds), `tests/test_task56_rel_z_hold.py` (new, 13 tests),
 `tools/task56_irl_20261208.py` (new), probes,
 `reports/task25_consumer_map.json` (regenerated: app.py lines moved).
 
