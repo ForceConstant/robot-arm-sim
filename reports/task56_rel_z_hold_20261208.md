@@ -6,8 +6,9 @@
 **Measured console frame during the runs:** origin (−5.4, −34.9, 444.9) mm,
 yaw −171.2° · **Ladder:** board 28 mm, tip 110.45 mm below the flange
 **Raw data:** `reports/task56_rel_z_hold_20261208.json`
-**Code commits:** `10534ef` (fix and tests), `03230c9`/`f435527` (cleanup);
-final HEAD `f435527`, which is what `robot-live.service` is running
+**Code:** `10534ef` (fix and tests), `03230c9`/`f435527` (cleanup) — the tree
+`f435527` is what `robot-live.service` is running; this report and its JSON are
+the follow-up commit
 
 ---
 
