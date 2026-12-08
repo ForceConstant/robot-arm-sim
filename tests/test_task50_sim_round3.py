@@ -226,7 +226,9 @@ def test_summarise_scores_lock_rate_bias_ptp_and_confident_wrong():
     def row(err_mm, vec, centre, conf):
         return {
             "locked": True, "err_mm": err_mm, "err_mm_vec": vec,
-            "centre_px": centre, "mm_per_px": 0.2, "scale_rel_err": -0.1,
+            "centre_px": centre,
+            "err_px": [centre[0] - 100.0, centre[1] - 100.0],
+            "mm_per_px": 0.2, "scale_rel_err": -0.1,
             "confidence": conf, "support": [40, 40, 40, 40],
             "residual_px": [0.2, 0.2, 0.2, 0.2], "side_ratio": 1.0,
             "quad_inside_frame": True, "mid_grey_frac": 0.3,
