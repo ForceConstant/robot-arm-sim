@@ -1,0 +1,199 @@
+{
+  "task": "task44 — SO-ARM101 / STS3215 repeatability survey",
+  "generated": "2026-12-08",
+  "comparator": {
+    "source": "/home/brian/robot-arm-sim/reports/task36_repeatability_20261201.md",
+    "tip_peak_to_peak_mm": 6.1,
+    "tip_range_mm": [3.8, 6.1],
+    "joint_step_spread_deg_max": 0.44,
+    "notes": "5 repeats per configuration, 4 configurations, same pose e4@50, live aim path; calibration bias, stall rule and board re-solve noise eliminated."
+  },
+  "sources": [
+    {
+      "url": "https://github.com/CyberNative-AI/holdcheck",
+      "title": "holdcheck — how much play and settle scatter does your SO-100/101 have",
+      "date": "2026-11",
+      "type": "open-source measurement tool + corpus study (README)",
+      "measured_repeatability_mm": 3.5,
+      "range_mm": [3.5, 9.5],
+      "lever_arm_mm": null,
+      "sample_n": 518,
+      "usable": true,
+      "notes": "Tip 95% sideways radius through SO-101 Jacobian at 64 table poses 130-250 mm from base. 3.5 mm one-side approach, 9.5 mm any-side, both medians over 518 arms with a gripper figure (2025 corpus + 2026 sample). Explicitly a LOWER BOUND: encoder on output shaft, excludes horn/link play and bending. Derived from teleop recordings, not a scripted repeatability rig. Published by an AI-run company; method and code open."
+    },
+    {
+      "url": "https://github.com/CyberNative-AI/holdcheck/blob/main/METHOD.md",
+      "title": "holdcheck METHOD.md — 371-arm table, tip percentiles, play correction",
+      "date": "2026-11",
+      "type": "method document",
+      "measured_repeatability_mm": 3.63,
+      "range_mm": [1.82, 7.04],
+      "lever_arm_mm": null,
+      "sample_n": 280,
+      "usable": true,
+      "notes": "One-side p50 3.63 mm (p10 1.82, p90 7.04). Any-side p50 9.23 mm (p10 6.58, p90 16.10). Same 280 arms with all five joints. Lost motion medians 0.75/0.79/2.59/1.14/0.73 deg; settle sd 0.20/0.42/0.42/0.26/0.13 deg. Includes play-correction validation: corrected any-side / one-side ratio 1.02 on 122 arms, NOT tried on a physical arm."
+    },
+    {
+      "url": "https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/",
+      "title": "Testing of Feetech STS3215 Servomotor: Backlash, Repeatability, and Torque",
+      "date": "2025-09 (page undated; table reposted in SO-ARM100 issue #134 on 2025-10-14)",
+      "type": "bench test, single servo",
+      "measured_repeatability_mm": 0.3,
+      "range_mm": [-0.3, 0.3],
+      "lever_arm_mm": 100,
+      "sample_n": 1,
+      "usable": true,
+      "notes": "±0.3 mm at a 10 cm vertical lever = 0.17 deg = ~2 encoder counts. 20-step increments, 3 cycles each direction x 3 iterations. Spring probe COMPENSATES mechanical slack, unloaded -> best case, and the Slack is exactly what we suspect. Same page: measured backlash 0.87 deg (1.3 mm at 86 mm) vs datasheet <=0.5 deg; no motion below ~10 encoder counts; damaged brass gears in durability tests."
+    },
+    {
+      "url": "https://robonine.com/so-arm101-vs-so-arm102-bench-test/",
+      "title": "SO-ARM101 vs SO-ARM102: Bench Test",
+      "date": "2026-10 (page undated; Reddit announcement 2026-10-13)",
+      "type": "two-arm bench comparison",
+      "measured_repeatability_mm": 12.8,
+      "lever_arm_mm": null,
+      "sample_n": 1,
+      "usable": true,
+      "notes": "Mean estimated gripper-tip error 12.8 mm on stock SO-101 with default LeRobot PID, estimated from joint encoder readings at 5 unloaded poses; no external metrology. Same page: 0.8 deg base play -> ~6 mm tip side-to-side at 441 mm model reach; STS3235 ~0.4 deg and STS3250 ~0.3 deg backlash; stiffness 7.5 mm tip drop under 300 g at full extension (PLA, 30% infill)."
+    },
+    {
+      "url": "https://github.com/huggingface/lerobot/issues/3400",
+      "title": "P=16 not driving shoulder_pan to target position reliably",
+      "date": "2026-04-17 (comments to 2026-11-17)",
+      "type": "bug report + reproduction script + community comments",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": 1,
+      "usable": true,
+      "notes": "Documents direction-dependent settling at LeRobot's default P=16 on one SO-ARM100 + STS3215; P=32 (factory) removes it. No mm/deg published. Comment reports 63 vs 26.7 ticks mean absolute error for P=16 vs P=32 collections - weak method (whole-collection average), usable only directionally. Also the source of the 'LeRobot lowered 32->16 to avoid shaking' claim."
+    },
+    {
+      "url": "https://github.com/huggingface/lerobot/issues/181",
+      "title": "What positional repeatability should I expect from a stock SO-ARM101 (SO-ARM100 repo issue 181)",
+      "date": "2026-09-13",
+      "type": "question thread",
+      "measured_repeatability_mm": 3.6,
+      "range_mm": [3.6, 9.2],
+      "lever_arm_mm": null,
+      "sample_n": 280,
+      "usable": true,
+      "notes": "Actually https://github.com/TheRobotStudio/SO-ARM100/issues/181. Confirms the community has no bench tip-level figure for a stock build; the only answer is holdcheck's derived 3.6/9.2 mm. Same numbers posted independently, i.e. not a single-thread artefact. Notes drift-within-session was NOT measured."
+    },
+    {
+      "url": "https://github.com/TheRobotStudio/SO-ARM100/issues/134",
+      "title": "Feetech STS3215 servos has around 1 degree real backlash",
+      "date": "2025-10-14",
+      "type": "hardware repo issue (reposts the Robonine servo table)",
+      "measured_repeatability_mm": 0.3,
+      "lever_arm_mm": 100,
+      "sample_n": 1,
+      "usable": true,
+      "notes": "Same single-servo data as the Robonine page; useful as evidence the finding circulated in the hardware repo, not as an independent measurement."
+    },
+    {
+      "url": "https://github.com/huggingface/lerobot/blob/main/src/lerobot/robots/so_follower/so_follower.py",
+      "title": "LeRobot SOFollower source (configure / send_action)",
+      "date": "2026-12-08 (main branch)",
+      "type": "source code (register facts, not a measurement)",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": true,
+      "notes": "configure() writes operating mode, P (=16 default), I (=0), D (=32), and only for the gripper Max_Torque_Limit 500, Protection_Current 250, Overload_Torque 25. It does NOT write CW/CCW dead zone, acceleration, or arm-joint torque limits. send_action() writes Goal_Position directly - no backlash take-up, no approach-direction handling, no dwell/settle logic."
+    },
+    {
+      "url": "https://github.com/huggingface/lerobot/blob/main/src/lerobot/robots/so_follower/config_so_follower.py",
+      "title": "LeRobot SOFollower config (position_p_coefficient default)",
+      "date": "2026-12-08 (main branch)",
+      "type": "source code",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": true,
+      "notes": "position_p_coefficient=16, position_i_coefficient=0, position_d_coefficient=32, configurable since PR #4142 (merged 2026-07-24)."
+    },
+    {
+      "url": "https://github.com/commanderfun/STS3215/blob/main/REGISTER_REFERENCE.md",
+      "title": "STS3215 register reference (community transcription)",
+      "date": "undated",
+      "type": "vendor/community register documentation",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": true,
+      "notes": "CW Dead Zone reg 26 = 1, CCW reg 27 = 1 (counts), Min Startup Force reg 24 = 16. Register fact only - not a measurement. Transcribed by a community author, so treat numeric defaults as needing vendor-manual confirmation."
+    },
+    {
+      "url": "https://toruowo.github.io/blog/posts/2026-10-17-setting-up-a-robot-manipulator.html",
+      "title": "A First-Timer's Guide to Setting Up a Robot Manipulator (Toru Lin)",
+      "date": "2026-10-17",
+      "type": "expert practitioner guide",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": true,
+      "notes": "Qualitative: stock SO-101 is 'position-only with ~1 deg of servo backlash, which is fine for cm-level tasks'; 'treat sub-0.1 mm claims on sub-$5k arms as marketing until you measure them'. No numbers of his own - cited as framing, not as data."
+    },
+    {
+      "url": "https://www.hardware-x.com/article/S2468-0672(26)00027-1/fulltext",
+      "title": "An open-source test stand for backlash measurement in low-cost UART servo motors (HardwareX)",
+      "date": "2026 (DOI 10.1016/j.ohx.2026.e00767)",
+      "type": "peer-reviewed instrument paper (abstract read via Europe PMC)",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": false,
+      "notes": "Full text Cloudflare-403 on both hardware-x.com and doaj.org. Abstract read at https://www.ebi.ac.uk/europepmc/webservices/rest/search. No numbers in abstract. Key method caveat for judging dial-indicator data: probing force can distort the measurement, and most servos expose only one output-shaft encoder - so output-shaft play and horn/link play cannot be separated by any single-encoder method."
+    },
+    {
+      "url": "https://www.roboticscenter.ai/learn/robot-arm-comparison-2026",
+      "title": "Robot Arm Comparison 2026",
+      "date": "2026-07-12",
+      "type": "reseller buying guide (spec table)",
+      "measured_repeatability_mm": 1.0,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": false,
+      "notes": "Lists SO-ARM101 'repeatability +/-1 mm' with no method, no lever arm, no test description - and every measurement found contradicts it. Kept only to document the published claim."
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S2468067226000271",
+      "title": "An open-source test stand for backlash measurement in low-cost UART servo motors (ScienceDirect mirror)",
+      "date": "2026",
+      "type": "publisher page",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": false,
+      "notes": "HTTP 403 on fetch; same paper as the HardwareX entry."
+    },
+    {
+      "url": "https://github.com/Rhoban/microban/discussions/6",
+      "title": "Sim-to-real gap with Feetech STS3215 (Rhoban microban)",
+      "date": "undated (discussion read 2026-12-08)",
+      "type": "lab discussion thread",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": false,
+      "notes": "Only a follow-up post was readable (page renders the latest reply only). Content is about latency/phase mismatch in RL sim-to-real, not repeatability. Recorded as adjacent evidence that STS3215 delay/gain identification matters, but no usable number."
+    },
+    {
+      "url": "https://www.reddit.com/r/robotics/comments/1xonbo4/automatic_payload_compensation_for_soarm101102/",
+      "title": "Automatic payload compensation for SO-ARM101/102 (Reddit)",
+      "date": "2026-11-06",
+      "type": "forum thread",
+      "measured_repeatability_mm": null,
+      "lever_arm_mm": null,
+      "sample_n": null,
+      "usable": false,
+      "notes": "HTTP 403 on both the HTML page and the .json endpoint; only the search snippet was visible ('Industrial Robots get 0.06mm repeatability' - generic comparison chatter, not SO-101 data). Contents not guessed."
+    }
+  ],
+  "inaccessible": [
+    {"what": "LeRobot Discord", "url": "https://huggingface.co/lerobot", "error": "not reachable/searchable from this environment; contents not guessed"},
+    {"what": "HardwareX full text", "url": "https://www.hardware-x.com/article/S2468-0672(26)00027-1/fulltext", "error": "Cloudflare 403, also via anti-bot browser (human-check checkpoint)"},
+    {"what": "DOAJ record", "url": "https://doaj.org/article/e861e721e86841df9454ac0e68f59427", "error": "Cloudflare 403"},
+    {"what": "Reddit thread JSON", "url": "https://www.reddit.com/r/robotics/comments/1xonbo4/.json", "error": "403 / non-JSON body"}
+  ]
+}
