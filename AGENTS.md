@@ -210,9 +210,11 @@ solve.** On 2026-11-15 a 27-scenario marker-fusion sweep on that host triggered
 an OOM condition that impacted Docker services; the rule is now absolute rather
 than a preference.
 
-- If the BC-250 is off or in the wrong OS, follow the `start-cachyos` procedure
-  (power check → power on → `boot-in-cachyos --now` → poll for CachyOS). If the
-  boot wrapper is unavailable, report the blocker and stop.
+- If the BC-250 is unreachable, check power and power it on only when asked
+  (`start-cachyos`). Do not reboot to select an OS: the default CachyOS install
+  (hostname `cachyos-gaming`) is the only OS in use, combining gaming and robot
+  work. The old CachyOS root remains at `/mnt/old-root`; check it for anything
+  missing from the migration before reinstalling or rebuilding.
 - Local work is limited to editing, `git`, `py_compile`/lint, and reading files.
   Anything that imports `chess_sim`, `mujoco`, `cv2` or a training stack runs on
   the workstation.
@@ -220,7 +222,8 @@ than a preference.
 
 Brian requested that future robot-arm simulation and test-case runs use the
 BC-250 on CachyOS rather than Unraid. The workstation is `cachyos`
-(`brian@192.168.1.171`), with the project at `/home/brian/robot-arm-sim` and
+(`brian@192.168.1.171`, hostname `cachyos-gaming`), with the project at
+`/home/brian/robot-arm-sim` and
 the user launcher at `~/.local/bin/robot-arm-sim`.
 
 - Before running project simulations or tests, synchronize the current working
