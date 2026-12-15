@@ -11,6 +11,11 @@ LOG="${LIVE_LOG:-/tmp/live-arm.log}"
 PY="${PYTHON:-.venv/bin/python}"
 PORT="${LIVE_PORT:-8080}"
 
+# The rig gate refuses a console without the custom gripper identity: unset
+# ROBOT_GRIPPER silently falls back to 'stock' (fovy 36 vs metrology 47).
+export ROBOT_GRIPPER="${ROBOT_GRIPPER:-cad_parallel}"
+export ROBOT_GRIPPER_ASSETS="${ROBOT_GRIPPER_ASSETS:-$ROOT/.private/gripper-assets-5y}"
+
 if curl -fsS --max-time 2 "http://127.0.0.1:${PORT}/state" >/dev/null 2>&1; then
     echo "live app already answering on ${PORT}"
     exit 0

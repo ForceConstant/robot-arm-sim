@@ -1,0 +1,16 @@
+[Unit]
+Description=Robot arm live console (robot-arm-sim)
+Before=gamescope-session.target steam-launcher.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/brian/robot-arm-sim
+Environment=PYTHONPATH=/home/brian/robot-arm-sim
+Environment=ROBOT_GRIPPER=cad_parallel
+Environment=ROBOT_GRIPPER_ASSETS=/home/brian/robot-arm-sim/.private/gripper-assets-5y
+ExecStart=/home/brian/robot-arm-sim/.venv/bin/python live/app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
