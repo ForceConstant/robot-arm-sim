@@ -4,7 +4,7 @@ Two processes, one bus:
 
 - **Pi bridge** (`pi_bridge/`, port 8100) owns the follower in REMOTE mode and
   delegates TELEOP to LeLab.
-- **Live console** (`app.py`, port 8080) serves the page, pulls the camera with
+- **Live console** (`app.py`, port 8081) serves the page, pulls the camera with
   markers drawn on it, and runs scans through the Pi bridge.
 
 ## Camera controls belong to the bridge

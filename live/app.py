@@ -160,7 +160,7 @@ DEFAULTS = {
     "settle_s": 0.6,
     "pose_timeout_s": 12.0,
     "speed_scale": 0.3,
-    "port": 8080,
+    "port": 8081,
     # Board frame: origin at the mat centre, +x along the files, +y along the
     # ranks, z at the playing surface.  Measured once with a tape; refined later
     # by the tag solve.  Without these, x/y/z commands mean nothing physical.
@@ -1312,7 +1312,7 @@ class Live:
         pose 10 of a live wrist scan failed with 503 'no camera frame')."""
         import urllib.request
 
-        port = int(self.config.get("port", 8080))
+        port = int(self.config.get("port", 8081))
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/stream",
                                         timeout=10) as response:
@@ -5032,7 +5032,7 @@ def index():
 
 
 # Click-to-label UI for the real-piece dataset, served on the same reachable
-# port as the console (:8080) because :8123 is filtered off-box.
+# port as the console (:8081) because :8123 is filtered off-box.
 try:
     import label_routes
     label_routes.install(app)
@@ -5056,5 +5056,5 @@ if __name__ == "__main__":
         import rig_profile as _rig_profile
         _RIG_HEADER = _rig_profile.enforce(mode="enforce", component="live/app.py")
 
-    uvicorn.run(app, host="0.0.0.0", port=int(live.config.get("port", 8080)),
+    uvicorn.run(app, host="0.0.0.0", port=int(live.config.get("port", 8081)),
                 log_level="info")

@@ -3,13 +3,13 @@
 #
 # The launcher used to live in /tmp and disappeared on every reboot, which cost
 # a diagnosis cycle.  Configuration comes from live/live_config.json; the port
-# defaults to 8080.
+# defaults to 8081 (8080 is Steam CEF's remote-debug port).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 LOG="${LIVE_LOG:-/tmp/live-arm.log}"
 PY="${PYTHON:-.venv/bin/python}"
-PORT="${LIVE_PORT:-8080}"
+PORT="${LIVE_PORT:-8081}"
 
 # The rig gate refuses a console without the custom gripper identity: unset
 # ROBOT_GRIPPER silently falls back to 'stock' (fovy 36 vs metrology 47).

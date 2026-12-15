@@ -1,6 +1,6 @@
-"""Labeler routes for the real-piece dataset, served by the console on :8080.
+"""Labeler routes for the real-piece dataset, served by the console on :8081.
 
-Port 8123 is filtered off-box; port 8080 (the console) is reachable, so we mount
+Port 8123 is filtered off-box; port 8081 (the console) is reachable, so we mount
 the click-to-label UI here. State is loaded from/saved to labels_human.json in
 the dataset dir on the BC-250. Installed by importing install(app) in app.py.
 """

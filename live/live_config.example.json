@@ -11,7 +11,7 @@
   "settle_s": 0.6,
   "pose_timeout_s": 12.0,
   "speed_scale": 0.3,
-  "port": 8080,
+  "port": 8081,
   "base_x_m": 0.0,
   "base_y_m": -0.217,
   "gripper": "cad_parallel",
