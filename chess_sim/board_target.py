@@ -353,7 +353,8 @@ class TargetDetector:
         return self._expected
 
     def detect(self, image_bgr: np.ndarray, aim_xy=None,
-               pose_solution: dict | None = None) -> dict:
+               pose_solution: dict | None = None,
+               min_marker_seed: int = 3) -> dict:
         """One pass over a landscape frame.
 
         ``aim_xy`` is an optional (x_mm, y_mm[, z_mm[, label]]) the caller is
@@ -369,22 +370,35 @@ class TargetDetector:
             "reason": "",
             "markers": [],
             "board": None,
+            "pose_source": "none",
+            "prior_measured": False,
             "piece": None,
             "squares_in_view": 0,
             "timing_ms": {},
         }
         rect_frame = self.board.rectify(image_bgr)
         t_solve = time.perf_counter()
-        if pose_solution is not None:
-            # One board pose (task #35): the authority's, projected through the
-            # current calibrated camera.  This detector does *not* solve its own
-            # pose in that case -- a second source is what broke the aim.
-            detections = fiducials.detect_markers(
-                cv2.cvtColor(rect_frame, cv2.COLOR_BGR2RGB))
+        # Task 58: a same-frame marker solve is the prior whenever enough of the
+        # printed face is visible.  At low standoff the FK-lifted authority is
+        # ~20 mm off (61.8 px at 40 mm) while the marker solve is exact, so the
+        # authority is only the fallback below the marker budget.  The result
+        # says which source was used and whether it counts as measured.
+        marker_solution, detections = self.board.solve(rect_frame)
+        if marker_solution is not None and len(detections) >= int(min_marker_seed):
+            solution = marker_solution
+            pose_source, prior_measured = "marker_solve", True
+        elif pose_solution is not None:
             solution = pose_solution
+            pose_source, prior_measured = "authority", False
+        elif marker_solution is not None:
+            solution = marker_solution
+            pose_source, prior_measured = "marker_partial", False
         else:
-            solution, detections = self.board.solve(rect_frame)
+            solution = None
+            pose_source, prior_measured = "none", False
         result["timing_ms"]["solve"] = round((time.perf_counter() - t_solve) * 1000.0, 2)
+        result["pose_source"] = pose_source
+        result["prior_measured"] = prior_measured
         result["markers"] = [
             {"id": int(d.marker_id),
              "corners": [[round(float(x), 2), round(float(y), 2)] for x, y in d.corners]}
@@ -395,6 +409,9 @@ class TargetDetector:
             return result
 
         result["board"] = {
+            "pose_source": pose_source,
+            "measured": prior_measured,
+            "seed_min_markers": int(min_marker_seed),
             "ids": solution["ids"],
             "n_corners": solution["n_corners"],
             "rms_px": round(solution["rms_px"], 3),

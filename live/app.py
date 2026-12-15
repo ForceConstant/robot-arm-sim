@@ -41,13 +41,14 @@ import settle
 from aim import (CameraMount, PlaneTracker, aim_translation,
                  evaluate as aim_evaluate, evaluate_frame as aim_evaluate_frame,
                  plane_from_solution)
-from chess_sim.board_authority import BoardAuthority, bind as bind_board_authority, \
-    AuthorityError
+from chess_sim.board_authority import BoardAuthority, BoardPose, \
+    bind as bind_board_authority, AuthorityError
 from bridge_client import BridgeError, HttpBridge, HttpFrames
 from kinematics import JOINTS, SQUARE_MM, ArmKinematics, square_xy
 from solver import MoveSolver
 from scan_controller import ScanController, plan_in_degrees
 from target_overlay import TargetOverlay, draw as draw_target
+from square_prior import prior_from_snapshot, marker_board_pose_from_snapshot
 from tip_frame import TIP_IN_CHAIN, describe as describe_tip_frame
 from wrist_scan_runner import (ScanInputs, frames_from_captured, load_inputs,
                                plan_pose_degrees, run_scan as run_wrist_scan,
@@ -482,6 +483,18 @@ class Live:
 
     def board(self) -> dict:
         return self.kinematics.board_mm()
+
+    def prior(self, square: str | None = None) -> dict:
+        """Same-frame marker-seeded square prior for the edge detector.
+
+        Task 58: only a fresh >=3-marker solve is ``measured``.  With fewer
+        markers (or no overlay frame) the payload says so and carries no
+        usable quad; callers must refuse it rather than fall back to board.json.
+        """
+        sq = str(square or "e4").strip().lower()
+        snap = self.overlay.snapshot() if self.overlay is not None else {}
+        return prior_from_snapshot(
+            snap, sq, max_age_s=float(self.config.get("prior_max_age_s", 1.5)))
 
     # ------------------------------------------------- overlay pose propagation
     def tool_pose_board(self):
@@ -2358,7 +2371,16 @@ class Live:
                 state = self.bridge.state()
                 joints_deg = [float(state["joints"][name]) for name in JOINTS]
             pose = self.kinematics.fk(joints_deg)
-        board_pose = self.board_authority.pose()
+        snap = self.overlay.snapshot() if self.overlay is not None else {}
+        marker_pose = marker_board_pose_from_snapshot(
+            snap, max_age_s=float(self.config.get("prior_max_age_s", 1.5)))
+        measured_prior = marker_pose is not None
+        if marker_pose is not None:
+            # Task 58: the same-frame marker solve is the measured prior when
+            # >=3 markers are visible; the FK-lifted authority is not.
+            board_pose = marker_pose
+        else:
+            board_pose = self.board_authority.pose()
         # The authority can be (a) a fresh marker measurement, (b) a carried plane memory, or
         # (c) the boot seed.  (b) made the aim confidently wrong by ~26 mm and (c) made it
         # refuse outright.  When neither a fresh nor a usable *measured* frame is available,
@@ -2366,7 +2388,9 @@ class Live:
         # confirmed by eye (task #46, 2026-12-03).  The readout always names its source.
         source = str(getattr(board_pose, "source", "") or "")
         age = float(getattr(board_pose, "age_s", 0.0) or 0.0)
-        if source.startswith("seed:") or age > float(self.config.get("aim_plane_max_age_s", 300.0)):
+        if (not measured_prior
+                and (source.startswith("seed:")
+                     or age > float(self.config.get("aim_plane_max_age_s", 300.0)))):
             board_pose = type(board_pose)(
                 transform=self._board_frame(),
                 source="board_file:board.json",
@@ -2392,6 +2416,9 @@ class Live:
             # gate"; a caller can still pass an explicit limit.
             plane_max_age_s=(float("inf") if plane_max_age_s is None
                              else float(plane_max_age_s)))
+        readout["seed_source"] = ("marker_solve" if measured_prior
+                                  else str(board_pose.source))
+        readout["prior_measured"] = bool(measured_prior)
         if joints_deg is not None:
             readout["joints_deg"] = {name: round(float(joints_deg[i]), 2)
                                      for i, name in enumerate(JOINTS)}
@@ -3659,6 +3686,19 @@ def keep_in():
 @app.get("/board")
 def board():
     return live.board()
+
+
+@app.get("/prior")
+def prior(square: str | None = None):
+    """Same-frame marker-seeded square prior for the edge detector (task 58).
+
+    ``ok=true, measured=true, seed_source="marker_solve"`` only with a fresh
+    >=3-marker solve; otherwise ``measured=false`` and no usable quad.
+    """
+    try:
+        return _json_safe(live.prior(square))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 @app.post("/board")

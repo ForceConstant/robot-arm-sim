@@ -1,0 +1,1013 @@
+{
+  "schema": "task58-app-prior-40/1",
+  "date": "2026-12-15T13:18:25-0500",
+  "rows": [
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.388,
+        "rms_px": 1.435,
+        "centre_px": [
+          122.51,
+          271.24
+        ],
+        "quad_px": [
+          [
+            51.42,
+            176.13
+          ],
+          [
+            37.21,
+            352.13
+          ],
+          [
+            196.34,
+            356.73
+          ],
+          [
+            205.07,
+            199.98
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.13,
+        272.68
+      ],
+      "solve_rms_px": 1.752,
+      "prior_centre_minus_truth_px": [
+        0.38,
+        -1.44
+      ],
+      "prior_centre_err_px": 1.49,
+      "locked": true,
+      "fix_centre_px": [
+        124.78,
+        273.76
+      ],
+      "err_px": [
+        2.65,
+        1.08
+      ],
+      "err_px_norm": 2.86,
+      "mm_per_px": 0.19506,
+      "err_mm": 0.558,
+      "confidence": 0.884,
+      "residual_px": [
+        0.22,
+        0.61,
+        0.64,
+        0.3
+      ],
+      "index": 0
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.37,
+        "rms_px": 1.439,
+        "centre_px": [
+          122.55,
+          271.16
+        ],
+        "quad_px": [
+          [
+            51.49,
+            176.07
+          ],
+          [
+            37.27,
+            352.01
+          ],
+          [
+            196.36,
+            356.64
+          ],
+          [
+            205.09,
+            199.94
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.57,
+        271.33
+      ],
+      "solve_rms_px": 1.42,
+      "prior_centre_minus_truth_px": [
+        -0.02,
+        -0.17
+      ],
+      "prior_centre_err_px": 0.17,
+      "locked": true,
+      "fix_centre_px": [
+        124.25,
+        273.58
+      ],
+      "err_px": [
+        1.68,
+        2.25
+      ],
+      "err_px_norm": 2.81,
+      "mm_per_px": 0.1961,
+      "err_mm": 0.552,
+      "confidence": 0.904,
+      "residual_px": [
+        0.24,
+        0.43,
+        0.26,
+        0.3
+      ],
+      "index": 1
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.4,
+        "rms_px": 1.453,
+        "centre_px": [
+          122.46,
+          271.3
+        ],
+        "quad_px": [
+          [
+            51.33,
+            176.15
+          ],
+          [
+            37.14,
+            352.26
+          ],
+          [
+            196.34,
+            356.81
+          ],
+          [
+            205.04,
+            199.99
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.62,
+        271.32
+      ],
+      "solve_rms_px": 1.399,
+      "prior_centre_minus_truth_px": [
+        -0.16,
+        -0.02
+      ],
+      "prior_centre_err_px": 0.16,
+      "locked": true,
+      "fix_centre_px": [
+        123.94,
+        273.53
+      ],
+      "err_px": [
+        1.32,
+        2.21
+      ],
+      "err_px_norm": 2.57,
+      "mm_per_px": 0.19601,
+      "err_mm": 0.505,
+      "confidence": 0.888,
+      "residual_px": [
+        0.07,
+        0.5,
+        0.69,
+        0.39
+      ],
+      "index": 2
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.391,
+        "rms_px": 1.437,
+        "centre_px": [
+          122.57,
+          271.22
+        ],
+        "quad_px": [
+          [
+            51.52,
+            176.13
+          ],
+          [
+            37.28,
+            352.06
+          ],
+          [
+            196.36,
+            356.68
+          ],
+          [
+            205.12,
+            199.99
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.62,
+        271.26
+      ],
+      "solve_rms_px": 1.41,
+      "prior_centre_minus_truth_px": [
+        -0.05,
+        -0.04
+      ],
+      "prior_centre_err_px": 0.06,
+      "locked": true,
+      "fix_centre_px": [
+        124.16,
+        273.41
+      ],
+      "err_px": [
+        1.54,
+        2.15
+      ],
+      "err_px_norm": 2.64,
+      "mm_per_px": 0.19595,
+      "err_mm": 0.518,
+      "confidence": 0.892,
+      "residual_px": [
+        0.37,
+        0.56,
+        0.31,
+        0.32
+      ],
+      "index": 3
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.41,
+        "rms_px": 1.425,
+        "centre_px": [
+          122.63,
+          271.17
+        ],
+        "quad_px": [
+          [
+            51.62,
+            176.11
+          ],
+          [
+            37.37,
+            351.98
+          ],
+          [
+            196.39,
+            356.61
+          ],
+          [
+            205.16,
+            199.97
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.59,
+        271.32
+      ],
+      "solve_rms_px": 1.456,
+      "prior_centre_minus_truth_px": [
+        0.04,
+        -0.15
+      ],
+      "prior_centre_err_px": 0.16,
+      "locked": true,
+      "fix_centre_px": [
+        123.47,
+        272.73
+      ],
+      "err_px": [
+        0.88,
+        1.41
+      ],
+      "err_px_norm": 1.66,
+      "mm_per_px": 0.19591,
+      "err_mm": 0.326,
+      "confidence": 0.901,
+      "residual_px": [
+        0.19,
+        0.34,
+        0.29,
+        0.51
+      ],
+      "index": 4
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.626,
+        "rms_px": 1.921,
+        "centre_px": [
+          122.3,
+          272.99
+        ],
+        "quad_px": [
+          [
+            50.24,
+            176.85
+          ],
+          [
+            36.63,
+            355.32
+          ],
+          [
+            197.16,
+            359.13
+          ],
+          [
+            205.16,
+            200.66
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.61,
+        271.26
+      ],
+      "solve_rms_px": 1.441,
+      "prior_centre_minus_truth_px": [
+        -0.31,
+        1.73
+      ],
+      "prior_centre_err_px": 1.76,
+      "locked": true,
+      "fix_centre_px": [
+        124.7,
+        273.24
+      ],
+      "err_px": [
+        2.09,
+        1.98
+      ],
+      "err_px_norm": 2.88,
+      "mm_per_px": 0.19494,
+      "err_mm": 0.562,
+      "confidence": 0.892,
+      "residual_px": [
+        0.22,
+        0.18,
+        0.59,
+        0.47
+      ],
+      "index": 5
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.609,
+        "rms_px": 1.441,
+        "centre_px": [
+          122.61,
+          271.26
+        ],
+        "quad_px": [
+          [
+            51.59,
+            176.19
+          ],
+          [
+            37.32,
+            352.13
+          ],
+          [
+            196.35,
+            356.7
+          ],
+          [
+            205.18,
+            200.01
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.57,
+        271.33
+      ],
+      "solve_rms_px": 1.454,
+      "prior_centre_minus_truth_px": [
+        0.04,
+        -0.07
+      ],
+      "prior_centre_err_px": 0.08,
+      "locked": true,
+      "fix_centre_px": [
+        123.45,
+        273.15
+      ],
+      "err_px": [
+        0.88,
+        1.82
+      ],
+      "err_px_norm": 2.03,
+      "mm_per_px": 0.19733,
+      "err_mm": 0.4,
+      "confidence": 0.894,
+      "residual_px": [
+        0.2,
+        0.62,
+        0.39,
+        0.3
+      ],
+      "index": 6
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.625,
+        "rms_px": 1.454,
+        "centre_px": [
+          122.57,
+          271.33
+        ],
+        "quad_px": [
+          [
+            51.48,
+            176.2
+          ],
+          [
+            37.26,
+            352.28
+          ],
+          [
+            196.4,
+            356.82
+          ],
+          [
+            205.15,
+            200.03
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.57,
+        271.26
+      ],
+      "solve_rms_px": 1.441,
+      "prior_centre_minus_truth_px": [
+        0.0,
+        0.07
+      ],
+      "prior_centre_err_px": 0.07,
+      "locked": true,
+      "fix_centre_px": [
+        124.08,
+        273.55
+      ],
+      "err_px": [
+        1.51,
+        2.29
+      ],
+      "err_px_norm": 2.74,
+      "mm_per_px": 0.19563,
+      "err_mm": 0.536,
+      "confidence": 0.911,
+      "residual_px": [
+        0.04,
+        0.35,
+        0.28,
+        0.38
+      ],
+      "index": 7
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.603,
+        "rms_px": 1.441,
+        "centre_px": [
+          122.57,
+          271.26
+        ],
+        "quad_px": [
+          [
+            51.53,
+            176.2
+          ],
+          [
+            37.28,
+            352.13
+          ],
+          [
+            196.33,
+            356.71
+          ],
+          [
+            205.13,
+            200.02
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.47,
+        271.23
+      ],
+      "solve_rms_px": 1.471,
+      "prior_centre_minus_truth_px": [
+        0.1,
+        0.03
+      ],
+      "prior_centre_err_px": 0.1,
+      "locked": true,
+      "fix_centre_px": [
+        124.07,
+        273.4
+      ],
+      "err_px": [
+        1.6,
+        2.17
+      ],
+      "err_px_norm": 2.7,
+      "mm_per_px": 0.19589,
+      "err_mm": 0.528,
+      "confidence": 0.906,
+      "residual_px": [
+        0.15,
+        0.31,
+        0.25,
+        0.47
+      ],
+      "index": 8
+    },
+    {
+      "ids": [
+        22,
+        27,
+        35
+      ],
+      "markers": 3,
+      "marker19_present": false,
+      "prior": {
+        "ok": true,
+        "measured": true,
+        "seed_source": "marker_solve",
+        "snapshot_source": "marker_solve",
+        "square": "e4",
+        "markers": 3,
+        "ids": [
+          22,
+          27,
+          35
+        ],
+        "age_s": 0.595,
+        "rms_px": 1.471,
+        "centre_px": [
+          122.47,
+          271.23
+        ],
+        "quad_px": [
+          [
+            51.36,
+            176.08
+          ],
+          [
+            37.15,
+            352.16
+          ],
+          [
+            196.32,
+            356.74
+          ],
+          [
+            205.06,
+            199.94
+          ]
+        ],
+        "reason": ""
+      },
+      "truth_px": [
+        122.64,
+        271.29
+      ],
+      "solve_rms_px": 1.434,
+      "prior_centre_minus_truth_px": [
+        -0.17,
+        -0.06
+      ],
+      "prior_centre_err_px": 0.18,
+      "locked": true,
+      "fix_centre_px": [
+        123.54,
+        271.94
+      ],
+      "err_px": [
+        0.9,
+        0.65
+      ],
+      "err_px_norm": 1.11,
+      "mm_per_px": 0.19537,
+      "err_mm": 0.217,
+      "confidence": 0.909,
+      "residual_px": [
+        0.05,
+        0.51,
+        0.3,
+        0.24
+      ],
+      "index": 9
+    }
+  ],
+  "home_start": "before: tip (16.9, -9.0, 98.9) mm | 19.1 mm from centre, z 98.9\n  already home; nothing to move",
+  "legs": [
+    {
+      "label": "e4 z80",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 80.0,
+        "tolerance_mm": 4.0,
+        "min_tip_z_mm": 35.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.17,
+        "shoulder_lift": -6.14,
+        "elbow_flex": 8.25,
+        "wrist_flex": 93.43,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "measured_joints": {
+        "shoulder_pan": -11.25,
+        "shoulder_lift": -5.93,
+        "elbow_flex": 8.57,
+        "wrist_flex": 93.58,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "tip_mm": [
+        13.3,
+        -12.2,
+        79.2
+      ],
+      "camera_height_mm": 175.5,
+      "gripper_deg": 73.52,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -3.91,
+          -4.696,
+          -18.457
+        ],
+        "achieved_mm": [
+          -3.636,
+          -4.068,
+          -17.548
+        ],
+        "residual_mm": [
+          0.274,
+          0.628,
+          0.91
+        ],
+        "error_mm": 1.14,
+        "tolerance_mm": 4.0,
+        "within_goal": true,
+        "frac_of_command": 0.945,
+        "before_mm": [
+          16.933,
+          -9.0,
+          98.912
+        ],
+        "after_mm": [
+          13.297,
+          -13.068,
+          81.364
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 4  worst |x| 26.3  |y| 23.1  min z 80.3   violations 0"
+    },
+    {
+      "label": "e4 z60",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 60.0,
+        "tolerance_mm": 4.0,
+        "min_tip_z_mm": 35.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.34,
+        "shoulder_lift": -5.72,
+        "elbow_flex": 16.06,
+        "wrist_flex": 85.36,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "measured_joints": {
+        "shoulder_pan": -11.25,
+        "shoulder_lift": -5.49,
+        "elbow_flex": 16.31,
+        "wrist_flex": 85.49,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "tip_mm": [
+        12.7,
+        -13.2,
+        59.9
+      ],
+      "camera_height_mm": 156.1,
+      "gripper_deg": 73.52,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -0.362,
+          -2.368,
+          -18.158
+        ],
+        "achieved_mm": [
+          -0.576,
+          -0.316,
+          -19.469
+        ],
+        "residual_mm": [
+          -0.214,
+          2.051,
+          -1.312
+        ],
+        "error_mm": 2.44,
+        "tolerance_mm": 4.0,
+        "within_goal": true,
+        "frac_of_command": 1.057,
+        "before_mm": [
+          13.263,
+          -12.224,
+          79.23
+        ],
+        "after_mm": [
+          12.687,
+          -12.54,
+          59.76
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 6  worst |x| 23.7  |y| 22.2  min z 60.9   violations 0"
+    },
+    {
+      "label": "e4 z40",
+      "body": {
+        "mode": "xyz",
+        "x_mm": 14.0,
+        "y_mm": -14.0,
+        "z_mm": 40.0,
+        "tolerance_mm": 4.0,
+        "min_tip_z_mm": 35.0
+      },
+      "target_joints": {
+        "shoulder_pan": -11.53,
+        "shoulder_lift": -4.58,
+        "elbow_flex": 23.44,
+        "wrist_flex": 76.83,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "measured_joints": {
+        "shoulder_pan": -11.43,
+        "shoulder_lift": -4.35,
+        "elbow_flex": 23.43,
+        "wrist_flex": 76.97,
+        "wrist_roll": 0.18,
+        "gripper": 73.52
+      },
+      "tip_mm": [
+        12.6,
+        -13.8,
+        40.5
+      ],
+      "camera_height_mm": 136.9,
+      "gripper_deg": 73.52,
+      "settle": {
+        "moved_deg": 0.35,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          0.196,
+          -1.359,
+          -18.93
+        ],
+        "achieved_mm": [
+          -0.048,
+          0.406,
+          -19.436
+        ],
+        "residual_mm": [
+          -0.245,
+          1.765,
+          -0.506
+        ],
+        "error_mm": 1.85,
+        "tolerance_mm": 4.0,
+        "within_goal": true,
+        "frac_of_command": 1.02,
+        "before_mm": [
+          12.672,
+          -13.167,
+          59.945
+        ],
+        "after_mm": [
+          12.623,
+          -12.761,
+          40.509
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 6  worst |x| 24.1  |y| 20.7  min z 40.9   violations 0"
+    }
+  ],
+  "locks": 10,
+  "frames": 10,
+  "median_mm": 0.523,
+  "max_mm": 0.562,
+  "median_px": 2.67,
+  "max_px": 2.88,
+  "prior_max_offset_px": 1.76,
+  "seed_sources": [
+    "marker_solve"
+  ],
+  "confident_wrong": [],
+  "home_end": "before: tip (12.6, -13.8, 40.5) mm | 18.7 mm from centre, z 40.5\n  after:  tip (17.1, -8.9, 98.9) mm | 19.3 mm from centre, z 98.9\n  legs: 2 | last error 1.2 deg"
+}

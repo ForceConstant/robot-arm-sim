@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONSOLE = "http://127.0.0.1:8080"
+CONSOLE = "http://127.0.0.1:%d" % int(json.loads((ROOT / "live/live_config.json").read_text()).get("port", 8081))
 TOKEN_FILE = ROOT / "live" / "bridge_token.txt"
 #: How close to board centre counts as "at home". Brian decided (2026-11-28)
 #: that exact centring is not required: the arm places its own pieces and the

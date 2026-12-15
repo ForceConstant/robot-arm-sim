@@ -69,6 +69,7 @@ class TargetOverlay:
         self._frame_ts = 0.0
         self._tool_pose = None
         self._tool_pose_solved = None
+        self._camera_pose_solved = None
         self.result: dict | None = None
         self.result_ts = 0.0
         self.state: dict | None = None
@@ -168,6 +169,7 @@ class TargetOverlay:
             frame = image_bgr if image_bgr is not None else self._frame
             ts = self._frame_ts
             tool = self._tool_pose
+            camera = self._camera_pose
             self._frame = None                     # the worker will skip it
         if frame is None:
             return None
@@ -180,6 +182,7 @@ class TargetOverlay:
                 self.result_ts = time.time()
                 if result.get("board"):
                     self._tool_pose_solved = tool
+                    self._camera_pose_solved = camera
                 self.runs += 1
                 self.costs.append((time.perf_counter() - started) * 1000.0)
             return result
@@ -197,6 +200,7 @@ class TargetOverlay:
                 frame = self._frame
                 ts = self._frame_ts
                 tool = self._tool_pose
+                camera = self._camera_pose
                 self._frame = None
             if frame is not None and self.enabled:
                 try:
@@ -210,6 +214,7 @@ class TargetOverlay:
                         # at; keep the last good pair when this frame has none
                         if result.get("board"):
                             self._tool_pose_solved = tool
+                            self._camera_pose_solved = camera
                         self.runs += 1
                         self.costs.append(result["timing_ms"]["total"])
                 except Exception as exc:          # keep the stream alive
@@ -250,6 +255,8 @@ class TargetOverlay:
                 # current pose: the arm moves in between.
                 "tool_at_solve": (None if self._tool_pose_solved is None
                                   else self._tool_pose_solved.copy()),
+                "camera_pose_at_solve": (None if self._camera_pose_solved is None
+                                         else self._camera_pose_solved.copy()),
                 "solve_key": (None if self.result_ts is None
                               else round(float(self.result_ts), 3)),
             }
