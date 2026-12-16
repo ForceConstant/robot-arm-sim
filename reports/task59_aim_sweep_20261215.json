@@ -1,0 +1,3045 @@
+{
+  "schema": "task59-aim-sweep/1",
+  "date": "2026-12-16T08:28:15-0500",
+  "console": "http://127.0.0.1:8081",
+  "entries": [
+    {
+      "tag": "d5_z85",
+      "square": "d5",
+      "target_z": 85.0,
+      "ts": "08:28:15",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26,
+        27
+      ],
+      "marker_px": {
+        "22": [
+          [
+            131.81,
+            251.32
+          ],
+          [
+            141.75,
+            335.14
+          ],
+          [
+            56.68,
+            350.26
+          ],
+          [
+            47.58,
+            259.54
+          ]
+        ],
+        "26": [
+          [
+            223.77,
+            129.65
+          ],
+          [
+            232.97,
+            207.44
+          ],
+          [
+            161.74,
+            212.6
+          ],
+          [
+            152.2,
+            130.68
+          ]
+        ],
+        "27": [
+          [
+            249.49,
+            352.83
+          ],
+          [
+            259.21,
+            431.38
+          ],
+          [
+            188.31,
+            450.56
+          ],
+          [
+            179.92,
+            367.31
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 1.371,
+        "ids": [
+          22,
+          26,
+          27
+        ],
+        "camera_in_board_mm": [
+          -17.22,
+          -56.59,
+          179.11
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          104.59,
+          265.93
+        ],
+        "aim_board_mm": [
+          -21.6,
+          17.2,
+          -0.0
+        ],
+        "aim_world_mm": [
+          8.1,
+          -47.5,
+          445.5
+        ],
+        "square": "d5",
+        "seed_source": "marker_solve",
+        "prior_measured": true,
+        "frame_source": "marker_solve",
+        "frame_age_s": 0.37,
+        "frame_meas_age_s": 0.37,
+        "frame_degraded_mm": null,
+        "offset_px": 207.42,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 194.8,
+        "frame_id": "marker-solve",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.52,
+        "elbow_flex": 15.78,
+        "wrist_flex": 96.75,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -12.7,
+          11.3,
+          194.1
+        ],
+        "camera_mm": [
+          -19.1,
+          -52.6,
+          179.5
+        ],
+        "camera_height_mm": 179.5,
+        "view_pitch_deg": 144.5,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -13.3,
+          13.9,
+          83.7
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -15.52,
+          "elbow_flex": 15.78,
+          "wrist_flex": 96.75,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 2,
+        "blobs_top": [
+          {
+            "area": 49,
+            "centroid": [
+              58.76,
+              295.29
+            ],
+            "bbox": [
+              53,
+              292,
+              12,
+              7
+            ],
+            "d_aim_px": 54.4,
+            "idx": 2
+          },
+          {
+            "area": 35,
+            "centroid": [
+              59.71,
+              283.8
+            ],
+            "bbox": [
+              54,
+              282,
+              11,
+              6
+            ],
+            "d_aim_px": 48.3,
+            "idx": 1
+          }
+        ],
+        "chosen_area": 35,
+        "chosen_bbox": [
+          54,
+          282,
+          11,
+          6
+        ],
+        "chosen_centroid_px": [
+          59.71,
+          283.8
+        ],
+        "core_centroid_px": [
+          59.889198606271776,
+          285.3498257839721
+        ],
+        "weighted_centroid_px": [
+          59.67781860375169,
+          284.05859601624445
+        ],
+        "unweighted_centroid_px": [
+          59.714285714285715,
+          283.8
+        ],
+        "peak_px": [
+          62.0,
+          287.0
+        ],
+        "core_area": 7,
+        "rd_max": 115.0,
+        "rd_mean": 73.9,
+        "rd_p90": 101.4
+      },
+      "homography": [
+        [
+          0.492688,
+          4.808654,
+          40.819538
+        ],
+        [
+          4.611559,
+          0.393239,
+          372.773479
+        ],
+        [
+          -0.000224,
+          0.003304,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -17.981,
+          6.109
+        ],
+        "weighted_centroid_px": [
+          -18.265,
+          6.094
+        ],
+        "unweighted_centroid_px": [
+          -18.32,
+          6.108
+        ],
+        "chosen_centroid_px": [
+          -18.32,
+          6.107
+        ],
+        "peak_px": [
+          -17.569,
+          6.534
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -17.97,
+          6.12
+        ],
+        "26": [
+          -17.36,
+          4.97
+        ],
+        "27": [
+          -20.7,
+          3.45
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.221,
+        "dy_mm": 0.2175,
+        "jac": [
+          [
+            0.0258,
+            0.2162
+          ],
+          [
+            0.2195,
+            -0.0237
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -44.7,
+        19.42
+      ],
+      "laser_minus_aim_px_norm": 48.74,
+      "pixel_error_board_mm": [
+        3.154,
+        -10.623
+      ],
+      "pixel_error_board_mm_norm": 11.082,
+      "board_error_mm": [
+        -3.619,
+        11.091
+      ],
+      "board_error_mm_norm": 11.667
+    },
+    {
+      "tag": "d5_z75",
+      "square": "d5",
+      "target_z": 75.0,
+      "ts": "08:28:17",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26,
+        27
+      ],
+      "marker_px": {
+        "22": [
+          [
+            132.54,
+            250.58
+          ],
+          [
+            142.84,
+            335.27
+          ],
+          [
+            57.83,
+            350.37
+          ],
+          [
+            48.39,
+            258.96
+          ]
+        ],
+        "26": [
+          [
+            224.21,
+            128.75
+          ],
+          [
+            233.82,
+            206.91
+          ],
+          [
+            162.97,
+            212.13
+          ],
+          [
+            153.22,
+            129.78
+          ]
+        ],
+        "27": [
+          [
+            251.34,
+            353.34
+          ],
+          [
+            261.37,
+            432.45
+          ],
+          [
+            190.58,
+            451.25
+          ],
+          [
+            181.79,
+            367.63
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 1.505,
+        "ids": [
+          22,
+          26,
+          27
+        ],
+        "camera_in_board_mm": [
+          -15.3,
+          -57.66,
+          177.06
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          106.34,
+          265.9
+        ],
+        "aim_board_mm": [
+          -20.9,
+          17.2,
+          -0.0
+        ],
+        "aim_world_mm": [
+          8.0,
+          -50.0,
+          437.3
+        ],
+        "square": "d5",
+        "seed_source": "marker_solve",
+        "prior_measured": true,
+        "frame_source": "marker_solve",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 205.67,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 193.7,
+        "frame_id": "marker-solve",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.52,
+        "elbow_flex": 19.91,
+        "wrist_flex": 93.23,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -12.9,
+          11.0,
+          184.4
+        ],
+        "camera_mm": [
+          -19.3,
+          -52.8,
+          169.1
+        ],
+        "camera_height_mm": 169.1,
+        "view_pitch_deg": 143.9,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -13.2,
+          14.7,
+          74.0
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -15.52,
+          "elbow_flex": 19.91,
+          "wrist_flex": 93.23,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 2,
+        "blobs_top": [
+          {
+            "area": 49,
+            "centroid": [
+              58.29,
+              294.2
+            ],
+            "bbox": [
+              53,
+              291,
+              12,
+              7
+            ],
+            "d_aim_px": 55.8,
+            "idx": 3
+          },
+          {
+            "area": 23,
+            "centroid": [
+              64.83,
+              283.74
+            ],
+            "bbox": [
+              62,
+              281,
+              7,
+              7
+            ],
+            "d_aim_px": 45.2,
+            "idx": 1
+          }
+        ],
+        "chosen_area": 23,
+        "chosen_bbox": [
+          62,
+          281,
+          7,
+          7
+        ],
+        "chosen_centroid_px": [
+          64.83,
+          283.74
+        ],
+        "core_centroid_px": [
+          65.48689655172414,
+          286.0096551724138
+        ],
+        "weighted_centroid_px": [
+          64.98002708192281,
+          284.12288422477997
+        ],
+        "unweighted_centroid_px": [
+          64.82608695652173,
+          283.7391304347826
+        ],
+        "peak_px": [
+          65.0,
+          286.0
+        ],
+        "core_area": 4,
+        "rd_max": 99.5,
+        "rd_mean": 64.2,
+        "rd_p90": 86.5
+      },
+      "homography": [
+        [
+          0.508673,
+          4.831279,
+          42.013367
+        ],
+        [
+          4.636013,
+          0.405444,
+          372.931651
+        ],
+        [
+          -0.00026,
+          0.003334,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -17.628,
+          7.097
+        ],
+        "weighted_centroid_px": [
+          -18.047,
+          7.032
+        ],
+        "unweighted_centroid_px": [
+          -18.134,
+          7.008
+        ],
+        "chosen_centroid_px": [
+          -18.133,
+          7.009
+        ],
+        "peak_px": [
+          -17.642,
+          6.991
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -17.61,
+          7.15
+        ],
+        "26": [
+          -17.21,
+          5.87
+        ],
+        "27": [
+          -20.3,
+          4.33
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.2216,
+        "dy_mm": 0.2168,
+        "jac": [
+          [
+            0.0256,
+            0.2154
+          ],
+          [
+            0.2201,
+            -0.0245
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -40.85,
+        20.11
+      ],
+      "laser_minus_aim_px_norm": 45.53,
+      "pixel_error_board_mm": [
+        3.394,
+        -9.79
+      ],
+      "pixel_error_board_mm_norm": 10.362,
+      "board_error_mm": [
+        -3.272,
+        10.103
+      ],
+      "board_error_mm_norm": 10.62
+    },
+    {
+      "tag": "d5_z65",
+      "square": "d5",
+      "target_z": 65.0,
+      "ts": "08:28:20",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26,
+        27,
+        29
+      ],
+      "marker_px": {
+        "22": [
+          [
+            137.8,
+            248.78
+          ],
+          [
+            148.18,
+            337.28
+          ],
+          [
+            59.35,
+            353.18
+          ],
+          [
+            49.92,
+            257.23
+          ]
+        ],
+        "26": [
+          [
+            232.96,
+            121.85
+          ],
+          [
+            242.51,
+            203.4
+          ],
+          [
+            169.07,
+            208.48
+          ],
+          [
+            159.01,
+            122.7
+          ]
+        ],
+        "27": [
+          [
+            259.82,
+            355.72
+          ],
+          [
+            269.77,
+            437.52
+          ],
+          [
+            196.54,
+            458.24
+          ],
+          [
+            187.84,
+            371.01
+          ]
+        ],
+        "29": [
+          [
+            313.12,
+            14.32
+          ],
+          [
+            322.04,
+            90.2
+          ],
+          [
+            258.59,
+            88.31
+          ],
+          [
+            250.34,
+            7.81
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 1.429,
+        "ids": [
+          22,
+          26,
+          27,
+          29
+        ],
+        "camera_in_board_mm": [
+          -19.58,
+          -55.43,
+          168.27
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          120.6,
+          265.62
+        ],
+        "aim_board_mm": [
+          -20.6,
+          19.5,
+          -0.0
+        ],
+        "aim_world_mm": [
+          7.9,
+          -51.7,
+          436.9
+        ],
+        "square": "d5",
+        "seed_source": "marker_solve",
+        "prior_measured": true,
+        "frame_source": "marker_solve",
+        "frame_age_s": 0.59,
+        "frame_meas_age_s": 0.59,
+        "frame_degraded_mm": null,
+        "offset_px": 191.4,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 184.9,
+        "frame_id": "marker-solve",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.25,
+        "elbow_flex": 23.69,
+        "wrist_flex": 89.8,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.0,
+          10.9,
+          175.0
+        ],
+        "camera_mm": [
+          -19.3,
+          -52.7,
+          159.0
+        ],
+        "camera_height_mm": 159.0,
+        "view_pitch_deg": 143.3,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -13.0,
+          15.8,
+          64.6
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -15.25,
+          "elbow_flex": 23.69,
+          "wrist_flex": 89.8,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 1,
+        "blobs_top": [
+          {
+            "area": 41,
+            "centroid": [
+              74.05,
+              282.02
+            ],
+            "bbox": [
+              67,
+              281,
+              15,
+              4
+            ],
+            "d_aim_px": 49.4,
+            "idx": 2
+          }
+        ],
+        "chosen_area": 41,
+        "chosen_bbox": [
+          67,
+          281,
+          15,
+          4
+        ],
+        "chosen_centroid_px": [
+          74.05,
+          282.02
+        ],
+        "core_centroid_px": [
+          76.25760223698008,
+          282.558895491087
+        ],
+        "weighted_centroid_px": [
+          74.53267924528302,
+          282.15109433962266
+        ],
+        "unweighted_centroid_px": [
+          74.04878048780488,
+          282.0243902439024
+        ],
+        "peak_px": [
+          77.0,
+          283.0
+        ],
+        "core_area": 13,
+        "rd_max": 122.0,
+        "rd_mean": 80.8,
+        "rd_p90": 110.0
+      },
+      "homography": [
+        [
+          0.525262,
+          5.037591,
+          42.994797
+        ],
+        [
+          4.895262,
+          0.410739,
+          377.073444
+        ],
+        [
+          -0.00013,
+          0.003464,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -18.126,
+          9.001
+        ],
+        "weighted_centroid_px": [
+          -18.253,
+          8.642
+        ],
+        "unweighted_centroid_px": [
+          -18.291,
+          8.542
+        ],
+        "chosen_centroid_px": [
+          -18.292,
+          8.542
+        ],
+        "peak_px": [
+          -18.017,
+          9.149
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -18.04,
+          9.05
+        ],
+        "26": [
+          -17.33,
+          7.57
+        ],
+        "27": [
+          -20.69,
+          6.79
+        ],
+        "29": [
+          -20.53,
+          11.34
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.2153,
+        "dy_mm": 0.2082,
+        "jac": [
+          [
+            0.0246,
+            0.2069
+          ],
+          [
+            0.2139,
+            -0.0232
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -44.34,
+        16.94
+      ],
+      "laser_minus_aim_px_norm": 47.47,
+      "pixel_error_board_mm": [
+        2.496,
+        -10.212
+      ],
+      "pixel_error_board_mm_norm": 10.513,
+      "board_error_mm": [
+        -2.474,
+        10.499
+      ],
+      "board_error_mm_norm": 10.787
+    },
+    {
+      "tag": "d5_z55",
+      "square": "d5",
+      "target_z": 55.0,
+      "ts": "08:28:22",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26,
+        27
+      ],
+      "marker_px": {
+        "22": [
+          [
+            144.49,
+            246.68
+          ],
+          [
+            155.25,
+            339.76
+          ],
+          [
+            62.64,
+            356.73
+          ],
+          [
+            52.75,
+            255.47
+          ]
+        ],
+        "26": [
+          [
+            243.27,
+            114.44
+          ],
+          [
+            253.02,
+            199.53
+          ],
+          [
+            177.15,
+            204.37
+          ],
+          [
+            166.81,
+            114.26
+          ]
+        ],
+        "27": [
+          [
+            270.76,
+            358.55
+          ],
+          [
+            281.12,
+            444.86
+          ],
+          [
+            205.58,
+            466.79
+          ],
+          [
+            196.8,
+            374.99
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 1.554,
+        "ids": [
+          22,
+          26,
+          27
+        ],
+        "camera_in_board_mm": [
+          -17.79,
+          -54.78,
+          158.47
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          136.13,
+          265.31
+        ],
+        "aim_board_mm": [
+          -20.2,
+          21.5,
+          -0.0
+        ],
+        "aim_world_mm": [
+          7.8,
+          -53.5,
+          435.8
+        ],
+        "square": "d5",
+        "seed_source": "marker_solve",
+        "prior_measured": true,
+        "frame_source": "marker_solve",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 175.87,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 176.1,
+        "frame_id": "marker-solve",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -14.64,
+        "elbow_flex": 27.47,
+        "wrist_flex": 86.11,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.1,
+          10.9,
+          164.8
+        ],
+        "camera_mm": [
+          -19.4,
+          -52.5,
+          148.1
+        ],
+        "camera_height_mm": 148.1,
+        "view_pitch_deg": 142.6,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -12.8,
+          17.1,
+          54.6
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -14.64,
+          "elbow_flex": 27.47,
+          "wrist_flex": 86.11,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 2,
+        "blobs_top": [
+          {
+            "area": 9,
+            "centroid": [
+              621.11,
+              241.33
+            ],
+            "bbox": [
+              620,
+              240,
+              3,
+              4
+            ],
+            "d_aim_px": 485.6,
+            "idx": 1
+          },
+          {
+            "area": 8,
+            "centroid": [
+              81.5,
+              280.75
+            ],
+            "bbox": [
+              80,
+              279,
+              4,
+              5
+            ],
+            "d_aim_px": 56.8,
+            "idx": 2
+          }
+        ],
+        "chosen_area": 8,
+        "chosen_bbox": [
+          80,
+          279,
+          4,
+          5
+        ],
+        "chosen_centroid_px": [
+          81.5,
+          280.75
+        ],
+        "core_centroid_px": [
+          81.5,
+          280.75
+        ],
+        "weighted_centroid_px": [
+          81.51351351351352,
+          280.7421171171171
+        ],
+        "unweighted_centroid_px": [
+          81.5,
+          280.75
+        ],
+        "peak_px": [
+          82.0,
+          281.0
+        ],
+        "core_area": 0,
+        "rd_max": 57.5,
+        "rd_mean": 55.5,
+        "rd_p90": 56.8
+      },
+      "homography": [
+        [
+          0.531019,
+          5.331506,
+          45.047332
+        ],
+        [
+          5.154357,
+          0.470849,
+          381.947603
+        ],
+        [
+          -0.000254,
+          0.003774,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -18.321,
+          9.268
+        ],
+        "weighted_centroid_px": [
+          -18.322,
+          9.271
+        ],
+        "unweighted_centroid_px": [
+          -18.321,
+          9.268
+        ],
+        "chosen_centroid_px": [
+          -18.321,
+          9.268
+        ],
+        "peak_px": [
+          -18.26,
+          9.365
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -18.31,
+          9.32
+        ],
+        "26": [
+          -17.6,
+          8.02
+        ],
+        "27": [
+          -21.37,
+          6.32
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.2059,
+        "dy_mm": 0.1977,
+        "jac": [
+          [
+            0.023,
+            0.1965
+          ],
+          [
+            0.2046,
+            -0.0216
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -54.63,
+        15.44
+      ],
+      "laser_minus_aim_px_norm": 56.77,
+      "pixel_error_board_mm": [
+        1.854,
+        -12.006
+      ],
+      "pixel_error_board_mm_norm": 12.149,
+      "board_error_mm": [
+        -1.879,
+        12.232
+      ],
+      "board_error_mm_norm": 12.375
+    },
+    {
+      "tag": "d5_z45",
+      "square": "d5",
+      "target_z": 45.0,
+      "ts": "08:28:25",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26
+      ],
+      "marker_px": {
+        "22": [
+          [
+            152.8,
+            244.15
+          ],
+          [
+            164.49,
+            342.69
+          ],
+          [
+            67.45,
+            361.19
+          ],
+          [
+            56.8,
+            253.45
+          ]
+        ],
+        "26": [
+          [
+            255.13,
+            104.89
+          ],
+          [
+            266.18,
+            196.5
+          ],
+          [
+            187.25,
+            199.52
+          ],
+          [
+            176.44,
+            104.28
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 1.232,
+        "ids": [
+          22,
+          26
+        ],
+        "camera_in_board_mm": [
+          -24.33,
+          -53.27,
+          150.53
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          174.02,
+          264.56
+        ],
+        "aim_board_mm": [
+          -10.2,
+          19.4,
+          0.0
+        ],
+        "aim_world_mm": [
+          7.8,
+          -53.5,
+          444.6
+        ],
+        "square": "d5",
+        "seed_source": "board_file:board.json",
+        "prior_measured": false,
+        "frame_source": "board_file:board.json",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 137.98,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 157.3,
+        "frame_id": "board-file",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -13.76,
+        "elbow_flex": 30.99,
+        "wrist_flex": 82.33,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.2,
+          11.1,
+          154.8
+        ],
+        "camera_mm": [
+          -19.4,
+          -52.1,
+          137.3
+        ],
+        "camera_height_mm": 137.3,
+        "view_pitch_deg": 142.0,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -12.6,
+          18.5,
+          44.6
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -13.76,
+          "elbow_flex": 30.99,
+          "wrist_flex": 82.33,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 1,
+        "blobs_top": [
+          {
+            "area": 7,
+            "centroid": [
+              107.71,
+              306.29
+            ],
+            "bbox": [
+              106,
+              306,
+              5,
+              2
+            ],
+            "d_aim_px": 78.3,
+            "idx": 2
+          }
+        ],
+        "chosen_area": 7,
+        "chosen_bbox": [
+          106,
+          306,
+          5,
+          2
+        ],
+        "chosen_centroid_px": [
+          107.71,
+          306.29
+        ],
+        "core_centroid_px": [
+          107.71,
+          306.29
+        ],
+        "weighted_centroid_px": [
+          107.66156462585035,
+          306.2874149659864
+        ],
+        "unweighted_centroid_px": [
+          107.71428571428571,
+          306.2857142857143
+        ],
+        "peak_px": [
+          106.0,
+          306.0
+        ],
+        "core_area": 0,
+        "rd_max": 44.5,
+        "rd_mean": 42.0,
+        "rd_p90": 43.9
+      },
+      "homography": [
+        [
+          0.545678,
+          5.611192,
+          48.297792
+        ],
+        [
+          5.479498,
+          0.496444,
+          387.117925
+        ],
+        [
+          -3.9e-05,
+          0.004115,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -12.928,
+          12.872
+        ],
+        "weighted_centroid_px": [
+          -12.93,
+          12.862
+        ],
+        "unweighted_centroid_px": [
+          -12.929,
+          12.873
+        ],
+        "chosen_centroid_px": [
+          -12.928,
+          12.872
+        ],
+        "peak_px": [
+          -13.03,
+          12.535
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -12.84,
+          12.9
+        ],
+        "26": [
+          -11.6,
+          10.9
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.203,
+        "dy_mm": 0.1901,
+        "jac": [
+          [
+            0.028,
+            0.189
+          ],
+          [
+            0.201,
+            -0.0201
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -66.31,
+        41.73
+      ],
+      "laser_minus_aim_px_norm": 78.35,
+      "pixel_error_board_mm": [
+        6.39,
+        -14.992
+      ],
+      "pixel_error_board_mm_norm": 16.297,
+      "board_error_mm": [
+        2.728,
+        6.528
+      ],
+      "board_error_mm_norm": 7.075
+    },
+    {
+      "tag": "d5_z35",
+      "square": "d5",
+      "target_z": 35.0,
+      "ts": "08:28:28",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26
+      ],
+      "marker_px": {
+        "22": [
+          [
+            177.81,
+            237.68
+          ],
+          [
+            191.6,
+            350.36
+          ],
+          [
+            84.55,
+            371.79
+          ],
+          [
+            72.26,
+            247.89
+          ]
+        ],
+        "26": [
+          [
+            286.35,
+            82.76
+          ],
+          [
+            302.76,
+            185.88
+          ],
+          [
+            215.96,
+            187.42
+          ],
+          [
+            203.88,
+            79.54
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 2.131,
+        "ids": [
+          22,
+          26
+        ],
+        "camera_in_board_mm": [
+          -22.15,
+          -50.74,
+          127.45
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          197.44,
+          264.1
+        ],
+        "aim_board_mm": [
+          -9.9,
+          20.5,
+          0.0
+        ],
+        "aim_world_mm": [
+          7.7,
+          -54.6,
+          444.8
+        ],
+        "square": "d5",
+        "seed_source": "board_file:board.json",
+        "prior_measured": false,
+        "frame_source": "board_file:board.json",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 114.55,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 147.3,
+        "frame_id": "board-file",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -12.53,
+        "elbow_flex": 34.24,
+        "wrist_flex": 78.46,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.2,
+          11.4,
+          144.7
+        ],
+        "camera_mm": [
+          -19.4,
+          -51.7,
+          126.6
+        ],
+        "camera_height_mm": 126.6,
+        "view_pitch_deg": 141.4,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -12.4,
+          19.9,
+          34.6
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -12.53,
+          "elbow_flex": 34.24,
+          "wrist_flex": 78.46,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 1,
+        "blobs_top": [
+          {
+            "area": 108,
+            "centroid": [
+              177.19,
+              282.76
+            ],
+            "bbox": [
+              173,
+              273,
+              9,
+              21
+            ],
+            "d_aim_px": 27.5,
+            "idx": 1
+          }
+        ],
+        "chosen_area": 108,
+        "chosen_bbox": [
+          173,
+          273,
+          9,
+          21
+        ],
+        "chosen_centroid_px": [
+          177.19,
+          282.76
+        ],
+        "core_centroid_px": [
+          175.58054601337915,
+          280.2160549629362
+        ],
+        "weighted_centroid_px": [
+          176.7361787825635,
+          282.15117261092706
+        ],
+        "unweighted_centroid_px": [
+          177.1851851851852,
+          282.75925925925924
+        ],
+        "peak_px": [
+          175.0,
+          278.0
+        ],
+        "core_area": 25,
+        "rd_max": 120.5,
+        "rd_mean": 71.3,
+        "rd_p90": 115.0
+      },
+      "homography": [
+        [
+          0.611623,
+          6.369311,
+          63.033292
+        ],
+        [
+          6.29193,
+          0.561494,
+          401.950132
+        ],
+        [
+          -0.000269,
+          0.004585,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -16.598,
+          22.192
+        ],
+        "weighted_centroid_px": [
+          -16.24,
+          22.38
+        ],
+        "unweighted_centroid_px": [
+          -16.126,
+          22.455
+        ],
+        "chosen_centroid_px": [
+          -16.125,
+          22.456
+        ],
+        "peak_px": [
+          -16.991,
+          22.123
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -16.51,
+          22.5
+        ],
+        "26": [
+          -17.1,
+          21.65
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.1976,
+        "dy_mm": 0.1726,
+        "jac": [
+          [
+            0.0223,
+            0.1714
+          ],
+          [
+            0.1963,
+            -0.0203
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -21.86,
+        16.12
+      ],
+      "laser_minus_aim_px_norm": 27.16,
+      "pixel_error_board_mm": [
+        2.321,
+        -4.708
+      ],
+      "pixel_error_board_mm_norm": 5.249,
+      "board_error_mm": [
+        6.698,
+        -1.692
+      ],
+      "board_error_mm_norm": 6.908
+    },
+    {
+      "tag": "d5_z28",
+      "square": "d5",
+      "target_z": 28.0,
+      "ts": "08:28:30",
+      "expected_marker": 22,
+      "marker_ids": [
+        22,
+        26
+      ],
+      "marker_px": {
+        "22": [
+          [
+            183.45,
+            236.72
+          ],
+          [
+            197.34,
+            349.46
+          ],
+          [
+            91.46,
+            370.98
+          ],
+          [
+            79.36,
+            246.78
+          ]
+        ],
+        "26": [
+          [
+            291.79,
+            82.82
+          ],
+          [
+            304.0,
+            184.0
+          ],
+          [
+            223.53,
+            186.6
+          ],
+          [
+            210.89,
+            79.61
+          ]
+        ]
+      },
+      "solve": {
+        "rms_px": 2.165,
+        "ids": [
+          22,
+          26
+        ],
+        "camera_in_board_mm": [
+          -24.89,
+          -54.89,
+          125.1
+        ]
+      },
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          215.8,
+          263.73
+        ],
+        "aim_board_mm": [
+          -9.7,
+          21.6,
+          0.0
+        ],
+        "aim_world_mm": [
+          7.6,
+          -55.7,
+          444.9
+        ],
+        "square": "d5",
+        "seed_source": "board_file:board.json",
+        "prior_measured": false,
+        "frame_source": "board_file:board.json",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 96.19,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 140.2,
+        "frame_id": "board-file",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -11.38,
+        "elbow_flex": 36.35,
+        "wrist_flex": 75.74,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.2,
+          11.7,
+          137.5
+        ],
+        "camera_mm": [
+          -19.4,
+          -51.2,
+          118.8
+        ],
+        "camera_height_mm": 118.8,
+        "view_pitch_deg": 140.9,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -12.1,
+          21.2,
+          27.5
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -11.38,
+          "elbow_flex": 36.35,
+          "wrist_flex": 75.74,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 1,
+        "blobs_top": [
+          {
+            "area": 116,
+            "centroid": [
+              183.27,
+              282.87
+            ],
+            "bbox": [
+              180,
+              273,
+              8,
+              21
+            ],
+            "d_aim_px": 37.7,
+            "idx": 1
+          }
+        ],
+        "chosen_area": 116,
+        "chosen_bbox": [
+          180,
+          273,
+          8,
+          21
+        ],
+        "chosen_centroid_px": [
+          183.27,
+          282.87
+        ],
+        "core_centroid_px": [
+          183.4472189959995,
+          281.53464963221063
+        ],
+        "weighted_centroid_px": [
+          183.3485226722307,
+          282.38727225306457
+        ],
+        "unweighted_centroid_px": [
+          183.26724137931035,
+          282.87068965517244
+        ],
+        "peak_px": [
+          182.0,
+          278.0
+        ],
+        "core_area": 54,
+        "rd_max": 157.0,
+        "rd_mean": 115.7,
+        "rd_p90": 151.5
+      },
+      "homography": [
+        [
+          0.561502,
+          6.433936,
+          69.497328
+        ],
+        [
+          6.349295,
+          0.65752,
+          402.224341
+        ],
+        [
+          -0.000179,
+          0.005128,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -16.096,
+          22.485
+        ],
+        "weighted_centroid_px": [
+          -15.952,
+          22.45
+        ],
+        "unweighted_centroid_px": [
+          -15.871,
+          22.424
+        ],
+        "chosen_centroid_px": [
+          -15.871,
+          22.425
+        ],
+        "peak_px": [
+          -16.741,
+          22.261
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -16.05,
+          22.87
+        ],
+        "26": [
+          -15.25,
+          20.42
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.2026,
+        "dy_mm": 0.1734,
+        "jac": [
+          [
+            0.0247,
+            0.1724
+          ],
+          [
+            0.2011,
+            -0.0187
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -32.35,
+        17.8
+      ],
+      "laser_minus_aim_px_norm": 36.93,
+      "pixel_error_board_mm": [
+        2.346,
+        -7.055
+      ],
+      "pixel_error_board_mm_norm": 7.435,
+      "board_error_mm": [
+        6.396,
+        -0.885
+      ],
+      "board_error_mm_norm": 6.457
+    },
+    {
+      "tag": "d5_z22p4",
+      "square": "d5",
+      "target_z": 22.4,
+      "ts": "08:28:33",
+      "expected_marker": 22,
+      "marker_ids": [
+        22
+      ],
+      "marker_px": {
+        "22": [
+          [
+            174.72,
+            234.79
+          ],
+          [
+            189.33,
+            358.52
+          ],
+          [
+            71.78,
+            383.63
+          ],
+          [
+            59.84,
+            245.56
+          ]
+        ]
+      },
+      "solve": null,
+      "aim_point": {
+        "ok": true,
+        "reason": "",
+        "aim_pixel": [
+          231.04,
+          263.43
+        ],
+        "aim_board_mm": [
+          -9.6,
+          22.3,
+          0.0
+        ],
+        "aim_world_mm": [
+          7.6,
+          -56.5,
+          444.9
+        ],
+        "square": "d5",
+        "seed_source": "board_file:board.json",
+        "prior_measured": false,
+        "frame_source": "board_file:board.json",
+        "frame_age_s": 0.0,
+        "frame_meas_age_s": 0.0,
+        "frame_degraded_mm": null,
+        "offset_px": 80.94,
+        "tip_pixel": [
+          311.97,
+          261.83
+        ],
+        "ray_length_mm": 134.7,
+        "frame_id": "board-file",
+        "frame_usable": true,
+        "frame_stale": false
+      },
+      "joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -10.33,
+        "elbow_flex": 37.85,
+        "wrist_flex": 73.63,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "pose": {
+        "tool_mm": [
+          -13.2,
+          11.9,
+          131.9
+        ],
+        "camera_mm": [
+          -19.4,
+          -50.8,
+          112.7
+        ],
+        "camera_height_mm": 112.7,
+        "view_pitch_deg": 140.5,
+        "jaw_azimuth_deg": -15.5,
+        "tip_mm": [
+          -12.0,
+          22.3,
+          22.0
+        ],
+        "joints_deg": {
+          "shoulder_pan": -0.62,
+          "shoulder_lift": -10.33,
+          "elbow_flex": 37.85,
+          "wrist_flex": 73.63,
+          "wrist_roll": 0.18,
+          "gripper": 39.1
+        },
+        "board": {
+          "x_mm": -7.9,
+          "y_mm": -34.0,
+          "z_mm": 445.1,
+          "yaw_deg": -170.69
+        }
+      },
+      "bridge": {
+        "mode": "REMOTE",
+        "armed": true,
+        "fault": null
+      },
+      "laser": {
+        "ok": true,
+        "blob_count": 1,
+        "blobs_top": [
+          {
+            "area": 165,
+            "centroid": [
+              213.48,
+              282.71
+            ],
+            "bbox": [
+              209,
+              268,
+              9,
+              28
+            ],
+            "d_aim_px": 26.1,
+            "idx": 1
+          }
+        ],
+        "chosen_area": 165,
+        "chosen_bbox": [
+          209,
+          268,
+          9,
+          28
+        ],
+        "chosen_centroid_px": [
+          213.48,
+          282.71
+        ],
+        "core_centroid_px": [
+          212.78307666832256,
+          283.3570127504554
+        ],
+        "weighted_centroid_px": [
+          213.05660990774982,
+          281.9196163693258
+        ],
+        "unweighted_centroid_px": [
+          213.47878787878787,
+          282.7090909090909
+        ],
+        "peak_px": [
+          212.0,
+          286.0
+        ],
+        "core_area": 25,
+        "rd_max": 136.5,
+        "rd_mean": 74.6,
+        "rd_p90": 112.5
+      },
+      "homography": [
+        [
+          0.49941,
+          7.158411,
+          47.369067
+        ],
+        [
+          6.640962,
+          0.786494,
+          418.929156
+        ],
+        [
+          -0.001939,
+          0.005805,
+          1.0
+        ]
+      ],
+      "laser_board_mm": {
+        "core_centroid_px": [
+          -15.241,
+          30.273
+        ],
+        "weighted_centroid_px": [
+          -15.471,
+          30.364
+        ],
+        "unweighted_centroid_px": [
+          -15.331,
+          30.428
+        ],
+        "chosen_centroid_px": [
+          -15.331,
+          30.428
+        ],
+        "peak_px": [
+          -14.826,
+          30.05
+        ]
+      },
+      "laser_board_per_marker": {
+        "22": [
+          -15.24,
+          30.27
+        ]
+      },
+      "mm_per_px": {
+        "dx_mm": 0.2014,
+        "dy_mm": 0.1665,
+        "jac": [
+          [
+            0.0239,
+            0.1645
+          ],
+          [
+            0.2,
+            -0.0253
+          ]
+        ]
+      },
+      "laser_minus_aim_px": [
+        -18.26,
+        19.93
+      ],
+      "laser_minus_aim_px_norm": 27.03,
+      "pixel_error_board_mm": [
+        2.916,
+        -4.257
+      ],
+      "pixel_error_board_mm_norm": 5.16,
+      "board_error_mm": [
+        5.641,
+        -7.973
+      ],
+      "board_error_mm_norm": 9.767
+    }
+  ],
+  "legs": [
+    {
+      "label": "d5 z85",
+      "body": {
+        "mode": "xyz",
+        "x_mm": -14.0,
+        "y_mm": 14.0,
+        "z_mm": 85.0,
+        "tolerance_mm": 4.0,
+        "min_tip_z_mm": 35.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.44,
+        "shoulder_lift": -16.49,
+        "elbow_flex": 15.67,
+        "wrist_flex": 96.73,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.52,
+        "elbow_flex": 15.78,
+        "wrist_flex": 96.75,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -13.3,
+        13.9,
+        83.7
+      ],
+      "camera_height_mm": 179.5,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": null,
+      "achieved": {
+        "commanded_mm": [
+          -29.249,
+          22.163,
+          -14.409
+        ],
+        "achieved_mm": [
+          -28.623,
+          23.023,
+          -16.625
+        ],
+        "residual_mm": [
+          0.626,
+          0.859,
+          -2.217
+        ],
+        "error_mm": 2.46,
+        "tolerance_mm": 4.0,
+        "within_goal": true,
+        "frac_of_command": 1.021,
+        "before_mm": [
+          15.365,
+          -9.149,
+          100.304
+        ],
+        "after_mm": [
+          -13.258,
+          13.874,
+          83.679
+        ],
+        "min_dz_frac": null,
+        "max_dz_frac": null
+      },
+      "clearance": "steps 7  worst |x| 26.4  |y| 20.5  min z 88.3   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z75",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -8.7,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.65,
+        "shoulder_lift": -15.71,
+        "elbow_flex": 19.65,
+        "wrist_flex": 93.14,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.52,
+        "elbow_flex": 19.91,
+        "wrist_flex": 93.23,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -13.2,
+        14.7,
+        74.0
+      ],
+      "camera_height_mm": 169.1,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 74.979,
+        "start_z_mm": 83.679,
+        "solved_z_mm": 75.008,
+        "achieved_z_mm": 75.255,
+        "solve_error_mm": 0.029,
+        "exec_error_mm": 0.248,
+        "total_error_mm": 0.276,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 75.48,
+            "error_mm": -0.501
+          },
+          {
+            "attempt": 1,
+            "solved_tip_z_mm": 75.008,
+            "error_mm": -0.029
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -8.7
+        ],
+        "achieved_mm": [
+          -0.163,
+          -0.335,
+          -8.424
+        ],
+        "residual_mm": [
+          -0.163,
+          -0.335,
+          0.276
+        ],
+        "error_mm": 0.46,
+        "tolerance_mm": 1.5,
+        "within_goal": true,
+        "frac_of_command": 0.968,
+        "before_mm": [
+          -13.258,
+          13.874,
+          83.679
+        ],
+        "after_mm": [
+          -13.421,
+          13.539,
+          75.255
+        ]
+      },
+      "clearance": "steps 3  worst |x| 3.7  |y| 2.2  min z 77.5   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z65",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -9.0,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.65,
+        "shoulder_lift": -15.45,
+        "elbow_flex": 23.47,
+        "wrist_flex": 89.67,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -15.25,
+        "elbow_flex": 23.69,
+        "wrist_flex": 89.8,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -13.0,
+        15.8,
+        64.6
+      ],
+      "camera_height_mm": 159.0,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 65.047,
+        "start_z_mm": 74.047,
+        "solved_z_mm": 65.53,
+        "achieved_z_mm": 65.24,
+        "solve_error_mm": 0.483,
+        "exec_error_mm": -0.29,
+        "total_error_mm": 0.193,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 65.53,
+            "error_mm": -0.483
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -9.0
+        ],
+        "achieved_mm": [
+          0.036,
+          0.549,
+          -8.807
+        ],
+        "residual_mm": [
+          0.036,
+          0.549,
+          0.193
+        ],
+        "error_mm": 0.58,
+        "tolerance_mm": 1.5,
+        "within_goal": true,
+        "frac_of_command": 0.979,
+        "before_mm": [
+          -13.157,
+          14.744,
+          74.047
+        ],
+        "after_mm": [
+          -13.121,
+          15.292,
+          65.24
+        ]
+      },
+      "clearance": "steps 3  worst |x| 3.4  |y| 4.1  min z 68.2   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z55",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -9.6,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.66,
+        "shoulder_lift": -14.87,
+        "elbow_flex": 27.22,
+        "wrist_flex": 85.95,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -14.64,
+        "elbow_flex": 27.47,
+        "wrist_flex": 86.11,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -12.8,
+        17.1,
+        54.6
+      ],
+      "camera_height_mm": 148.1,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 55.049,
+        "start_z_mm": 64.649,
+        "solved_z_mm": 55.536,
+        "achieved_z_mm": 54.568,
+        "solve_error_mm": 0.487,
+        "exec_error_mm": -0.968,
+        "total_error_mm": -0.481,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 55.536,
+            "error_mm": -0.487
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -9.6
+        ],
+        "achieved_mm": [
+          0.204,
+          1.337,
+          -10.081
+        ],
+        "residual_mm": [
+          0.204,
+          1.337,
+          -0.481
+        ],
+        "error_mm": 1.44,
+        "tolerance_mm": 1.5,
+        "within_goal": true,
+        "frac_of_command": 1.05,
+        "before_mm": [
+          -13.012,
+          15.793,
+          64.649
+        ],
+        "after_mm": [
+          -12.808,
+          17.13,
+          54.568
+        ]
+      },
+      "clearance": "steps 3  worst |x| 3.1  |y| 6.1  min z 58.3   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z45",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -9.6,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.66,
+        "shoulder_lift": -13.93,
+        "elbow_flex": 30.73,
+        "wrist_flex": 82.19,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -13.76,
+        "elbow_flex": 30.99,
+        "wrist_flex": 82.33,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -12.6,
+        18.5,
+        44.6
+      ],
+      "camera_height_mm": 137.3,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 44.968,
+        "start_z_mm": 54.568,
+        "solved_z_mm": 45.437,
+        "achieved_z_mm": 44.654,
+        "solve_error_mm": 0.469,
+        "exec_error_mm": -0.782,
+        "total_error_mm": -0.314,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 45.437,
+            "error_mm": -0.469
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -9.6
+        ],
+        "achieved_mm": [
+          0.441,
+          2.363,
+          -9.914
+        ],
+        "residual_mm": [
+          0.441,
+          2.363,
+          -0.314
+        ],
+        "error_mm": 2.42,
+        "tolerance_mm": 1.5,
+        "within_goal": false,
+        "frac_of_command": 1.033,
+        "before_mm": [
+          -12.808,
+          17.13,
+          54.568
+        ],
+        "after_mm": [
+          -12.368,
+          19.493,
+          44.654
+        ]
+      },
+      "clearance": "steps 3  worst |x| 2.8  |y| 8.4  min z 48.4   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z35",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -9.6,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.66,
+        "shoulder_lift": -12.71,
+        "elbow_flex": 33.98,
+        "wrist_flex": 78.34,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -12.53,
+        "elbow_flex": 34.24,
+        "wrist_flex": 78.46,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -12.4,
+        19.9,
+        34.6
+      ],
+      "camera_height_mm": 126.6,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 34.982,
+        "start_z_mm": 44.582,
+        "solved_z_mm": 35.442,
+        "achieved_z_mm": 34.731,
+        "solve_error_mm": 0.46,
+        "exec_error_mm": -0.711,
+        "total_error_mm": -0.25,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 35.442,
+            "error_mm": -0.46
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -9.6
+        ],
+        "achieved_mm": [
+          0.343,
+          2.842,
+          -9.85
+        ],
+        "residual_mm": [
+          0.343,
+          2.842,
+          -0.25
+        ],
+        "error_mm": 2.87,
+        "tolerance_mm": 1.5,
+        "within_goal": false,
+        "frac_of_command": 1.026,
+        "before_mm": [
+          -12.602,
+          18.474,
+          44.582
+        ],
+        "after_mm": [
+          -12.259,
+          21.316,
+          34.731
+        ]
+      },
+      "clearance": "steps 3  worst |x| 2.5  |y| 10.8  min z 38.6   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z28",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -6.6,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 22.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.65,
+        "shoulder_lift": -11.6,
+        "elbow_flex": 36.13,
+        "wrist_flex": 75.67,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -11.38,
+        "elbow_flex": 36.35,
+        "wrist_flex": 75.74,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -12.1,
+        21.2,
+        27.5
+      ],
+      "camera_height_mm": 118.8,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 27.986,
+        "start_z_mm": 34.586,
+        "solved_z_mm": 28.3,
+        "achieved_z_mm": 28.232,
+        "solve_error_mm": 0.314,
+        "exec_error_mm": -0.068,
+        "total_error_mm": 0.245,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 28.3,
+            "error_mm": -0.314
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -6.6
+        ],
+        "achieved_mm": [
+          0.121,
+          0.811,
+          -6.355
+        ],
+        "residual_mm": [
+          0.121,
+          0.811,
+          0.245
+        ],
+        "error_mm": 0.86,
+        "tolerance_mm": 1.5,
+        "within_goal": true,
+        "frac_of_command": 0.963,
+        "before_mm": [
+          -12.376,
+          19.906,
+          34.586
+        ],
+        "after_mm": [
+          -12.254,
+          20.717,
+          28.232
+        ]
+      },
+      "clearance": "steps 3  worst |x| 2.1  |y| 13.0  min z 31.7   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel z22.4",
+      "body": {
+        "mode": "rel",
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "dz_mm": -5.1,
+        "tolerance_mm": 1.5,
+        "max_dz_frac": 1.8,
+        "min_tip_z_mm": 20.0
+      },
+      "target_joints": {
+        "shoulder_pan": -0.64,
+        "shoulder_lift": -10.54,
+        "elbow_flex": 37.71,
+        "wrist_flex": 73.55,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "measured_joints": {
+        "shoulder_pan": -0.62,
+        "shoulder_lift": -10.33,
+        "elbow_flex": 37.85,
+        "wrist_flex": 73.63,
+        "wrist_roll": 0.18,
+        "gripper": 39.1
+      },
+      "tip_mm": [
+        -12.0,
+        22.3,
+        22.0
+      ],
+      "camera_height_mm": 112.7,
+      "gripper_deg": 39.1,
+      "settle": {
+        "moved_deg": 0.0,
+        "moved_px": 0.0,
+        "settled": true
+      },
+      "z_hold": {
+        "want_z_mm": 22.365,
+        "start_z_mm": 27.465,
+        "solved_z_mm": 22.61,
+        "achieved_z_mm": 22.109,
+        "solve_error_mm": 0.245,
+        "exec_error_mm": -0.501,
+        "total_error_mm": -0.257,
+        "attempts": [],
+        "solve_trail": [
+          {
+            "attempt": 0,
+            "solved_tip_z_mm": 22.61,
+            "error_mm": -0.245
+          }
+        ],
+        "ok": true
+      },
+      "achieved": {
+        "commanded_mm": [
+          0.0,
+          0.0,
+          -5.1
+        ],
+        "achieved_mm": [
+          0.289,
+          2.38,
+          -5.357
+        ],
+        "residual_mm": [
+          0.289,
+          2.38,
+          -0.257
+        ],
+        "error_mm": 2.41,
+        "tolerance_mm": 1.5,
+        "within_goal": false,
+        "frac_of_command": 1.05,
+        "before_mm": [
+          -12.148,
+          21.213,
+          27.465
+        ],
+        "after_mm": [
+          -11.86,
+          23.594,
+          22.109
+        ]
+      },
+      "clearance": "steps 3  worst |x| 1.9  |y| 14.9  min z 26.1   violations 0",
+      "jaw_before_deg": 39.1,
+      "jaw_after_deg": 39.1
+    },
+    {
+      "label": "d5 rel up z60",
+      "refused": "[refused] d5 rel up z60: {'http_error': 409, 'detail': '{\"detail\":\"no reachable pose: off by 2.0 mm / 0.18 deg\"}'}"
+    }
+  ]
+}

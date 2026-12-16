@@ -38,7 +38,7 @@ import move_grading
 import play_model
 import rel_hold
 import settle
-from aim import (CameraMount, PlaneTracker, aim_translation,
+from aim import (CameraMount, PlaneTracker, aim_ray_base, aim_translation,
                  evaluate as aim_evaluate, evaluate_frame as aim_evaluate_frame,
                  plane_from_solution)
 from chess_sim.board_authority import BoardAuthority, BoardPose, \
@@ -395,6 +395,20 @@ class Live:
             "tip_center_file", "live/tip_center.json"))
         self.aim_path = Path(self.config.get("aim_file", "live/aim.json"))
         self._aim: dict | None = None
+        # Calibrated aim ray (laser fit, 2026-12-16): tool-frame origin (m) and
+        # direction.  Absent file = the uncalibrated tool axis, as before.
+        self.aim_ray_path = Path(self.config.get("aim_ray_file", "live/aim_ray.json"))
+        self.aim_ray = None
+        if self.aim_ray_path.exists():
+            try:
+                _ray = json.loads(self.aim_ray_path.read_text())
+                _o = [float(v) / 1000.0 for v in _ray["origin_tool_mm"]]
+                _d = [float(v) for v in _ray["direction_tool"]]
+                _n = float(np.linalg.norm(_d))
+                if len(_o) == 3 and len(_d) == 3 and _n > 0.5:
+                    self.aim_ray = (_o, [v / _n for v in _d])
+            except Exception as exc:                      # never break startup
+                print(f"aim_ray: ignored {self.aim_ray_path}: {exc}")
         self.wrist_path = Path(self.config.get(
             "wrist_file", "live/wrist_calibration.json"))
         self.yaw_path = Path(self.config.get(
@@ -2415,7 +2429,8 @@ class Live:
             # from the lens geometry.  float("inf") is the documented "no age
             # gate"; a caller can still pass an explicit limit.
             plane_max_age_s=(float("inf") if plane_max_age_s is None
-                             else float(plane_max_age_s)))
+                             else float(plane_max_age_s)),
+            ray=self.aim_ray)
         readout["seed_source"] = ("marker_solve" if measured_prior
                                   else str(board_pose.source))
         readout["prior_measured"] = bool(measured_prior)
@@ -2513,7 +2528,7 @@ class Live:
                     "aim_pixel": readout.get("aim_pixel"),
                     "axis_board": [round(float(v), 4) for v in
                                    (self.kinematics.board[:3, :3].T
-                                    @ (-pose[:3, 2]))]}
+                                    @ aim_ray_base(pose, self.aim_ray)[1])]}
             steps.append(step)
             if error <= tolerance:
                 step["done"] = True
@@ -2535,7 +2550,8 @@ class Live:
                     break
             previous_error = error
             board_pose = self.board_authority.pose()
-            world, reason = board_pose.intersect(pose[:3, 3], -pose[:3, 2])
+            _ray_o, _ray_d = aim_ray_base(pose, self.aim_ray)
+            world, reason = board_pose.intersect(_ray_o, _ray_d)
             if world is None:
                 raise BridgeError("aim_point: " + reason)
             local = board_pose.to_board(world)

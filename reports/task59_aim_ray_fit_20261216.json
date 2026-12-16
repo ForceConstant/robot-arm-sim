@@ -1,0 +1,18 @@
+{
+  "schema": "task59-aim-ray-fit/1",
+  "date": "2026-12-16",
+  "method": "One fixed camera-frame line (2 lateral + 2 direction dof) fitted to the laser-in-jaw spot at 10 poses on d5 (tip 22-85 mm, two sweeps); spot = merged red-streak centroid in the rectified frame; spot board-mm from the same-frame marker homography.",
+  "origin_tool_mm": [-12.694, -2.189, 0.0],
+  "direction_tool": [0.11981, 0.04612, -0.99172],
+  "tilt_from_jaw_axis_deg": 7.38,
+  "crosses_tool_axis_at_z_mm": -105.1,
+  "perp_rms_mm": 1.82,
+  "board_plane_residual_max_mm": 2.57,
+  "loo_board_plane_range_mm": [0.71, 3.41],
+  "after_board_plane_errors_mm": {
+    "sweep_d5_z85": [-0.22, -1.53], "sweep_d5_z75": [-0.09, -1.04], "sweep_d5_z65": [1.00, -0.13],
+    "sweep_d5_z55": [1.20, 2.27], "sweep_d5_z45": [-1.52, 1.15], "sweep_d5_z35": [0.39, -1.57],
+    "sweep_d5_z28": [-0.16, -2.48], "repeat_z60_a": [-1.11, 2.30], "repeat_z35": [0.36, 1.65],
+    "repeat_z65": [0.12, -0.63]
+  }
+}

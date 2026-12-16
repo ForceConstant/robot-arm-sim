@@ -428,10 +428,30 @@ def aim_translation(pose_base_tool, plane: Plane, target_board_xy,
 
 
 # --------------------------------------------------------- one-frame authority
+def aim_ray_base(pose_base_tool, ray=None):
+    """`(origin, direction)` of the aim ray in the arm-base frame.
+
+    ``ray`` is the optional calibrated aim ray in the tool frame, a pair
+    ``(origin_tool_m, direction_tool)`` (live/aim_ray.json, fitted from the
+    laser-in-jaw observations on 2026-12-16).  Without it the ray is the tool
+    axis through the FK frame origin along -z, which is what every earlier
+    readout used.  The ray is a line: moving its origin along the direction
+    does not change where it meets the board plane.
+    """
+    pose = np.asarray(pose_base_tool, float)
+    if ray is None:
+        return pose[:3, 3], -pose[:3, 2]
+    origin_tool, direction_tool = ray
+    O = np.asarray(origin_tool, float).reshape(3)
+    D = np.asarray(direction_tool, float).reshape(3)
+    return pose[:3, :3] @ O + pose[:3, 3], pose[:3, :3] @ D
+
+
 def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
                    board_half_mm: float = DEFAULT_BOARD_HALF_MM,
                    square_mm: float = 28.0,
-                   plane_max_age_s: float | None = None) -> dict:
+                   plane_max_age_s: float | None = None,
+                   ray=None) -> dict:
     """`aim/1` readout from the **one** board pose the authority issued.
 
     Same output shape as :func:`evaluate`, but the plane and the board
@@ -453,6 +473,7 @@ def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
         "ray_length_mm": None,
         "square": None,
         "visible": False,
+        "aim_ray": "calibrated" if ray is not None else "tool_axis",
     }
     if board_pose is None:
         out["reason"] = "no board frame from the authority"
@@ -471,12 +492,13 @@ def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
                          "the aim will not be issued against a stored placement")
         return out
     pose = np.asarray(pose_base_tool, float)
-    world, reason = board_pose.intersect(pose[:3, 3], -pose[:3, 2])
+    origin, direction = aim_ray_base(pose, ray)
+    world, reason = board_pose.intersect(origin, direction)
     if world is None:
         out["reason"] = out["reason"] or reason
         return out
     out["aim_world_mm"] = [round(float(v) * 1000.0, 1) for v in world]
-    out["ray_length_mm"] = round(float(np.linalg.norm(world - pose[:3, 3])) * 1000.0, 1)
+    out["ray_length_mm"] = round(float(np.linalg.norm(world - origin)) * 1000.0, 1)
     local = board_pose.to_board(world)
     out["aim_board_mm"] = [round(float(v), 1) for v in local]
     out["square"] = square_at(local[0], local[1], square_mm)
