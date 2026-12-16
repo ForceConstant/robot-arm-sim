@@ -1,0 +1,90 @@
+{
+ "ts": "2026-12-16T09:29:09-0500",
+ "z60_leg": [
+  -13.2,
+  13.8,
+  59.7
+ ],
+ "aim_z60": {
+  "aim_pixel": [
+   61.56,
+   289.42
+  ],
+  "aim_board_mm": [
+   -19.6,
+   -14.3,
+   0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d4"
+ },
+ "descend": [
+  [
+   -12.9,
+   14.9,
+   44.2
+  ],
+  [
+   -12.7,
+   16.0,
+   34.8
+  ],
+  [
+   -12.5,
+   17.2,
+   27.5
+  ],
+  [
+   -12.3,
+   18.5,
+   22.0
+  ]
+ ],
+ "frames": 81,
+ "aim_end": {
+  "aim_pixel": [
+   155.04,
+   286.58
+  ],
+  "aim_board_mm": [
+   -18.7,
+   -4.1,
+   0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d4",
+  "ok": true,
+  "frame_age_s": 0.01
+ },
+ "pose_end": [
+  -12.3,
+  18.5,
+  22.0
+ ],
+ "laser_end": {
+  "markers": [
+   22
+  ],
+  "laser_area": 188,
+  "laser_px": [
+   216.7127659574468,
+   279.98936170212767
+  ],
+  "laser_board_mm": [
+   -17.759809044820326,
+   22.51468390892367
+  ]
+ },
+ "laser_to_centre_mm": [
+  -3.76,
+  8.51
+ ],
+ "laser_to_centre_norm": 9.31,
+ "frame_shape": [
+  640,
+  480,
+  3
+ ]
+}
