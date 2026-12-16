@@ -2557,11 +2557,49 @@ class Live:
                 first = readout
             last = readout
             aim_mm = readout["aim_board_mm"]
-            error = float(np.hypot(target_xy[0] - aim_mm[0], target_xy[1] - aim_mm[1]))
+            # Task 59: servo on the commanded point in the image.  The target's
+            # projected pixel (the magenta cmd point) and the aim pixel come
+            # from the same readout board frame, so the error is just
+            # aim_pixel -> cmd_pixel; the step is that pixel error through the
+            # local pixel/board-mm Jacobian.  No board-mm origin needed, and
+            # only a degraded plane tilt can move either point.
+            cmd_px = None
+            error_px = None
+            delta_board_px = None
+            _Rb = readout.get("board_rotation")
+            if (readout.get("aim_pixel") is not None and _Rb is not None
+                    and readout.get("aim_world_mm") is not None):
+                try:
+                    _Rbm = np.asarray(_Rb, float)
+                    _aw = np.asarray(readout["aim_world_mm"], float)
+                    _ab = np.asarray(readout["aim_board_mm"][:2], float)
+                    _org = _aw - _Rbm @ np.array([_ab[0], _ab[1], 0.0])
+                    _tw = _org + _Rbm @ np.array([target_xy[0], target_xy[1], 0.0])
+                    _uv0, _dep0 = self.mount.project(pose, _tw / 1000.0)
+                    _uv0 = np.asarray(_uv0, float)
+                    if np.isfinite(_uv0).all() and _dep0 > 0:
+                        _uvx, _ = self.mount.project(pose, (_tw + _Rbm[:, 0]) / 1000.0)
+                        _uvy, _ = self.mount.project(pose, (_tw + _Rbm[:, 1]) / 1000.0)
+                        _J = np.column_stack([np.asarray(_uvx, float) - _uv0,
+                                              np.asarray(_uvy, float) - _uv0])
+                        if abs(float(np.linalg.det(_J))) > 1e-9:
+                            _epx = np.asarray(readout["aim_pixel"], float) - _uv0
+                            delta_board_px = -np.linalg.solve(_J, _epx)
+                            cmd_px = [round(float(_uv0[0]), 2), round(float(_uv0[1]), 2)]
+                            error_px = float(np.hypot(float(_epx[0]), float(_epx[1])))
+                except Exception:
+                    cmd_px = None
+                    delta_board_px = None
+            if delta_board_px is not None:
+                error = float(np.hypot(float(delta_board_px[0]), float(delta_board_px[1])))
+            else:
+                error = float(np.hypot(target_xy[0] - aim_mm[0], target_xy[1] - aim_mm[1]))
             step = {"iteration": index,
                     "aim_board_mm": aim_mm,
                     "error_mm": round(error, 2),
                     "aim_pixel": readout.get("aim_pixel"),
+                    "cmd_pixel": cmd_px,
+                    "error_px": None if error_px is None else round(error_px, 2),
                     "axis_board": [round(float(v), 4) for v in
                                    (self.kinematics.board[:3, :3].T
                                     @ aim_ray_base(pose, self.aim_ray)[1])]}
@@ -2594,7 +2632,11 @@ class Live:
             # marker BoardPose (2/3 markers), not in the authority pose.  Take
             # the delta in the readout's own frame; using the authority frame
             # here mixed two frames that differ by ~10 mm and the loop stalled.
-            if readout.get("board_rotation") is not None:
+            if delta_board_px is not None:
+                delta_board = np.array([float(delta_board_px[0]),
+                                        float(delta_board_px[1]), 0.0])
+                delta = np.asarray(readout["board_rotation"], float) @ (delta_board / 1000.0)
+            elif readout.get("board_rotation") is not None:
                 delta_board = np.array([float(target_xy[0]) - aim_mm[0],
                                         float(target_xy[1]) - aim_mm[1], 0.0])
                 delta = np.asarray(readout["board_rotation"], float) @ (delta_board / 1000.0)
