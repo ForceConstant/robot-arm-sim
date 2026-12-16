@@ -1,0 +1,243 @@
+{
+ "ts": "2026-12-16T13:45:23-0500",
+ "z60_leg": [
+  38.5,
+  -37.7,
+  58.2
+ ],
+ "aim_z60": {
+  "aim_pixel": [
+   109.36,
+   287.97
+  ],
+  "aim_board_mm": [
+   48.3,
+   -31.4,
+   0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "f3"
+ },
+ "descend": [
+  [
+   37.8,
+   -37.0,
+   43.7
+  ],
+  [
+   37.3,
+   -35.8,
+   34.0
+  ],
+  [
+   36.9,
+   -35.0,
+   27.6
+  ],
+  [
+   36.6,
+   -34.1,
+   21.8
+  ]
+ ],
+ "aim_grasp_before": {
+  "aim_pixel": [
+   216.3,
+   284.73
+  ],
+  "aim_board_mm": [
+   45.9,
+   -23.2,
+   0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "f4"
+ },
+ "aim_point": {
+  "mode": "aim_point",
+  "target_mm": [
+   42.0,
+   -42.0
+  ],
+  "start_aim_mm": [
+   45.9,
+   -23.2,
+   0.0
+  ],
+  "final_aim_mm": [
+   42.2,
+   -39.7,
+   0.0
+  ],
+  "final_error_mm": 2.31,
+  "square": "f3",
+  "aim_pixel": [
+   227.14,
+   284.4
+  ],
+  "iterations": 4,
+  "stalled": false
+ },
+ "aim_point_steps": [
+  {
+   "iteration": 0,
+   "aim_board_mm": [
+    45.9,
+    -23.2,
+    0.0
+   ],
+   "error_mm": 17.66,
+   "aim_pixel": [
+    216.3,
+    284.73
+   ],
+   "cmd_pixel": [
+    115.71,
+    231.91
+   ],
+   "error_px": 113.62,
+   "axis_board": [
+    0.0052,
+    -0.0634,
+    -0.998
+   ],
+   "step_mm": 17.7,
+   "solve_position_mm": 1.8,
+   "solve_approach_deg": 0.36,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 0.99,
+    "commands": 23
+   }
+  },
+  {
+   "iteration": 1,
+   "aim_board_mm": [
+    41.9,
+    -35.8,
+    0.0
+   ],
+   "error_mm": 6.03,
+   "aim_pixel": [
+    224.64,
+    284.47
+   ],
+   "cmd_pixel": [
+    191.47,
+    277.58
+   ],
+   "error_px": 33.88,
+   "axis_board": [
+    0.0054,
+    -0.0554,
+    -0.9984
+   ],
+   "step_mm": 6.0,
+   "solve_position_mm": 0.7,
+   "solve_approach_deg": 0.29,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 1.02,
+    "commands": 15
+   }
+  },
+  {
+   "iteration": 2,
+   "aim_board_mm": [
+    42.1,
+    -38.2,
+    0.0
+   ],
+   "error_mm": 3.8,
+   "aim_pixel": [
+    226.23,
+    284.43
+   ],
+   "cmd_pixel": [
+    206.08,
+    279.23
+   ],
+   "error_px": 20.81,
+   "axis_board": [
+    0.0046,
+    -0.0462,
+    -0.9989
+   ],
+   "step_mm": 3.8,
+   "solve_position_mm": 0.4,
+   "solve_approach_deg": 0.27,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 1.2,
+    "commands": 13
+   }
+  },
+  {
+   "iteration": 3,
+   "aim_board_mm": [
+    42.2,
+    -39.2,
+    0.0
+   ],
+   "error_mm": 2.79,
+   "aim_pixel": [
+    226.16,
+    284.43
+   ],
+   "cmd_pixel": [
+    211.78,
+    279.5
+   ],
+   "error_px": 15.21,
+   "axis_board": [
+    0.0044,
+    -0.0433,
+    -0.9991
+   ],
+   "step_mm": 2.8,
+   "solve_position_mm": 0.3,
+   "solve_approach_deg": 0.27,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 1.13,
+    "commands": 14
+   }
+  }
+ ],
+ "frames": 113,
+ "aim_end": {
+  "aim_pixel": [
+   227.14,
+   284.4
+  ],
+  "aim_board_mm": [
+   42.2,
+   -39.7,
+   0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "f3",
+  "ok": true,
+  "frame_age_s": 0.01
+ },
+ "pose_end": [
+  32.9,
+  -51.1,
+  19.8
+ ],
+ "laser_end": {
+  "markers": []
+ },
+ "frame_shape": [
+  640,
+  480,
+  3
+ ]
+}
