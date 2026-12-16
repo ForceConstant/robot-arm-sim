@@ -2514,19 +2514,24 @@ class Live:
         previous_error = None
         stalled = False
         stalls = 0
+        _t_done = 0.0
         for index in range(iterations):
             pose = self.kinematics.fk(measured)
             # Task 59: a marker BoardPose is lifted with the camera pose of its
-            # own frame.  A snapshot from the previous pose (during the move)
-            # gives a stale board frame and the aim loop oscillates by ~10 mm;
-            # wait for a fresh frame before reading the aim.
+            # own frame.  A snapshot from before the move (even 0.2 s old) was
+            # solved at the previous pose and its board frame is off; the aim
+            # loop then oscillates ~10 mm.  Wait for a frame captured AFTER the
+            # settled move: result_ts = now - age_s must exceed _t_done.
             if index > 0 and self.overlay is not None:
-                for _w in range(14):
+                for _w in range(24):
                     _snap = self.overlay.snapshot()
                     _age = _snap.get("age_s")
-                    if _age is not None and float(_age) <= 0.2:
+                    if (_age is not None
+                            and time.time() - float(_age) >= _t_done + 0.35):
+                        # +0.35 s: the frame must be well after the settle, not
+                        # one submitted while the arm was still arriving.
                         break
-                    time.sleep(0.12)
+                    time.sleep(0.1)
             # A finite sentinel, not inf: the readout rides in /state and inf is
             # not JSON compliant, which took /state down with a 500.
             readout = self.aim_readout(pose, measured, plane_max_age_s=1e6)
@@ -2647,6 +2652,7 @@ class Live:
             measured = [float(executed["joints"][name]) for name in JOINTS]
             step["executed"] = {"error_deg": executed.get("error_deg"),
                                 "commands": executed.get("commands")}
+            _t_done = time.time()      # frames older than this are pre-move
         if not dry:
             final = self.aim_readout(self.kinematics.fk(measured), measured,
                                      plane_max_age_s=max_age)

@@ -1,0 +1,231 @@
+{
+ "ts": "2026-12-16T09:43:48-0500",
+ "z60_leg": [
+  -12.9,
+  14.2,
+  59.1
+ ],
+ "aim_z60": {
+  "aim_pixel": [
+   102.6,
+   288.17
+  ],
+  "aim_board_mm": [
+   -17.2,
+   10.8,
+   -0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d5"
+ },
+ "descend": [
+  [
+   -12.8,
+   14.2,
+   44.8
+  ],
+  [
+   -12.7,
+   15.1,
+   34.9
+  ],
+  [
+   -12.6,
+   16.0,
+   27.6
+  ],
+  [
+   -12.4,
+   17.0,
+   22.1
+  ]
+ ],
+ "aim_grasp_before": {
+  "aim_pixel": [
+   209.83,
+   284.92
+  ],
+  "aim_board_mm": [
+   -16.0,
+   21.6,
+   -0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d5"
+ },
+ "aim_point": {
+  "mode": "aim_point",
+  "target_mm": [
+   -14.0,
+   14.0
+  ],
+  "start_aim_mm": [
+   -16.0,
+   21.6,
+   -0.0
+  ],
+  "final_aim_mm": [
+   -13.0,
+   16.3,
+   -0.0
+  ],
+  "final_error_mm": 2.51,
+  "square": "d5",
+  "aim_pixel": [
+   216.21,
+   284.73
+  ],
+  "iterations": 4,
+  "stalled": true
+ },
+ "aim_point_steps": [
+  {
+   "iteration": 0,
+   "aim_board_mm": [
+    -16.0,
+    21.6,
+    -0.0
+   ],
+   "error_mm": 7.86,
+   "aim_pixel": [
+    209.83,
+    284.92
+   ],
+   "axis_board": [
+    0.0156,
+    -0.0686,
+    -0.9975
+   ],
+   "step_mm": 7.9,
+   "solve_position_mm": 0.6,
+   "solve_approach_deg": 0.23,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 0.96,
+    "commands": 15
+   }
+  },
+  {
+   "iteration": 1,
+   "aim_board_mm": [
+    -12.7,
+    15.5,
+    -0.0
+   ],
+   "error_mm": 1.98,
+   "aim_pixel": [
+    215.05,
+    284.77
+   ],
+   "axis_board": [
+    0.0175,
+    -0.0553,
+    -0.9983
+   ],
+   "step_mm": 2.0,
+   "solve_position_mm": 0.2,
+   "solve_approach_deg": 0.15,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 0.99,
+    "commands": 12
+   }
+  },
+  {
+   "iteration": 2,
+   "aim_board_mm": [
+    -13.0,
+    15.9,
+    -0.0
+   ],
+   "error_mm": 2.15,
+   "aim_pixel": [
+    214.95,
+    284.77
+   ],
+   "axis_board": [
+    0.0179,
+    -0.0541,
+    -0.9984
+   ],
+   "step_mm": 2.1,
+   "solve_position_mm": 0.2,
+   "solve_approach_deg": 0.14,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 1.1,
+    "commands": 10
+   }
+  },
+  {
+   "iteration": 3,
+   "aim_board_mm": [
+    -13.0,
+    16.3,
+    -0.0
+   ],
+   "error_mm": 2.51,
+   "aim_pixel": [
+    216.21,
+    284.73
+   ],
+   "axis_board": [
+    0.0185,
+    -0.051,
+    -0.9985
+   ],
+   "stalled": true
+  }
+ ],
+ "frames": 102,
+ "aim_end": {
+  "aim_pixel": [
+   216.11,
+   284.73
+  ],
+  "aim_board_mm": [
+   -12.9,
+   16.6,
+   -0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d5",
+  "ok": true,
+  "frame_age_s": 0.07
+ },
+ "pose_end": [
+  -10.6,
+  13.8,
+  20.0
+ ],
+ "laser_end": {
+  "markers": [
+   22
+  ],
+  "laser_area": 597,
+  "laser_px": [
+   216.80904522613065,
+   293.1005025125628
+  ],
+  "laser_board_mm": [
+   -12.678653854068589,
+   14.574003125626469
+  ]
+ },
+ "laser_to_centre_mm": [
+  1.32,
+  0.57
+ ],
+ "laser_to_centre_norm": 1.44,
+ "frame_shape": [
+  640,
+  480,
+  3
+ ]
+}
