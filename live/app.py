@@ -48,7 +48,8 @@ from kinematics import JOINTS, SQUARE_MM, ArmKinematics, square_xy
 from solver import MoveSolver
 from scan_controller import ScanController, plan_in_degrees
 from target_overlay import TargetOverlay, draw as draw_target
-from square_prior import prior_from_snapshot, marker_board_pose_from_snapshot
+from square_prior import (prior_from_snapshot, marker_board_pose_from_snapshot,
+                          marker_board_pose_from_snapshot_min)
 from tip_frame import TIP_IN_CHAIN, describe as describe_tip_frame
 from wrist_scan_runner import (ScanInputs, frames_from_captured, load_inputs,
                                plan_pose_degrees, run_scan as run_wrist_scan,
@@ -409,6 +410,7 @@ class Live:
                     self.aim_ray = (_o, [v / _n for v in _d])
             except Exception as exc:                      # never break startup
                 print(f"aim_ray: ignored {self.aim_ray_path}: {exc}")
+        self._last_marker_pose = None      # (ts, BoardPose), task 59 frame carry
         self.wrist_path = Path(self.config.get(
             "wrist_file", "live/wrist_calibration.json"))
         self.yaw_path = Path(self.config.get(
@@ -2388,6 +2390,24 @@ class Live:
         snap = self.overlay.snapshot() if self.overlay is not None else {}
         marker_pose = marker_board_pose_from_snapshot(
             snap, max_age_s=float(self.config.get("prior_max_age_s", 1.5)))
+        if marker_pose is None:
+            # Task 59: at close standoff only 2 markers are in view.  The
+            # carried board frame is then ~10 mm off the printed markers
+            # in-plane (measured d5 z60, 2026-12-16: 9.8 mm), so the aim
+            # servo homed ~10 mm off the visible square centre.  Accept a
+            # same-frame 2-marker solve instead (noisier tilt, right frame).
+            marker_pose = marker_board_pose_from_snapshot_min(
+                snap, self.calibration.intrinsics,
+                max_age_s=float(self.config.get("prior_max_age_s", 1.5)))
+        if marker_pose is not None:
+            self._last_marker_pose = (time.time(), marker_pose)
+        elif (self._last_marker_pose is not None
+              and time.time() - self._last_marker_pose[0] < 120.0):
+            # A frame with only 1 marker used to fall back to the authority
+            # pose, whose board frame is a different ~8 mm-shifted frame; the
+            # two alternating made the aim loop jump/stall.  Carry the last
+            # marker-derived (same-frame) board frame instead.
+            marker_pose = self._last_marker_pose[1]
         measured_prior = marker_pose is not None
         if marker_pose is not None:
             # Task 58: the same-frame marker solve is the measured prior when
@@ -2496,6 +2516,17 @@ class Live:
         stalls = 0
         for index in range(iterations):
             pose = self.kinematics.fk(measured)
+            # Task 59: a marker BoardPose is lifted with the camera pose of its
+            # own frame.  A snapshot from the previous pose (during the move)
+            # gives a stale board frame and the aim loop oscillates by ~10 mm;
+            # wait for a fresh frame before reading the aim.
+            if index > 0 and self.overlay is not None:
+                for _w in range(14):
+                    _snap = self.overlay.snapshot()
+                    _age = _snap.get("age_s")
+                    if _age is not None and float(_age) <= 0.2:
+                        break
+                    time.sleep(0.12)
             # A finite sentinel, not inf: the readout rides in /state and inf is
             # not JSON compliant, which took /state down with a 500.
             readout = self.aim_readout(pose, measured, plane_max_age_s=1e6)
@@ -2554,10 +2585,19 @@ class Live:
             world, reason = board_pose.intersect(_ray_o, _ray_d)
             if world is None:
                 raise BridgeError("aim_point: " + reason)
-            local = board_pose.to_board(world)
-            delta_board = np.array([float(target_xy[0]) - local[0],
-                                    float(target_xy[1]) - local[1], 0.0])
-            delta = board_pose.transform[:3, :3] @ (delta_board / 1000.0)
+            # Task 59: the readout's aim_board_mm can be in a same-frame
+            # marker BoardPose (2/3 markers), not in the authority pose.  Take
+            # the delta in the readout's own frame; using the authority frame
+            # here mixed two frames that differ by ~10 mm and the loop stalled.
+            if readout.get("board_rotation") is not None:
+                delta_board = np.array([float(target_xy[0]) - aim_mm[0],
+                                        float(target_xy[1]) - aim_mm[1], 0.0])
+                delta = np.asarray(readout["board_rotation"], float) @ (delta_board / 1000.0)
+            else:
+                local = board_pose.to_board(world)
+                delta_board = np.array([float(target_xy[0]) - local[0],
+                                        float(target_xy[1]) - local[1], 0.0])
+                delta = board_pose.transform[:3, :3] @ (delta_board / 1000.0)
             length = float(np.linalg.norm(delta)) * 1000.0
             if length > step_cap:
                 delta = delta * (step_cap / length)

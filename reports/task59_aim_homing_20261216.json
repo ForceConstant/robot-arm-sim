@@ -1,0 +1,208 @@
+{
+ "target": [
+  -14.0,
+  14.0
+ ],
+ "start": [
+  -24.0,
+  14.0,
+  60.0
+ ],
+ "ts": "2026-12-16T09:24:34-0500",
+ "start_leg": {
+  "tip_mm": [
+   -22.8,
+   13.6,
+   59.9
+  ]
+ },
+ "aim_start": {
+  "aim_pixel": [
+   102.44,
+   288.18
+  ],
+  "aim_board_mm": [
+   -29.2,
+   10.4,
+   -0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "c5",
+  "ok": true
+ },
+ "dry": {
+  "mode": "aim_point",
+  "dry_run": true,
+  "target_mm": [
+   -14.0,
+   14.0
+  ],
+  "tolerance_mm": 1.5,
+  "start_aim_mm": [
+   -29.2,
+   10.4,
+   -0.0
+  ],
+  "steps": [
+   {
+    "iteration": 0,
+    "aim_board_mm": [
+     -29.2,
+     10.4,
+     -0.0
+    ],
+    "error_mm": 15.62,
+    "aim_pixel": [
+     102.62,
+     288.17
+    ],
+    "axis_board": [
+     0.0083,
+     -0.1025,
+     -0.9947
+    ],
+    "step_mm": 15.6,
+    "solve_position_mm": 1.2,
+    "solve_approach_deg": 0.68,
+    "solve_starts": 1,
+    "exact": false,
+    "target_joints": {
+     "shoulder_pan": -1.53,
+     "shoulder_lift": -17.35,
+     "elbow_flex": 27.94,
+     "wrist_flex": 86.73,
+     "wrist_roll": 0.18,
+     "gripper": 39.1
+    },
+    "dry_run": true
+   }
+  ],
+  "reason": null
+ },
+ "move": {
+  "mode": "aim_point",
+  "target_mm": [
+   -14.0,
+   14.0
+  ],
+  "tolerance_mm": 1.5,
+  "start_aim_mm": [
+   -29.2,
+   10.4,
+   -0.0
+  ],
+  "final_aim_mm": [
+   -13.9,
+   15.2,
+   -0.0
+  ],
+  "final_error_mm": 1.2,
+  "square": "d5",
+  "aim_pixel": [
+   111.91,
+   287.89
+  ],
+  "offset_px": 201.75,
+  "iterations": 2,
+  "stalled": false
+ },
+ "move_steps": [
+  {
+   "iteration": 0,
+   "aim_board_mm": [
+    -29.2,
+    10.4,
+    -0.0
+   ],
+   "error_mm": 15.62,
+   "aim_pixel": [
+    102.62,
+    288.17
+   ],
+   "axis_board": [
+    0.0083,
+    -0.1025,
+    -0.9947
+   ],
+   "step_mm": 15.6,
+   "solve_position_mm": 1.2,
+   "solve_approach_deg": 0.68,
+   "solve_starts": 1,
+   "exact": false,
+   "executed": {
+    "error_deg": 1.04,
+    "commands": 21
+   }
+  },
+  {
+   "iteration": 1,
+   "aim_board_mm": [
+    -13.9,
+    15.2,
+    -0.0
+   ],
+   "error_mm": 1.2,
+   "aim_pixel": [
+    111.91,
+    287.89
+   ],
+   "axis_board": [
+    0.0121,
+    -0.0825,
+    -0.9965
+   ],
+   "done": true
+  }
+ ],
+ "move_seconds": 2.01,
+ "frames": 29,
+ "aim_end": {
+  "aim_pixel": [
+   104.93,
+   288.1
+  ],
+  "aim_board_mm": [
+   -13.9,
+   13.8,
+   -0.0
+  ],
+  "seed_source": "marker_solve",
+  "aim_ray": "calibrated",
+  "square": "d5",
+  "ok": true,
+  "frame_age_s": 0.05
+ },
+ "laser_end": {
+  "markers": [
+   22,
+   26,
+   27
+  ],
+  "laser_area": 146,
+  "laser_px": [
+   108.8082191780822,
+   293.3013698630137
+  ],
+  "laser_board_mm": [
+   -13.12083010966061,
+   14.152887602219675
+  ]
+ },
+ "laser_to_centre_mm": [
+  0.88,
+  0.15
+ ],
+ "frame_times": [
+  0.0,
+  0.05,
+  0.25,
+  0.45,
+  0.7
+ ],
+ "frame_shape": [
+  640,
+  480,
+  3
+ ]
+}

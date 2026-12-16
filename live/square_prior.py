@@ -161,3 +161,66 @@ def marker_board_pose_from_snapshot(snap: dict | None,
         degradation_mm=0.0,
         measurement_age_s=float(age),
     )
+
+def marker_board_pose_from_snapshot_min(snap: dict | None, intrinsics,
+                                         max_age_s: float = 1.5,
+                                         min_markers: int = 2) -> BoardPose | None:
+    """Same-frame marker BoardPose that also accepts a 2-marker solve.
+
+    ``marker_board_pose_from_snapshot`` (3-marker rule) leaves the aim readout
+    on a carried board frame at close standoff, where the FK-lifted authority
+    pose can be ~10 mm off the printed markers in-plane: aim_board_mm then
+    points at the wrong place and the aim servo homes ~10 mm off the visible
+    square centre (measured 2026-12-16, d5 z60: 9.8 mm).  A 2-marker solve is
+    noisier in plane tilt, but keeps the same-frame printed frame.
+    """
+    snap = snap or {}
+    result = snap.get("result") or {}
+    markers = result.get("markers") or []
+    if len(markers) < int(min_markers):
+        return None
+    age = snap.get("age_s")
+    if age is None or float(age) > float(max_age_s):
+        return None
+    camera = snap.get("camera_pose_at_solve")
+    if camera is None:
+        return None
+    try:
+        from chess_sim.charuco_face import CharucoLayout
+        from chess_sim.projection import FLIP, pnp_tool_frame
+        layout = CharucoLayout()
+        obj, img, ids = [], [], []
+        for m in markers:
+            mid = int(m.get("id"))
+            quad = np.asarray(layout.corners_mm(mid), float) / 1000.0
+            obj.append(np.column_stack([quad, np.zeros(4)]))
+            img.append(np.asarray(m.get("corners"), float).reshape(4, 2))
+            ids.append(mid)
+        solved = pnp_tool_frame(np.vstack(obj), np.vstack(img),
+                                {"intrinsics": tuple(float(v) for v in intrinsics),
+                                 "distortion": (0.0,) * 5})
+        if solved is None:
+            return None
+        transform = solved[0]
+        rotation = FLIP @ transform[:3, :3]
+        tvec = (FLIP @ transform[:3, 3]).reshape(3, 1)
+        rvec, _ = cv2.Rodrigues(rotation)
+        T_cv_board = np.eye(4)
+        T_cv_board[:3, :3] = cv2.Rodrigues(rvec)[0]
+        T_cv_board[:3, 3] = tvec.ravel()
+        D4 = np.diag([1.0, -1.0, -1.0, 1.0])
+        T = np.asarray(camera, float) @ D4 @ T_cv_board
+    except Exception:
+        return None
+    return BoardPose(
+        transform=T,
+        source="marker_solve",
+        age_s=float(age),
+        ts=time.time() - float(age),
+        frame_id="marker-solve-2",
+        quality={"rms_px": float(solved[1]) if len(solved) > 1 else None,
+                 "n_markers": len(ids), "ids": ids},
+        stale=False, usable=True, degradation_mm=0.0,
+        measurement_age_s=float(age),
+    )
+

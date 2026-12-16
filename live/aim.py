@@ -480,6 +480,11 @@ def evaluate_frame(pose_base_tool, mount: CameraMount, board_pose, *,
         return out
     out.update(board_pose.readout())
     out["board_frame"] = board_pose.readout()
+    try:
+        _T = np.asarray(board_pose.transform, float)
+        out["board_rotation"] = [[round(float(v), 6) for v in row] for row in _T[:3, :3]]
+    except Exception:
+        out["board_rotation"] = None
     # None keeps the default limit; float("inf") is the explicit "no age gate"
     # a session-scoped caller passes (Brian, 2026-12-01: only a marker solve
     # re-trusts the board, and the board does not expire between them).
