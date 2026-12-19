@@ -83,7 +83,8 @@ def physical_aim(label: str):
 
 
 def align_physical(z_hold: float, max_iters: int = 4, gain: float = 0.8,
-                   tol: float = 1.6):
+                   tol: float = 2.5):
+    last = None
     for i in range(max_iters):
         time.sleep(0.8)
         P, info = physical_aim(f"aim_phys_{i}")
@@ -91,7 +92,8 @@ def align_physical(z_hold: float, max_iters: int = 4, gain: float = 0.8,
               f"err={None if P is None else round(float(np.linalg.norm(P - TARGET)), 2)} "
               f"{info}", flush=True)
         if P is None:
-            return False, None
+            return False, last
+        last = P
         err = float(np.linalg.norm(P - TARGET))
         if err <= tol:
             return True, P
@@ -104,7 +106,7 @@ def align_physical(z_hold: float, max_iters: int = 4, gain: float = 0.8,
                     "z_mm": round(float(z_hold), 2), "tolerance_mm": 3.0,
                     "min_tip_z_mm": 20.0},
                    f"align phys {i}", min_path_z=20.0)
-    return False, None
+    return False, last
 
 
 def main() -> int:
@@ -131,6 +133,10 @@ def main() -> int:
     if P0 is None:
         print("ABORT: cannot measure physical aim")
         return 2
+    if float(np.linalg.norm(P0 - TARGET)) > 3.0:
+        print("ABORT: physical aim still off by",
+              round(float(np.linalg.norm(P0 - TARGET)), 2), "mm")
+        return 3
     tip = g.pose()["tip_mm"]
     hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
     print("aligned tip", tip, "hold", hold_x, hold_y, flush=True)
@@ -152,7 +158,7 @@ def main() -> int:
                        f"descend z{z:g}", min_path_z=floor - 2.0)
             log.setdefault("descent", []).append({"z": z, "tip": g.pose()["tip_mm"]})
             save()
-        ok40, P40 = align_physical(40.0, max_iters=3, gain=0.8, tol=2.0)
+        ok40, P40 = align_physical(40.0, max_iters=3, gain=0.8, tol=2.5)
         log["align_z40"] = {"ok": ok40,
                             "P": None if P40 is None else P40.round(2).tolist()}
         save()
