@@ -118,6 +118,14 @@ rig. This directory is that copy.
 | `app.py`, `protocol.py`, `camera_controls.json` | `~/so101-bridge/` |
 | `so101-bridge.service` | `/etc/systemd/system/so101-bridge.service` |
 | `so101-bridge.service.d/speed-cap.conf` | `/etc/systemd/system/so101-bridge.service.d/` |
+| `so101-bridge.service.d/camera.conf` | `/etc/systemd/system/so101-bridge.service.d/` |
+
+Restart the bridge through systemd so these drop-ins are loaded. A manual
+`python app.py` launch misses `camera.conf` and falls back to `/dev/video0`;
+when the C270 re-enumerates to `/dev/video1` that reads as `camera read failed`.
+Also `SO101Follower.disconnect()` defaults to `disable_torque_on_disconnect=True`,
+so stopping/restarting the bridge lets the arm sag — re-home with
+`tools/home_arm.py` afterwards.
 
 `~/so101-bridge/token.txt` is a **secret provisioned on the Pi alone** and is never
 committed. The unit points at it with `SO101_TOKEN_FILE`.

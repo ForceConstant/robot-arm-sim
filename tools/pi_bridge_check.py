@@ -35,6 +35,8 @@ DEFAULT_PAIRS = [
     ("/etc/systemd/system/so101-bridge.service", ROOT / "live/pi_bridge/so101-bridge.service"),
     ("/etc/systemd/system/so101-bridge.service.d/speed-cap.conf",
      ROOT / "live/pi_bridge/so101-bridge.service.d/speed-cap.conf"),
+    ("/etc/systemd/system/so101-bridge.service.d/camera.conf",
+     ROOT / "live/pi_bridge/so101-bridge.service.d/camera.conf"),
 ]
 
 
