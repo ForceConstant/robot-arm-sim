@@ -64,12 +64,33 @@ class DualLaserDetection:
         }
 
 
+RED_HUE_DEG = 25.0
+
+
 def laser_mask(rgb: np.ndarray) -> np.ndarray:
-    """Boolean mask of saturated red laser pixels in an RGB frame."""
+    """Boolean mask of saturated red laser pixels in an RGB frame.
+
+    The colour test is the measured live detector (``laser-aim-point-calibration``).
+    A hue-band check (+/-25 deg around red) rejects warm brown/orange board and
+    piece pixels that otherwise pass it: every mask pixel in the 2026-12-16 live
+    sweep frames is inside 18 deg of red, while sim wood sits near 32 deg.
+    """
     rgb = np.asarray(rgb, dtype=np.float32)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    return (((r - g) > 45.0) & (g < 150.0)
+    base = (((r - g) > 45.0) & (g < 150.0)
             & ((b > g * 0.9) | ((r - g) > 60.0)))
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    delta = mx - mn
+    safe = np.where(delta > 0.0, delta, 1.0)
+    rc = (mx - r) / safe
+    gc = (mx - g) / safe
+    bc = (mx - b) / safe
+    hue = np.where(mx == r, np.mod(bc - gc, 6.0),
+                   np.where(mx == g, 2.0 + rc - bc, 4.0 + gc - rc)) * 60.0
+    red_hue = (delta > 0.0) & ((hue <= RED_HUE_DEG)
+                               | (hue >= 360.0 - RED_HUE_DEG))
+    return base & red_hue
 
 
 def _merge_groups(centroids: np.ndarray, merge_px: float) -> list[list[int]]:

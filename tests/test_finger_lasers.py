@@ -68,15 +68,15 @@ def test_merges_lobes_of_one_spot_before_counting():
     assert det.spots[0].centroid_px[0] < det.spots[1].centroid_px[0]
 
 
-def test_ignores_small_warm_background_clusters():
+def test_ignores_warm_background_that_passes_the_plain_colour_test():
     image = np.full((480, 640, 3), 25, dtype=np.uint8)
     cv2.circle(image, (180, 240), 9, (255, 0, 0), -1)
     cv2.circle(image, (430, 300), 9, (255, 0, 0), -1)
-    # A small saturated-orange wood patch that also passes the colour mask.
-    cv2.rectangle(image, (560, 80), (564, 84), (191, 121, 32), -1)
+    # Sim wood RGB (191,121,32): passes the live R-G test but hue ~33 deg.
+    cv2.rectangle(image, (550, 70), (610, 110), (191, 121, 32), -1)
     det = laser_detect.detect_dual_lasers(image)
     assert det.ok, det.reason
-    assert det.clusters == 3
+    assert det.clusters == 2
     assert det.midpoint_px == pytest.approx((305.0, 270.0), abs=0.6)
 
 
