@@ -20,6 +20,7 @@ from .assets import (ASSET_DIR, DEFAULT_SET, SET_COUNTS, PieceGeometry, piece_as
                      piece_geometry, piece_obj_path, piece_texture_path, piece_tint)
 from . import fiducials
 from . import aim_laser as laser_geom
+from . import finger_lasers as finger_laser_geom
 from .config import BOARD_FINISHES, AppearanceConfig, BoardConfig, Camera, Config, JointPose
 
 ARM_PREFIX = "so101:"
@@ -218,6 +219,8 @@ def build_scene(board: BoardConfig = BoardConfig(), appearance: AppearanceConfig
     _add_arm(spec, board)
     if appearance.aim_laser:
         laser_geom.add_aim_laser(spec, board)
+    if appearance.finger_lasers:
+        finger_laser_geom.add_finger_lasers(spec)
     if dual_arms:
         _add_arm(spec, board.model_copy(update={"arm_side": "black"}), prefix="black:")
         if board.arm_riser > 0 and board.arm_pedestal:

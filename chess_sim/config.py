@@ -427,6 +427,11 @@ class AppearanceConfig(Config):
     # code module cannot be inpainted back. Set True only for a demo render where
     # seeing the ray matters; never for a frame that feeds detection.
     aim_laser: bool = False
+    # Dual finger-laser test mode (Brian, 2026-12-19): two red spots, one from
+    # each test finger, symmetric about the tool axis; their midpoint is the
+    # real aim point.  Test/calibration only -- the tactical/production fingers
+    # have no lasers -- so leave this off for ordinary runs.
+    finger_lasers: bool = False
     table_surface: str = "plain"                                 # one of TABLE_SURFACES; `table_rgb` tints it
     backdrop_tint: tuple[float, float, float] = (1.0, 1.0, 1.0)  # the room behind the table
     backdrop_brightness: float = 0.55
