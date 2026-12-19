@@ -4,12 +4,18 @@
 Same motion as task61_approach_stills_20261219.py, but each still is taken from
 the live console /stream so it carries the overlay: the magenta *cmd* point
 (POST /aim target) and the yellow aim-ray reticle (/aim-point).  The /aim
-target is set to e5 before moving.  Jaws stay open; arm homes at the end.
+target is set to e5 before moving.  From z60 down, every descent step is
+followed by a closed-loop XY servo on the live aim point: read
+/aim-point aim_board_mm, translate the tool by (target - aim) and re-read
+until the yellow aim reticle lands on the magenta cmd point (Brian,
+2026-12-19: final approach servos aim point to cmd point).  Jaws stay open;
+arm homes at the end.
 """
 from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -33,7 +39,7 @@ _sf.loader.exec_module(fin)
 
 TARGET = np.array([14.0, 14.0])       # e5 centre, board mm
 Z_GRASP = 15.0
-OUT = ROOT / "reports/task61_approach_e5_annotated_20261219"
+OUT = ROOT / "reports/task61_approach_e5_servo_20261219"
 
 
 def grab_annotated(name: str, tip, entries: list) -> None:
@@ -79,6 +85,47 @@ def grab_annotated(name: str, tip, entries: list) -> None:
     print("STILL", name, "tip", tip, "frames", len(frames),
           "aim_ok", ap.get("ok"), "aim_px", ap.get("aim_pixel"),
           "board", ap.get("aim_board_mm"), flush=True)
+
+
+def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
+              max_iters: int = 4) -> tuple[bool, list]:
+    """Closed-loop XY servo: move the tool until aim_board_mm == TARGET."""
+    rows = []
+    ap = g.get("/aim-point")
+    for i in range(max_iters):
+        ab = ap.get("aim_board_mm")
+        ok = bool(ap.get("ok"))
+        if not ab:
+            print("  servo: no aim readout", ap.get("reason"), flush=True)
+            return False, rows
+        ex, ey = (float(TARGET[0]) - float(ab[0]),
+                  float(TARGET[1]) - float(ab[1]))
+        err = math.hypot(ex, ey)
+        tip = g.pose()["tip_mm"]
+        rows.append({"iter": i, "aim_mm": [round(float(ab[0]), 2), round(float(ab[1]), 2)],
+                     "err_mm": round(err, 2), "ok": ok,
+                     "tip": [round(float(v), 2) for v in tip]})
+        print(f"  [servo {i}] aim=({ab[0]:.2f},{ab[1]:.2f}) err={err:.2f} mm "
+              f"ok={ok} tip={[round(float(v), 2) for v in tip]}", flush=True)
+        if ok and err <= tol:
+            return True, rows
+        if not ok:
+            return False, rows
+        dx = max(-12.0, min(12.0, gain * ex))
+        dy = max(-12.0, min(12.0, gain * ey))
+        tx = round(float(tip[0]) + dx, 2)
+        ty = round(float(tip[1]) + dy, 2)
+        g.move_leg({"mode": "xyz", "x_mm": tx, "y_mm": ty,
+                    "z_mm": round(float(z_hold), 2), "tolerance_mm": 2.0,
+                    "min_tip_z_mm": float(floor)},
+                   f"servo aim {i}", min_path_z=floor - 2.0)
+        time.sleep(0.7)
+        ap = g.get("/aim-point")
+    ab = ap.get("aim_board_mm")
+    ok = bool(ap.get("ok")) and bool(ab) and math.hypot(
+        float(TARGET[0]) - float(ab[0]), float(TARGET[1]) - float(ab[1])) <= tol
+    return ok, rows
+
 
 
 def colour_counts(path: Path) -> dict:
@@ -153,7 +200,13 @@ def main() -> int:
                         "z_mm": z, "tolerance_mm": 3.0,
                         "min_tip_z_mm": max(10.0, floor)},
                        f"descend z{z:g}", min_path_z=floor - 2.0)
-            grab_annotated(name, g.pose()["tip_mm"], entries)
+            print(f"[servo] aim point -> cmd point at z{z:g}", flush=True)
+            ok, rows = servo_aim(z, floor)
+            print(f"[servo] z{z:g} converged={ok}", flush=True)
+            tip = g.pose()["tip_mm"]
+            hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
+            grab_annotated(name, tip, entries)
+            entries[-1]["servo"] = {"converged": ok, "rows": rows}
     except Exception as exc:                      # noqa: BLE001
         print("ABORT:", type(exc).__name__, exc, flush=True)
     finally:
