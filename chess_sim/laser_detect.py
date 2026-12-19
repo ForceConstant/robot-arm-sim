@@ -10,6 +10,9 @@ Threshold follows the measured live laser detector in
 ``laser-aim-point-calibration``: saturated red, tolerant of a dim/streaky spot.
 Lobes of one spot are merged when their component centroids are within
 ``MERGE_PX``; the cluster centroid is the plain mean of its mask pixels.
+Warm brown board/piece pixels can also pass the colour threshold (especially
+in sim renders), so when more than two clusters appear the two largest are
+accepted only if they dominate the next cluster by ``DOMINANCE_MIN``.
 """
 from __future__ import annotations
 
@@ -21,6 +24,7 @@ import numpy as np
 
 MIN_AREA_PX = 6
 MERGE_PX = 55.0
+DOMINANCE_MIN = 4.0
 
 
 @dataclass(frozen=True)
@@ -68,8 +72,8 @@ def laser_mask(rgb: np.ndarray) -> np.ndarray:
             & ((b > g * 0.9) | ((r - g) > 60.0)))
 
 
-def _cluster_components(centroids: np.ndarray) -> list[list[int]]:
-    """Union-find components whose centroid distance is <= MERGE_PX."""
+def _merge_groups(centroids: np.ndarray, merge_px: float) -> list[list[int]]:
+    """Group component indices whose centroids are within ``merge_px``."""
     n = len(centroids)
     parent = list(range(n))
 
@@ -79,29 +83,42 @@ def _cluster_components(centroids: np.ndarray) -> list[list[int]]:
             i = parent[i]
         return i
 
-    def union(i: int, j: int) -> None:
-        ri, rj = find(i), find(j)
-        if ri != rj:
-            parent[rj] = ri
-
     for i in range(n):
         for j in range(i + 1, n):
-            if float(np.hypot(*(centroids[i] - centroids[j]))) <= MERGE_PX:
-                union(i, j)
+            if float(np.hypot(*(centroids[i] - centroids[j]))) <= merge_px:
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[rj] = ri
     groups: dict[int, list[int]] = {}
     for i in range(n):
         groups.setdefault(find(i), []).append(i)
     return list(groups.values())
 
 
+def _pick_two(spots: list[LaserSpot]) -> tuple[list[LaserSpot], str]:
+    """Return the two spot clusters to use, or a rejection reason."""
+    if len(spots) < 2:
+        return [], f"expected 2 laser spots, found {len(spots)}"
+    by_area = sorted(spots, key=lambda s: -s.area_px)
+    top_two = by_area[:2]
+    third = by_area[2] if len(by_area) > 2 else None
+    if third is not None and third.area_px * DOMINANCE_MIN > by_area[1].area_px:
+        return [], (f"expected 2 laser spots, found {len(spots)} "
+                    f"(third cluster not dominated: {third.area_px} vs "
+                    f"{by_area[1].area_px} px)")
+    return sorted(top_two, key=lambda s: (s.centroid_px[0], s.centroid_px[1])), ""
+
+
 def detect_dual_lasers(rgb: np.ndarray,
                        *,
                        min_area_px: int = MIN_AREA_PX,
                        merge_px: float = MERGE_PX) -> DualLaserDetection:
-    """Detect exactly two red laser spots and return their midpoint.
+    """Detect the two red laser spots and return their midpoint.
 
-    A frame with fewer or more than two clusters is rejected with ``ok=False``
-    and a reason; it never invents a midpoint from an ambiguous frame.
+    A frame with fewer than two clusters, or with more than two where the
+    largest two do not clearly dominate the rest, is rejected with
+    ``ok=False`` and no midpoint; it never invents a midpoint from an
+    ambiguous frame.
     """
     mask = laser_mask(rgb)
     mask_px = int(mask.sum())
@@ -113,53 +130,28 @@ def detect_dual_lasers(rgb: np.ndarray,
         return DualLaserDetection(False, "no red laser pixels", (), None, 0,
                                   mask_px)
 
-    # Re-cluster with the caller's merge radius when it differs from the
-    # pairwise union-find threshold used for the fast common case.
-    if merge_px == MERGE_PX:
-        groups = _cluster_components(centroids[components])
-    else:
-        comp_cent = centroids[components]
-        n_c = len(components)
-        parent = list(range(n_c))
-
-        def find(i: int) -> int:
-            while parent[i] != i:
-                parent[i] = parent[parent[i]]
-                i = parent[i]
-            return i
-
-        for i in range(n_c):
-            for j in range(i + 1, n_c):
-                if float(np.hypot(*(comp_cent[i] - comp_cent[j]))) <= merge_px:
-                    ri, rj = find(i), find(j)
-                    if ri != rj:
-                        parent[rj] = ri
-        grouped: dict[int, list[int]] = {}
-        for i in range(n_c):
-            grouped.setdefault(find(i), []).append(i)
-        groups = [[components[i] for i in g] for g in grouped.values()]
-
+    groups = _merge_groups(centroids[components], merge_px)
     spots: list[LaserSpot] = []
     for group in groups:
-        label_group = [components[i] for i in group] if merge_px == MERGE_PX else group
-        selected = np.isin(labels, label_group)
+        label_ids = [components[i] for i in group]
+        selected = np.isin(labels, label_ids)
         ys, xs = np.nonzero(selected)
         if xs.size == 0:
             continue
-        xs_min, xs_max = int(xs.min()), int(xs.max())
-        ys_min, ys_max = int(ys.min()), int(ys.max())
         spots.append(LaserSpot(
             centroid_px=(float(xs.mean()), float(ys.mean())),
             area_px=int(xs.size),
-            bbox_px=(xs_min, ys_min, xs_max - xs_min + 1, ys_max - ys_min + 1),
-            lobes=len(label_group),
+            bbox_px=(int(xs.min()), int(ys.min()),
+                     int(xs.max() - xs.min() + 1),
+                     int(ys.max() - ys.min() + 1)),
+            lobes=len(label_ids),
         ))
     spots.sort(key=lambda s: (s.centroid_px[0], s.centroid_px[1]))
-    n_spots = len(spots)
-    if n_spots != 2:
-        return DualLaserDetection(
-            False, f"expected 2 laser spots, found {n_spots}",
-            tuple(spots), None, n_spots, mask_px)
-    a, b = spots[0].centroid_px, spots[1].centroid_px
+    chosen, reason = _pick_two(spots)
+    if not chosen:
+        return DualLaserDetection(False, reason, tuple(spots), None,
+                                  len(spots), mask_px)
+    a, b = chosen[0].centroid_px, chosen[1].centroid_px
     midpoint = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
-    return DualLaserDetection(True, "ok", tuple(spots), midpoint, 2, mask_px)
+    return DualLaserDetection(True, "ok", tuple(chosen), midpoint,
+                              len(spots), mask_px)

@@ -44,7 +44,9 @@ stored aim ray.
 
 - [x] `chess_sim.laser_detect.detect_dual_lasers(rgb)` returns `ok=True`, two
       spot centroids and a midpoint for a frame with exactly two red clusters.
-- [x] It rejects 0, 1 or 3+ clusters with `ok=False` and no midpoint.
+- [x] It rejects 0, 1 or 3+ comparable clusters with `ok=False` and no
+      midpoint.  Smaller warm-background clusters (< 1/4 of the smaller laser
+      spot) are ignored; the rule is stated in `laser_detect.py`.
 - [x] Lobes of one spot within 55 px are merged; the cluster centroid is the
       plain mean of its mask pixels (same rule as the single-laser readout).
 - [x] `AppearanceConfig().finger_lasers` is `False`; scene has no laser geoms

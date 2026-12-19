@@ -68,6 +68,18 @@ def test_merges_lobes_of_one_spot_before_counting():
     assert det.spots[0].centroid_px[0] < det.spots[1].centroid_px[0]
 
 
+def test_ignores_small_warm_background_clusters():
+    image = np.full((480, 640, 3), 25, dtype=np.uint8)
+    cv2.circle(image, (180, 240), 9, (255, 0, 0), -1)
+    cv2.circle(image, (430, 300), 9, (255, 0, 0), -1)
+    # A small saturated-orange wood patch that also passes the colour mask.
+    cv2.rectangle(image, (560, 80), (564, 84), (191, 121, 32), -1)
+    det = laser_detect.detect_dual_lasers(image)
+    assert det.ok, det.reason
+    assert det.clusters == 3
+    assert det.midpoint_px == pytest.approx((305.0, 270.0), abs=0.6)
+
+
 @pytest.mark.parametrize("spots", [[], [(200, 240)], [(100, 100), (300, 300), (500, 200)]])
 def test_rejects_ambiguous_frames(spots):
     det = laser_detect.detect_dual_lasers(_synth(spots))
@@ -103,7 +115,7 @@ def test_sim_render_midpoint_matches_projected_axis():
             v = np.asarray(point, float) - cam_pos
             z = -float(v @ cam_R[:, 2])
             return (w / 2.0 + fy * float(v @ cam_R[:, 0]) / z,
-                    h / 2.0 + fy * float(v @ cam_R[:, 1]) / z)
+                    h / 2.0 - fy * float(v @ cam_R[:, 1]) / z)
 
         gid = m.body("so101:gripper").id
         origin = np.asarray(d.xpos[gid], float)

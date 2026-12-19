@@ -78,7 +78,7 @@ def _projector(model, data, camera: str, width: int, height: int):
         if z <= 1e-6:
             return None
         return (width / 2.0 + fy * float(v @ cam_R[:, 0]) / z,
-                height / 2.0 + fy * float(v @ cam_R[:, 1]) / z)
+                height / 2.0 - fy * float(v @ cam_R[:, 1]) / z)
 
     return project
 
