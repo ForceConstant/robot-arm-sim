@@ -40,22 +40,19 @@ JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 13.0, 10.0
 
 
 def physical_aim(label: str):
-    """Same-frame marker homography -> laser midpoint board mm (raw capture)."""
-    cap = None
-    for _ in range(4):
-        cap = g.post("/capture-view", {"label": label}, timeout=30)
-        if cap.get("name"):
-            break
-        time.sleep(0.9)
-    if not cap or not cap.get("name"):
-        return None, {"error": "capture refused", "last": cap}
-    path = ROOT / "live/captures" / f"{cap['name']}.jpg"
-    im = cv2.imread(str(path))
-    rgb = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+    """Same-frame marker homography -> laser midpoint board mm (bridge capture).
+
+    Use the bridge's raw /capture (not /capture-view): the latter rejects a
+    frame when marker corners jitter >1.5 px between two reads, which happens
+    with only two visible markers while the arm settles.  The bridge capture
+    is one frame, the same source used for the calibration sweep.
+    """
+    rgb, _payload = g.t50.capture()
+    rgb = np.asarray(rgb)
     dets = fiducials.detect_markers(rgb)
     ids = sorted(int(d.marker_id) for d in dets)
     if len(ids) < 2:
-        return None, {"markers": ids, "name": cap.get("name")}
+        return None, {"markers": ids}
     det = ov.detect_bloom_spots(rgb)
     cs = det["centers_px"]
     O, I = [], []
@@ -74,7 +71,7 @@ def physical_aim(label: str):
 
     b0, b1 = p2b(cs[0]), p2b(cs[1])
     mid = (b0 + b1) / 2.0
-    info = {"name": cap.get("name"), "markers": ids,
+    info = {"tag": label, "markers": ids,
             "centers_px": [[round(float(x), 1), round(float(y), 1)] for x, y in cs],
             "board_spots": [[round(float(x), 1), round(float(y), 1)]
                             for x, y in (b0, b1)],
