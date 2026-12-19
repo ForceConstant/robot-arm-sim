@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Approach the pawn on e5 with open jaws; save ANNOTATED /stream stills.
+
+Same motion as task61_approach_stills_20261219.py, but each still is taken from
+the live console /stream so it carries the overlay: the magenta *cmd* point
+(POST /aim target) and the yellow aim-ray reticle (/aim-point).  The /aim
+target is set to e5 before moving.  Jaws stay open; arm homes at the end.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path("/home/brian/robot-arm-sim")
+sys.path[:0] = [str(ROOT), str(ROOT / "live"), str(ROOT / "tools")]
+_s = importlib.util.spec_from_file_location(
+    "g", ROOT / "tools/task61_calibrated_grasp_gif_20261219.py")
+g = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(g)
+_sf = importlib.util.spec_from_file_location(
+    "fin", ROOT / "tools/task61_calibrated_grasp_final_20261219.py")
+fin = importlib.util.module_from_spec(_sf)
+_sf.loader.exec_module(fin)
+
+TARGET = np.array([14.0, 14.0])       # e5 centre, board mm
+Z_GRASP = 15.0
+OUT = ROOT / "reports/task61_approach_e5_annotated_20261219"
+
+
+def grab_annotated(name: str, tip, entries: list) -> None:
+    """One annotated frame from the console MJPEG stream."""
+    tmp = Path("/tmp/openclaw/task61_grab")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    tmp.mkdir(parents=True)
+    stop = tmp / "stream.stop"
+    proc = subprocess.Popen(
+        [str(ROOT / ".venv/bin/python"), str(ROOT / "tools/stream_capture_child.py"),
+         "--console", g.C, "--frames-dir", str(tmp / "frames"),
+         "--manifest", str(tmp / "manifest.json"), "--stop-file", str(stop)],
+        cwd=str(ROOT))
+    frames = sorted((tmp / "frames").glob("f*.jpg")) if (tmp / "frames").exists() else []
+    deadline = time.time() + 25.0
+    while time.time() < deadline:
+        frames = sorted((tmp / "frames").glob("f*.jpg"))
+        if len(frames) >= 4:
+            break
+        time.sleep(0.2)
+    stop.write_text("stop\n")
+    try:
+        proc.wait(timeout=10)
+    except Exception:
+        proc.kill()
+    frames = sorted((tmp / "frames").glob("f*.jpg"))
+    if not frames:
+        print("NO STREAM FRAMES for", name, flush=True)
+        return
+    src = frames[-1]
+    shutil.copyfile(src, OUT / f"{name}.jpg")
+    ap = g.get("/aim-point")
+    aim = g.get("/aim")
+    entries.append({"name": name,
+                    "tip": [round(float(v), 2) for v in tip],
+                    "pose": g.pose().get("joints_deg"),
+                    "stream_frames": len(frames),
+                    "aim_set": aim,
+                    "aim_point": {k: ap.get(k) for k in
+                                  ("ok", "reason", "aim_pixel", "aim_board_mm",
+                                   "tip_pixel", "offset_px")}})
+    print("STILL", name, "tip", tip, "frames", len(frames),
+          "aim_ok", ap.get("ok"), "aim_px", ap.get("aim_pixel"),
+          "board", ap.get("aim_board_mm"), flush=True)
+
+
+def colour_counts(path: Path) -> dict:
+    """Count pixels near the overlay's MAGENTA (cmd) and AIM_RAY colours."""
+    img = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB).astype(np.int16)
+    out = {}
+    for label, rgb in (("cmd_magenta", (255, 60, 235)),
+                       ("aim_yellow", (0, 235, 255))):
+        d = np.abs(img - np.array(rgb, np.int16)).max(axis=2)
+        out[label] = int((d <= 60).sum())
+    return out
+
+
+def contact_sheet(names: list, entries: list):
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/TTF/DejaVuSans.ttf", 20)
+        bold = ImageFont.truetype("/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", 22)
+    except OSError:
+        font = bold = ImageFont.load_default()
+    tiles = []
+    for name in names:
+        p = OUT / f"{name}.jpg"
+        if not p.exists():
+            continue
+        im = Image.open(p).convert("RGB")
+        im = im.resize((int(im.width * 360 / im.height), 360),
+                       Image.Resampling.LANCZOS)
+        e = next((x for x in entries if x["name"] == name), {})
+        tiles.append((name, e, im))
+    if not tiles:
+        return
+    tw, th = tiles[0][2].size
+    cols = min(3, len(tiles))
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw, rows * (th + 42)), (12, 14, 18))
+    dr = ImageDraw.Draw(sheet)
+    for i, (name, e, im) in enumerate(tiles):
+        x, y = (i % cols) * tw, (i // cols) * (th + 42)
+        sheet.paste(im, (x, y + 42))
+        dr.text((x + 8, y + 8),
+                f"{name}  tip=({e.get('tip', ['?'])[0]}, {e.get('tip', ['?'])[1]}, "
+                f"{e.get('tip', ['?'])[2]}) mm",
+                fill=(235, 240, 245), font=bold)
+    sheet.save(OUT / "approach_sheet.jpg", quality=90)
+    print("SHEET", OUT / "approach_sheet.jpg", sheet.size, flush=True)
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    b = g.bridge()
+    print("START", b.get("mode"), b.get("fault"), b.get("joints"), flush=True)
+    if b.get("mode") != "REMOTE" or b.get("fault"):
+        print("ABORT bridge not ready")
+        return 1
+    print("POST /aim", TARGET, flush=True)
+    print(g.post("/aim", {"x_mm": float(TARGET[0]), "y_mm": float(TARGET[1]),
+                          "z_mm": Z_GRASP, "label": "pawn@e5"}), flush=True)
+    g.jaw(100.0, "open jaws")
+    entries = []
+    try:
+        hold_x, hold_y = float(TARGET[0]), float(TARGET[1])
+        print("\n[leg] approach e5 z80", flush=True)
+        g.move_leg({"mode": "xyz", "x_mm": hold_x, "y_mm": hold_y,
+                    "z_mm": 80.0, "tolerance_mm": 3.0,
+                    "min_tip_z_mm": 35.0}, "approach e5 z80",
+                   min_path_z=30.0)
+        grab_annotated("0_z80", g.pose()["tip_mm"], entries)
+        for name, z, floor in (("1_z60", 60.0, 35.0), ("2_z40", 40.0, 28.0),
+                               ("3_z25", 25.0, 18.0), ("4_z15", 15.0, 10.0)):
+            print(f"\n[leg] descend z{z:g}", flush=True)
+            g.move_leg({"mode": "xyz", "x_mm": hold_x, "y_mm": hold_y,
+                        "z_mm": z, "tolerance_mm": 3.0,
+                        "min_tip_z_mm": max(10.0, floor)},
+                       f"descend z{z:g}", min_path_z=floor - 2.0)
+            grab_annotated(name, g.pose()["tip_mm"], entries)
+    except Exception as exc:                      # noqa: BLE001
+        print("ABORT:", type(exc).__name__, exc, flush=True)
+    finally:
+        for e in entries:
+            p = OUT / f"{e['name']}.jpg"
+            if p.exists():
+                e["colours"] = colour_counts(p)
+                print("COLOURS", e["name"], e["colours"], flush=True)
+        (OUT / "approach.json").write_text(json.dumps(entries, indent=2) + "\n")
+        try:
+            p = subprocess.run([str(ROOT / ".venv/bin/python"),
+                                str(ROOT / "tools/home_arm.py"),
+                                "--reason", "task61 approach stills annotated"],
+                               cwd=str(ROOT), capture_output=True, text=True,
+                               timeout=180)
+            print((p.stdout + p.stderr).strip()[-300:], flush=True)
+        except Exception as exc:
+            print("home failed", exc, flush=True)
+        try:
+            names = [e["name"] for e in entries]
+            contact_sheet(names, entries)
+        except Exception as exc:
+            print("sheet failed", exc, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
