@@ -201,10 +201,17 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--frames", type=Path, default=FRAMES)
     ap.add_argument("--no-move", action="store_true")
+    ap.add_argument("--center", nargs=2, type=float, default=list(D5),
+                    metavar=("X_MM", "Y_MM"))
+    ap.add_argument("--heights", default=",".join(f"{h:g}" for h in HEIGHTS))
+    ap.add_argument("--tag-prefix", default="d5")
+    ap.add_argument("--append", action="store_true")
     args = ap.parse_args()
     OUT, FRAMES = args.out, args.frames
+    heights = [float(v) for v in args.heights.split(",") if v.strip()]
+    prefix = args.tag_prefix
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    if not args.no_move and OUT.exists():
+    if not args.no_move and OUT.exists() and not args.append:
         OUT.unlink()
     b, j, _ = joint_state()
     print("[start] bridge", b.get("mode"), "armed", b.get("armed"),
@@ -263,22 +270,24 @@ def main():
         OUT.write_text(json.dumps(data, indent=2) + "\n")
 
     try:
-        x, y = D5
+        x, y = args.center
         ok = do_move({"mode": "xyz", "x_mm": x, "y_mm": y,
-                      "z_mm": HEIGHTS[0], "tolerance_mm": 4.0,
-                      "min_tip_z_mm": 35.0}, "d5 z85",
+                      "z_mm": heights[0], "tolerance_mm": 4.0,
+                      "min_tip_z_mm": 35.0}, f"{prefix} z{heights[0]:g}",
                      min_z=35.0, min_path_z=30.0)
         if ok:
-            append(measure("d5_z85", "d5", HEIGHTS[0]))
-            for z in HEIGHTS[1:]:
+            append(measure(f"{prefix}_z{heights[0]:g}".replace(".", "p"),
+                            prefix, heights[0]))
+            for z in heights[1:]:
                 minz = 20.0 if z <= GRASP_Z + 0.5 else 22.0
-                ok = rel_dz(z, f"d5 rel z{z:g}", floor=minz)
+                ok = rel_dz(z, f"{prefix} rel z{z:g}", floor=minz)
                 if ok:
-                    append(measure(f"d5_z{z:g}".replace(".", "p"), "d5", z))
+                    append(measure(f"{prefix}_z{z:g}".replace(".", "p"),
+                                    prefix, z))
                 save_legs()
                 if not ok:
                     break
-        rel_dz(60.0, "d5 rel up z60", floor=20.0)
+        rel_dz(60.0, f"{prefix} rel up z60", floor=20.0)
         save_legs()
     except Exception:
         print("[EXCEPTION]", traceback.format_exc(), flush=True)
