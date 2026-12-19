@@ -78,25 +78,12 @@ def main() -> int:
     g.jaw(100.0, "open jaws")
     entries = []
     try:
-        ap = g.aim_to(TARGET, tol=1.5, max_steps=6)
-        print("high aim", ap.get("aim_board_mm"), ap.get("final_error_mm"), flush=True)
+        # Use the same raw-capture physical aim correction as the grasp work;
+        # the live aim_point mode is refused when its small z step overshoots.
+        fin.TARGET = TARGET
         z_hold = round(float(g.pose()["tip_mm"][2]), 2)
-        for i in range(3):
-            P, info = fin.physical_aim(f"high_phys_{i}")
-            print("physical high", None if P is None else P.round(2).tolist(),
-                  info, flush=True)
-            if P is None:
-                break
-            err = float(np.linalg.norm(P - TARGET))
-            if err <= 2.5:
-                break
-            delta = (TARGET - P) * 0.8
-            tip = g.pose()["tip_mm"]
-            g.move_leg({"mode": "xyz",
-                        "x_mm": round(float(tip[0] + delta[0]), 2),
-                        "y_mm": round(float(tip[1] + delta[1]), 2),
-                        "z_mm": z_hold, "tolerance_mm": 3.0,
-                        "min_tip_z_mm": 20.0}, f"aim high {i}", min_path_z=20.0)
+        ok, P = fin.align_physical(z_hold, max_iters=6, gain=0.8, tol=2.5)
+        print("align result", ok, None if P is None else P.round(2).tolist(), flush=True)
         tip = g.pose()["tip_mm"]
         hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
         save_still("0_aligned_high", tip, entries)
