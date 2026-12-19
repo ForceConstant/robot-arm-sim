@@ -1,0 +1,54 @@
+{
+  "schema": "dual-finger-laser-live-overlay/1",
+  "capture": "live/captures/20261219T134238005_dual_laser_aim.jpg",
+  "detection": {
+    "centers_px": [
+      [
+        79.8,
+        174.21
+      ],
+      [
+        67.13,
+        337.07
+      ]
+    ],
+    "counts": [
+      9436,
+      12396
+    ],
+    "mask_px": 21832
+  },
+  "midpoint_px": [
+    73.47,
+    255.64
+  ],
+  "board_spots_mm": [
+    [
+      -5.14,
+      -14.62
+    ],
+    [
+      33.48,
+      -15.11
+    ]
+  ],
+  "board_midpoint_mm": [
+    14.33,
+    -14.87
+  ],
+  "markers": [
+    22,
+    23,
+    26,
+    35
+  ],
+  "joints_deg": {
+    "shoulder_pan": -12.31,
+    "shoulder_lift": -11.91,
+    "elbow_flex": 5.76,
+    "wrist_flex": 98.07,
+    "wrist_roll": 0.18,
+    "gripper": 39.29
+  },
+  "annotated": "reports/dual_finger_lasers_20261219/live_aim_20261219_134238.png"
+}
