@@ -35,8 +35,8 @@ _so.loader.exec_module(ov)
 # Base centre of the pawn measured from the pre-grasp raw frame (marker
 # homography; the pawn is on e6 but sits ~7 mm toward the left edge).
 TARGET = np.array([6.6, 39.7])       # board mm, physical pawn centre
-OUT = ROOT / "reports/task61_grasp_e6_final_20261219"
-JAW_OPEN, JAW_CLOSE, Z_GRASP = 64.0, 13.0, 15.0
+OUT = ROOT / "reports/task61_grasp_e6_final2_20261219"
+JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 13.0, 15.0
 
 
 def physical_aim(label: str):
