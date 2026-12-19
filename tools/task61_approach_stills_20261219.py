@@ -78,15 +78,22 @@ def main() -> int:
     g.jaw(100.0, "open jaws")
     entries = []
     try:
-        # Use the same raw-capture physical aim correction as the grasp work;
-        # the live aim_point mode is refused when its small z step overshoots.
-        fin.TARGET = TARGET
-        z_hold = round(float(g.pose()["tip_mm"][2]), 2)
-        ok, P = fin.align_physical(z_hold, max_iters=6, gain=0.8, tol=2.5)
-        print("align result", ok, None if P is None else P.round(2).tolist(), flush=True)
-        tip = g.pose()["tip_mm"]
-        hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
-        save_still("0_aligned_high", tip, entries)
+        # Direct Cartesian approach to the e5 square centre at z80 (clearance
+        # checked), then descend in absolute xyz steps holding the target xy.
+        hold_x, hold_y = float(TARGET[0]), float(TARGET[1])
+        print("\n[leg] approach e5 z80", flush=True)
+        g.move_leg({"mode": "xyz", "x_mm": hold_x, "y_mm": hold_y,
+                    "z_mm": 80.0, "tolerance_mm": 3.0,
+                    "min_tip_z_mm": 35.0}, "approach e5 z80",
+                   min_path_z=30.0)
+        save_still("0_z80", g.pose()["tip_mm"], entries)
+        try:
+            fin.TARGET = TARGET
+            ok, P = fin.align_physical(80.0, max_iters=2, gain=0.5, tol=2.5)
+            print("align at z80", ok, None if P is None else P.round(2).tolist(), flush=True)
+            save_still("0b_aligned_high", g.pose()["tip_mm"], entries)
+        except Exception as exc:
+            print("align z80 skipped:", str(exc)[:200], flush=True)
         for name, z, floor in (("1_z60", 60.0, 35.0), ("2_z40", 40.0, 28.0),
                                ("3_z25", 25.0, 18.0), ("4_z15", 15.0, 10.0)):
             print(f"\n[leg] descend z{z:g}", flush=True)
@@ -94,10 +101,7 @@ def main() -> int:
                         "z_mm": z, "tolerance_mm": 3.0,
                         "min_tip_z_mm": max(10.0, floor)},
                        f"descend z{z:g}", min_path_z=floor - 2.0)
-            tip = g.pose()["tip_mm"]
-            if z <= 40.0:
-                hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
-            save_still(name, tip, entries)
+            save_still(name, g.pose()["tip_mm"], entries)
     except Exception as exc:                      # noqa: BLE001
         print("ABORT:", type(exc).__name__, exc, flush=True)
     finally:
