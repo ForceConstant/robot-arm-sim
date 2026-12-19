@@ -34,8 +34,8 @@ _so.loader.exec_module(ov)
 
 # Base centre of the pawn measured from the pre-grasp raw frame (marker
 # homography; the pawn is on e6 but sits ~7 mm toward the left edge).
-TARGET = np.array([-1.0, 39.0])       # board mm, pawn lying centre (rectified)
-OUT = ROOT / "reports/task61_grasp_e6_final4_20261219"
+TARGET = np.array([2.2, 35.4])        # current pawn centre (post-nudge final4 frame)
+OUT = ROOT / "reports/task61_grasp_e6_final5_20261219"
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 13.0, 10.0
 
 
@@ -158,7 +158,7 @@ def main() -> int:
                        f"descend z{z:g}", min_path_z=floor - 2.0)
             log.setdefault("descent", []).append({"z": z, "tip": g.pose()["tip_mm"]})
             save()
-        ok40, P40 = align_physical(40.0, max_iters=3, gain=0.8, tol=2.5)
+        ok40, P40 = align_physical(40.0, max_iters=4, gain=1.4, tol=2.5)
         log["align_z40"] = {"ok": ok40,
                             "P": None if P40 is None else P40.round(2).tolist()}
         save()
@@ -174,6 +174,14 @@ def main() -> int:
                        f"descend z{z:g}", min_path_z=floor - 2.0)
             log.setdefault("descent", []).append({"z": z, "tip": g.pose()["tip_mm"]})
             save()
+            if z > Z_GRASP + 1:
+                okz, Pz = align_physical(z, max_iters=2, gain=1.4, tol=2.8)
+                log.setdefault("align_lower", []).append(
+                    {"z": z, "ok": okz, "P": None if Pz is None else Pz.round(2).tolist()})
+                save()
+                tip = g.pose()["tip_mm"]
+                hold_x, hold_y = round(float(tip[0]), 2), round(float(tip[1]), 2)
+                print(f"after align z{z:g}: hold", hold_x, hold_y, flush=True)
         p_grasp = g.pose()
         log["at_grasp"] = {"tip": p_grasp["tip_mm"],
                            "joints": p_grasp["joints_deg"]}
