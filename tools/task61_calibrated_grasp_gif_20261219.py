@@ -80,58 +80,61 @@ def joints():
 
 
 class Recorder:
-    """Persistent cv2 reader on the console's annotated MJPEG stream."""
+    """Separate-process capture of the console's annotated MJPEG stream."""
 
-    def __init__(self):
-        self.frames = []
-        self.times = []
-        self.stop = False
-        self.cap = None
+    def __init__(self, out_dir: Path):
+        self.out_dir = out_dir
+        self.frames_dir = out_dir / "stream_frames"
+        self.manifest = out_dir / "stream_manifest.json"
+        self.stop_file = out_dir / "stream.stop"
+        self.proc = None
         self.error = None
-        self.thread = threading.Thread(target=self._run, daemon=True)
 
     def start(self):
-        self.thread.start()
-
-    def _run(self):
-        try:
-            self.cap = cv2.VideoCapture(C + "/stream")
-            if not self.cap.isOpened():
-                self.error = "stream not opened"
-                return
-            while not self.stop:
-                ok, img = self.cap.read()
-                if not ok or img is None:
-                    break
-                self.frames.append(img.copy())
-                self.times.append(time.time())
-        except Exception as exc:                      # noqa: BLE001
-            self.error = f"{type(exc).__name__}: {exc}"
+        self.frames_dir.mkdir(parents=True, exist_ok=True)
+        if self.stop_file.exists():
+            self.stop_file.unlink()
+        cmd = [str(ROOT / ".venv/bin/python"),
+               str(ROOT / "tools/stream_capture_child.py"),
+               "--console", C,
+               "--frames-dir", str(self.frames_dir),
+               "--manifest", str(self.manifest),
+               "--stop-file", str(self.stop_file)]
+        self.proc = subprocess.Popen(cmd, cwd=str(ROOT))
+        for _ in range(30):
+            if self.manifest.exists() or len(list(self.frames_dir.glob("f*.jpg"))) >= 2:
+                break
+            time.sleep(0.2)
 
     def stop_rec(self, mp4: Path):
-        self.stop = True
-        try:
-            if self.cap is not None:
-                self.cap.release()
-        except Exception:
-            pass
-        self.thread.join(timeout=6)
-        n = len(self.frames)
-        if n > 1 and self.times[-1] > self.times[0]:
-            fps = (n - 1) / (self.times[-1] - self.times[0])
-        else:
-            fps = 4.0
+        self.stop_file.write_text("stop\n")
+        if self.proc is not None:
+            try:
+                self.proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.error = "recorder child did not stop"
+        info = {"frames": 0, "fps": 4.0, "elapsed_s": 0.0}
+        if self.manifest.exists():
+            try:
+                info.update(json.loads(self.manifest.read_text()))
+            except Exception as exc:                  # noqa: BLE001
+                self.error = f"manifest: {exc}"
+        n = int(info.get("frames", 0))
+        fps = float(info.get("fps", 4.0) or 4.0)
         if n:
-            h, w = self.frames[0].shape[:2]
+            first = cv2.imread(str(self.frames_dir / "f00000.jpg"))
+            h, w = first.shape[:2]
             mp4.parent.mkdir(parents=True, exist_ok=True)
             wr = cv2.VideoWriter(str(mp4), cv2.VideoWriter_fourcc(*"mp4v"),
-                                 float(fps), (w, h))
-            for f in self.frames:
-                wr.write(f)
+                                 fps, (w, h))
+            for i in range(n):
+                fr = cv2.imread(str(self.frames_dir / f"f{i:05d}.jpg"))
+                if fr is not None:
+                    wr.write(fr)
             wr.release()
-        return {"frames": n, "fps": round(float(fps), 2),
-                "seconds": round(self.times[-1] - self.times[0], 2)
-                if n > 1 else 0.0, "mp4": str(mp4), "error": self.error}
+        info.update({"mp4": str(mp4), "error": self.error})
+        return info
 
 
 def clearance_or_abort(start, target, label, min_path_z=None):
@@ -255,6 +258,10 @@ def main():
     log = {"schema": "task61-grasp/1", "target_mm": list(TARGET),
            "z_grasp_mm": Z_GRASP, "jaw_open": JAW_OPEN, "jaw_close": JAW_CLOSE,
            "events": []}
+
+    def save_log():
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "grasp_log.json").write_text(json.dumps(log, indent=2) + "\n")
     b = bridge()
     print("START", {k: b.get(k) for k in ("mode", "fault", "error")},
           "jaw", b["joints"].get("gripper"), "tip", tip(), flush=True)
@@ -282,42 +289,58 @@ def main():
     # Open the jaws from the carried 39.3 to the open command for a pawn.
     jaw(JAW_OPEN, "open jaws")
     log["events"].append({"event": "open", "jaw": JAW_OPEN})
+    save_log()
 
-    rec = Recorder()
+    rec = Recorder(out_dir)
     rec.start()
     time.sleep(1.0)
     mp4 = out_dir / "grasp_e6.mp4"
     try:
         # 1) Put the calibrated aim point on e6 at the current high pose.
-        aim_to(TARGET, tol=2.0, max_steps=5)
+        # The 4-marker frame here is the trustworthy one; do NOT re-run
+        # aim_point lower where fewer markers give a shifted board frame.
+        ap_high = aim_to(TARGET, tol=2.0, max_steps=8)
         p0 = pose()
-        print("after high aim", p0["tip_mm"], p0["joints_deg"], flush=True)
-        log["aim_high"] = {"tip": p0["tip_mm"], "joints": p0["joints_deg"]}
+        ab = ap_high.get("aim_board_mm")
+        aim_err = (math.hypot(TARGET[0] - float(ab[0]),
+                              TARGET[1] - float(ab[1]))
+                   if ab is not None else float("inf"))
+        print("after high aim", p0["tip_mm"], p0["joints_deg"],
+              "aim", ab, "err", round(aim_err, 2), flush=True)
+        log["aim_high"] = {"tip": p0["tip_mm"], "joints": p0["joints_deg"],
+                           "aim_board_mm": ab, "error_mm": round(aim_err, 2)}
         log["events"].append({"event": "aim_high", "tip": p0["tip_mm"]})
+        save_log()
+        if aim_err > 2.5:
+            raise RuntimeError(f"high aim did not converge: {aim_err:.2f} mm")
 
-        # 2) Descend in column to observation height 40 mm.
-        for z, floor in ((80.0, 35.0), (60.0, 30.0), (40.0, 28.0)):
-            rel_to(z, f"descend z{z:g}", floor)
-        log["events"].append({"event": "at_z40", "tip": tip()})
-
-        # 3) Re-centre the calibrated aim point at z40 (small correction).
-        ap = aim_to(TARGET, tol=2.0, max_steps=4)
-        log["aim_z40"] = ap
-        print("at z40: aim", ap.get("aim_board_mm"), "tip", tip(), flush=True)
-
-        # 4) Descend the final column to grasp height, keeping current xy.
-        for z, floor in ((30.0, 20.0), (22.0, 16.0), (Z_GRASP, 12.0)):
-            rel_to(z, f"descend z{z:g}", floor)
+        # 2) Descend in the column with ABSOLUTE xyz targets, holding the
+        # tip x/y that put the calibrated aim on e6.  (The earlier run used
+        # rel legs and then a low-height aim_point; both let the aim drift
+        # 3-11 mm away from e6.)
+        hold_x = round(float(p0["tip_mm"][0]), 2)
+        hold_y = round(float(p0["tip_mm"][1]), 2)
+        for z, floor in ((60.0, 35.0), (40.0, 28.0), (28.0, 20.0),
+                         (20.0, 14.0), (Z_GRASP, 10.0)):
+            label = f"descend xyz z{z:g}"
+            print(f"\n[leg] {label}: ({hold_x}, {hold_y}, {z})", flush=True)
+            move_leg({"mode": "xyz", "x_mm": hold_x, "y_mm": hold_y,
+                      "z_mm": z, "tolerance_mm": 3.0,
+                      "min_tip_z_mm": max(10.0, floor)},
+                     label, min_path_z=floor - 2.0)
+            log.setdefault("descent", []).append({"z": z, "tip": tip()})
+            save_log()
         p1 = pose()
         ap1 = get("/aim-point")
         print("at grasp z:", p1["tip_mm"], "aim", ap1.get("aim_board_mm"),
-              "err", ap1.get("reason"), flush=True)
+              "frame", ap1.get("frame_source"), flush=True)
         log["at_grasp"] = {"tip": p1["tip_mm"], "joints": p1["joints_deg"],
                            "aim_board_mm": ap1.get("aim_board_mm"),
                            "aim_pixel": ap1.get("aim_pixel"),
                            "frame_source": ap1.get("frame_source"),
                            "frame_meas_age_s": ap1.get("frame_meas_age_s")}
         log["events"].append({"event": "at_grasp", "tip": p1["tip_mm"]})
+        save_log()
 
         # 5) Slow close, so the stream shows the grasp moment.
         print("\nSLOW CLOSE", flush=True)
@@ -332,14 +355,22 @@ def main():
         log["jaw_after_close"] = bridge()["joints"]["gripper"]
         print("jaw after close", log["jaw_after_close"], flush=True)
         log["events"].append({"event": "close"})
+        save_log()
 
-        # 6) Lift in three vertical legs.
+        # 6) Lift in three vertical legs (absolute xyz keeps xy steady).
         for z, floor in ((30.0, 12.0), (45.0, 12.0), (60.0, 12.0)):
-            rel_to(z, f"lift z{z:g}", floor)
+            label = f"lift xyz z{z:g}"
+            print(f"\n[leg] {label}: ({hold_x}, {hold_y}, {z})", flush=True)
+            move_leg({"mode": "xyz", "x_mm": hold_x, "y_mm": hold_y,
+                      "z_mm": z, "tolerance_mm": 3.0,
+                      "min_tip_z_mm": 10.0}, label, min_path_z=10.0)
+            log.setdefault("lift", []).append({"z": z, "tip": tip()})
+            save_log()
         p2 = pose()
         log["lifted"] = {"tip": p2["tip_mm"], "joints": p2["joints_deg"]}
         log["events"].append({"event": "lifted", "tip": p2["tip_mm"]})
         print("LIFTED", p2["tip_mm"], p2["joints_deg"], flush=True)
+        save_log()
     except Exception as exc:                          # noqa: BLE001
         log["error"] = f"{type(exc).__name__}: {exc}"
         print("ABORT:", log["error"], flush=True)
@@ -348,6 +379,7 @@ def main():
             log["abort_joints"] = bridge().get("joints")
         except Exception:
             pass
+        save_log()
     finally:
         info = rec.stop_rec(mp4)
         log["recording"] = info
@@ -367,8 +399,7 @@ def main():
         log["final"] = {"tip": tip(), "joints": bridge().get("joints"),
                         "mode": bridge().get("mode"), "fault": bridge().get("fault"),
                         "error": bridge().get("error")}
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "grasp_log.json").write_text(json.dumps(log, indent=2) + "\n")
+        save_log()
         print("LOG", out_dir / "grasp_log.json", flush=True)
     return 0 if not log.get("error") else 2
 
