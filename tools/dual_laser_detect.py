@@ -97,7 +97,7 @@ def _nearest_pair(det_spots, gt_spots):
 
 
 def annotate(frame: np.ndarray, det: laser_detect.DualLaserDetection,
-             subtitle: str = "") -> Image.Image:
+             subtitle: str = "", note: str = "") -> Image.Image:
     """Full frame + 2x zoom around the midpoint, with spot/midpoint marks."""
     base = Image.fromarray(np.asarray(frame, dtype=np.uint8)).convert("RGB")
     if not det.ok or det.midpoint_px is None:
@@ -126,24 +126,27 @@ def annotate(frame: np.ndarray, det: laser_detect.DualLaserDetection,
     draw.text((mx + 18, my + 16), "midpoint", fill=(255, 230, 0),
               font=label_font)
 
-    # left panel: full annotated frame
+    # left panel: full annotated frame; right panel: 2x crop + numbers
     w, h = base.size
     header = 48
-    canvas = Image.new("RGB", (w + 520, h + header + 16), (12, 14, 18))
+    margin = 20
+    zoom_w = 520
+    cw, ch = 260, 195
+    canvas = Image.new("RGB", (w + margin * 2 + zoom_w,
+                               max(h + header + 16, header + 2 * ch + 170)),
+                       (12, 14, 18))
     cd = ImageDraw.Draw(canvas)
     cd.text((12, 10), "Dual finger-laser midpoint detection",
             fill=(235, 240, 245), font=_font(20, bold=True))
     cd.text((12, 31), subtitle, fill=(150, 170, 190), font=_font(13))
     canvas.paste(base, (0, header))
 
-    # right panel: 2x crop centred on the midpoint
-    cw, ch = 260, 195
     x0 = int(round(min(max(mx - cw / 2, 0), max(w - cw, 0))))
     y0 = int(round(min(max(my - ch / 2, 0), max(h - ch, 0))))
     crop = base.crop((x0, y0, min(w, x0 + cw), min(h, y0 + ch)))
     zoom = crop.resize((int(crop.width * 2.0), int(crop.height * 2.0)),
                        Image.Resampling.NEAREST)
-    zx, zy = w + 20, header
+    zx, zy = w + margin, header
     canvas.paste(zoom, (zx, zy))
     cd.rectangle([zx, zy, zx + zoom.width, zy + zoom.height],
                  outline=(70, 85, 100), width=1)
@@ -156,6 +159,8 @@ def annotate(frame: np.ndarray, det: laser_detect.DualLaserDetection,
             fill=(0, 255, 255), font=_font(15))
     cd.text((zx, ty + 52), f"midpoint: ({mid[0]:.1f}, {mid[1]:.1f}) px",
             fill=(255, 230, 0), font=_font(16, bold=True))
+    if note:
+        cd.text((zx, ty + 86), note, fill=(150, 170, 190), font=_font(13))
     return canvas
 
 
@@ -223,7 +228,13 @@ def simulate(gap_mm: float, out_dir: Path):
         subtitle = (f"wrist camera {w}x{h} | gap {gap_mm:.1f} mm | "
                     f"detector: red laser mask, 8-conn clusters, merge "
                     f"{laser_detect.MERGE_PX:.0f} px")
-        annotated = annotate(frame, det, subtitle)
+        note = ""
+        if det.ok:
+            note = ("midpoint vs projected tool axis: "
+                    f"{report['midpoint_error_vs_axis_px']:.2f} px | "
+                    "vs GT spot midpoint: "
+                    f"{report['midpoint_error_vs_gt_px']:.2f} px")
+        annotated = annotate(frame, det, subtitle, note)
         annotated.save(out_dir / "annotated.png")
         if det.ok:
             report["midpoint_error_vs_axis_px"] = round(
