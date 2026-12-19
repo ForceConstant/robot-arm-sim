@@ -14,8 +14,10 @@ from __future__ import annotations
 import mujoco
 import numpy as np
 
-from . import gripper
-from .aim_laser import TIP_DEPTH_M
+from . import gripper, tool_frames
+
+# Measured gripper origin -> tip centre (docs/TIP_FRAME_CONVENTION.md).
+TIP_DEPTH_M = tool_frames.TIP_DEPTH_MM / 1000.0
 
 LEFT = "finger_laser_left"
 RIGHT = "finger_laser_right"
