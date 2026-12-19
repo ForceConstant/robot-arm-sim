@@ -435,7 +435,11 @@ class TargetDetector:
             try:
                 ax, ay = float(aim_xy[0]), float(aim_xy[1])
                 az = float(aim_xy[2]) if len(aim_xy) > 2 else 0.0
-                uv = self.board.project(solution, (ax, ay), az)
+                # Display-only marker: drawn on the board plane (z=0) so the
+                # commanded target can be compared directly with the laser
+                # midpoint / aim-ray board readouts.  The stored z_mm stays
+                # the commanded height and is kept in the result.
+                uv = self.board.project(solution, (ax, ay), 0.0)
                 result["aim"] = {
                     "x_mm": round(ax, 1), "y_mm": round(ay, 1), "z_mm": round(az, 1),
                     "uv": [round(float(uv[0]), 2), round(float(uv[1]), 2)],
