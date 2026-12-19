@@ -1,8 +1,16 @@
 {
   "schema": "aim-ray/1",
-  "date": "2026-12-16",
-  "source": "reports/task59_aim_ray_fit_20261216.json",
-  "method": "Least-squares fit of one fixed camera-frame line to the laser-in-jaw dot at 10 poses (d5, tip heights 22-85 mm, two sweeps): 2 lateral + 2 direction dof. Perpendicular residual RMS 1.82 mm; board-plane residual 0.6-2.6 mm (leave-one-out 0.7-3.4 mm). The line crosses the tool z axis at z = -105 mm (jaw tip is -110.45 mm) and is tilted 7.4 deg.",
-  "origin_tool_mm": [-12.694, -2.189, 0.0],
-  "direction_tool": [0.11981, 0.04612, -0.99172]
+  "date": "2026-12-19",
+  "source": "reports/task61_dual_laser_aim_fit_20261219.json",
+  "method": "Least-squares fit of one fixed camera-frame line to the dual finger-laser midpoint at 10 poses (midpoint averaged in board mm; 2 lateral + 2 direction dof). Perp residual RMS 1.41 mm; board-plane residuals [0.13, 1.88, 0.69, 2.48, 1.39, 0.54, 1.8, 1.32, 1.58, 0.38] mm. Replaces the 2026-12-16 single-laser fit.",
+  "origin_tool_mm": [
+    -5.627,
+    4.511,
+    0.0
+  ],
+  "direction_tool": [
+    0.04747,
+    -0.02959,
+    -0.99843
+  ]
 }
