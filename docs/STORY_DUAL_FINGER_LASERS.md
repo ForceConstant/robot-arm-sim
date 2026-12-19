@@ -71,6 +71,26 @@ stored aim ray.
    the detector must report one cluster (no midpoint), so calibration uses a
    declared open gap.
 
+## Result (step 1 run, 2026-12-19, BC-250)
+
+- Sim recovery pose, fingertip gap 38.0 mm, wrist camera 640x480; render ran on
+  the BC-250 (`MUJOCO_GL=egl`).
+- Detected spots: (269.3, 95.5) px area 386 and (366.0, 130.0) px area 351
+  (two clusters, no dominance/ambiguity rejection).
+- Detected midpoint: (317.64, 112.76) px.  Ground-truth spot midpoint
+  (318.14, 112.76) px -> **0.49 px**; projected 3D tool-axis point on the board
+  (318.88, 113.03) px -> **1.27 px**.
+- Note the small difference between those two references: the midpoint of the
+  two projected spot pixels is not identical to the projection of the 3D
+  midpoint when the spots sit at different camera depths.  The board-mm
+  midpoint via a same-frame homography is the calibration quantity (next step).
+- Detector mask on all 10 task-59 live sweep frames: the added red-hue band
+  kept 100% of the live mask pixels (hue 0-18 deg from red); sim wood is ~32 deg
+  and is excluded.
+- `tests/test_finger_lasers.py`: 9 passed on the BC-250.
+- Evidence: `reports/dual_finger_lasers_20261219/{annotated.png,wrist_raw.png,report.json}`;
+  attached to Chess Robot Arm #61.
+
 ## Where the code lives
 
 - `chess_sim/finger_lasers.py` — test-only scene geometry and spot targets.

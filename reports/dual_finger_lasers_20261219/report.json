@@ -1,0 +1,99 @@
+{
+  "schema": "dual-finger-laser-step1/1",
+  "git_head": "5214aba876c3ff37779039bf0317e2e5ec6eebed",
+  "mode": "simulation",
+  "camera": "wrist",
+  "frame_size": [
+    640,
+    480
+  ],
+  "recovery_joints_deg": [
+    -12.37,
+    -13.02,
+    4.8,
+    98.34,
+    0.0
+  ],
+  "gripper_gap_mm": 38.0,
+  "detection": {
+    "ok": true,
+    "reason": "ok",
+    "spots": [
+      {
+        "centroid_px": [
+          269.3160621761658,
+          95.5
+        ],
+        "area_px": 386,
+        "bbox_px": [
+          259,
+          85,
+          22,
+          22
+        ],
+        "lobes": 1
+      },
+      {
+        "centroid_px": [
+          365.96866096866097,
+          130.02564102564102
+        ],
+        "area_px": 351,
+        "bbox_px": [
+          356,
+          120,
+          21,
+          21
+        ],
+        "lobes": 1
+      }
+    ],
+    "midpoint_px": [
+      317.6423615724134,
+      112.76282051282051
+    ],
+    "clusters": 2,
+    "mask_px": 737
+  },
+  "gt_spot_px": {
+    "left": [
+      270.00137759296075,
+      95.52658428252477
+    ],
+    "right": [
+      366.27057376349654,
+      129.99060424559292
+    ]
+  },
+  "gt_midpoint_px": [
+    318.13597567822865,
+    112.75859426405884
+  ],
+  "projected_axis_aim_px": [
+    318.8830029047235,
+    113.02602727763951
+  ],
+  "spot_errors_px": {
+    "left_physical": 0.686,
+    "right_physical": 0.304
+  },
+  "midpoint_error_vs_gt_px": 0.494,
+  "midpoint_error_vs_axis_px": 1.268,
+  "aim_world_mm": [
+    -35.06,
+    -12.46,
+    433.2
+  ],
+  "spot_world_mm": [
+    [
+      -38.5,
+      -31.14,
+      433.2
+    ],
+    [
+      -31.63,
+      6.23,
+      433.2
+    ]
+  ]
+}
