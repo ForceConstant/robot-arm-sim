@@ -24,9 +24,12 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_close0c_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0d_20261219"
 TARGET = A.TARGET
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
+APPROACH_JOINTS = {"shoulder_pan": -9.32, "shoulder_lift": -16.04,
+                   "elbow_flex": 19.21, "wrist_flex": 93.85,
+                   "wrist_roll": 0.18, "gripper": 100.0}
 
 
 def main() -> int:
@@ -51,27 +54,15 @@ def main() -> int:
     time.sleep(0.8)
     try:
         print("\n[leg] approach e5 z80", flush=True)
-        # Seed from z95: the z80 solve seeded straight from the home posture
-        # can end in a local minimum and is refused (off by 3.2-3.4 mm,
-        # 2026-12-19); the same target solves from the z95 pose.
-        for zz in (95.0, 80.0):
-            print(f"\n[leg] approach e5 z{zz:g}", flush=True)
-            g.move_leg({"mode": "xyz", "x_mm": float(TARGET[0]),
-                        "y_mm": float(TARGET[1]), "z_mm": zz,
-                        "tolerance_mm": 3.0, "min_tip_z_mm": 35.0},
-                       f"approach e5 z{zz:g}", min_path_z=30.0)
-        # The xyz stream stops inside the ~3.5 deg joint deadband, which at
-        # z80 can leave the tip >10 mm short in y (2026-12-19 close0 run: tip
-        # 9.2,-1.9 vs 14,14).  Servo the aim at z80 before descending so the
-        # whole descent starts centred.
-        print("[servo] aim -> cmd at z80", flush=True)
-        ok, rows = A.servo_aim(80.0, 35.0)
-        log.setdefault("servo", []).append(
-            {"z": 80.0, "converged": ok, "rows": rows})
-        save()
-        print(f"[servo] z80 converged={ok}", flush=True)
-        if not ok:
-            raise RuntimeError("aim servo did not converge at z80")
+        # Drive to the joint posture that the stable-approach run used at z80
+        # (tip 13.1,14.0,79.3; wrist_flex 93.85).  Seeding an xyz solve from
+        # the home posture alternates between a local-minimum refusal (off
+        # 3.4 mm) and a different tool pitch branch (aim 25 mm off in y).
+        print("\n[leg] approach pose (joints, z80 posture)", flush=True)
+        g.move_leg({"mode": "joint", "joints": APPROACH_JOINTS},
+                   "approach pose z80", min_path_z=75.0)
+        p0 = g.pose()
+        print("approach tip", p0["tip_mm"], "joints", p0["joints_deg"], flush=True)
         for z, floor in ((60.0, 35.0), (40.0, 28.0), (25.0, 18.0),
                          (Z_GRASP, 10.0)):
             tip = g.pose()["tip_mm"]
