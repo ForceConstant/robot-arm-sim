@@ -24,7 +24,7 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_close0e_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0f_20261219"
 TARGET = A.TARGET
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
 APPROACH_JOINTS = {"shoulder_pan": -9.32, "shoulder_lift": -16.04,
@@ -89,7 +89,7 @@ def main() -> int:
             g.move_leg({"mode": "xyz", "x_mm": hx, "y_mm": hy, "z_mm": z,
                         "tolerance_mm": 3.0,
                         "min_tip_z_mm": max(10.0, floor)},
-                       f"descend z{z:g}", min_path_z=floor - 2.0)
+                       f"descend z{z:g}", min_path_z=floor - 3.0)
             print(f"[servo] aim -> cmd at z{z:g}", flush=True)
             ok, rows = A.servo_aim(z, floor)
             log.setdefault("servo", []).append(
