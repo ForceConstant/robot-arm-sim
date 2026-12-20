@@ -24,7 +24,7 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_close0_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0b_20261219"
 TARGET = A.TARGET
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
 
@@ -55,6 +55,18 @@ def main() -> int:
                     "y_mm": float(TARGET[1]), "z_mm": 80.0,
                     "tolerance_mm": 3.0, "min_tip_z_mm": 35.0},
                    "approach e5 z80", min_path_z=30.0)
+        # The xyz stream stops inside the ~3.5 deg joint deadband, which at
+        # z80 can leave the tip >10 mm short in y (2026-12-19 close0 run: tip
+        # 9.2,-1.9 vs 14,14).  Servo the aim at z80 before descending so the
+        # whole descent starts centred.
+        print("[servo] aim -> cmd at z80", flush=True)
+        ok, rows = A.servo_aim(80.0, 35.0)
+        log.setdefault("servo", []).append(
+            {"z": 80.0, "converged": ok, "rows": rows})
+        save()
+        print(f"[servo] z80 converged={ok}", flush=True)
+        if not ok:
+            raise RuntimeError("aim servo did not converge at z80")
         for z, floor in ((60.0, 35.0), (40.0, 28.0), (25.0, 18.0),
                          (Z_GRASP, 10.0)):
             tip = g.pose()["tip_mm"]
