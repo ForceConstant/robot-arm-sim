@@ -40,7 +40,7 @@ _sf.loader.exec_module(fin)
 
 TARGET = np.array([14.0, 14.0])       # e5 centre, board mm
 Z_GRASP = 15.0
-OUT = ROOT / "reports/task61_approach_e5_servo_rel_20261219"
+OUT = ROOT / "reports/task61_approach_e5_servo_rel2_20261219"
 
 
 def grab_annotated(name: str, tip, entries: list) -> None:
@@ -105,7 +105,13 @@ def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
         tip = g.pose()["tip_mm"]
         rows.append({"iter": i, "aim_mm": [round(float(ab[0]), 2), round(float(ab[1]), 2)],
                      "err_mm": round(err, 2), "ok": ok,
-                     "tip": [round(float(v), 2) for v in tip]})
+                     "tip": [round(float(v), 2) for v in tip],
+                     "frame_age_s": ap.get("frame_age_s"),
+                     "frame_meas_age_s": ap.get("frame_meas_age_s"),
+                     "frame_source": ap.get("frame_source"),
+                     "seed_source": ap.get("seed_source"),
+                     "prior_measured": ap.get("prior_measured"),
+                     "square": ap.get("square")})
         print(f"  [servo {i}] aim=({ab[0]:.2f},{ab[1]:.2f}) err={err:.2f} mm "
               f"ok={ok} tip={[round(float(v), 2) for v in tip]}", flush=True)
         if ok and err <= tol:
