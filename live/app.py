@@ -2399,6 +2399,7 @@ class Live:
             marker_pose = marker_board_pose_from_snapshot_min(
                 snap, self.calibration.intrinsics,
                 max_age_s=float(self.config.get("prior_max_age_s", 1.5)))
+        carried = False
         if marker_pose is not None:
             self._last_marker_pose = (time.time(), marker_pose)
         elif (self._last_marker_pose is not None
@@ -2406,9 +2407,17 @@ class Live:
             # A frame with only 1 marker used to fall back to the authority
             # pose, whose board frame is a different ~8 mm-shifted frame; the
             # two alternating made the aim loop jump/stall.  Carry the last
-            # marker-derived (same-frame) board frame instead.
-            marker_pose = self._last_marker_pose[1]
-        measured_prior = marker_pose is not None
+            # marker-derived (same-frame) board frame instead.  The cached
+            # pose's age was frozen at its solve; re-age it here and flag the
+            # carry so a servo can refuse a prior-pose frame (2026-12-19).
+            carried_ts, _cached = self._last_marker_pose
+            carried = True
+            _age_now = max(float(_cached.age_s),
+                           time.time() - float(_cached.ts))
+            marker_pose = replace(_cached, age_s=_age_now,
+                                  measurement_age_s=_age_now,
+                                  frame_id="marker-solve-carried")
+        measured_prior = marker_pose is not None and not carried
         if marker_pose is not None:
             # Task 58: the same-frame marker solve is the measured prior when
             # >=3 markers are visible; the FK-lifted authority is not.
@@ -2453,6 +2462,7 @@ class Live:
             ray=self.aim_ray)
         readout["seed_source"] = ("marker_solve" if measured_prior
                                   else str(board_pose.source))
+        readout["frame_carried"] = bool(carried)
         readout["prior_measured"] = bool(measured_prior)
         if joints_deg is not None:
             readout["joints_deg"] = {name: round(float(joints_deg[i]), 2)

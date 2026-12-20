@@ -40,7 +40,7 @@ _sf.loader.exec_module(fin)
 
 TARGET = np.array([14.0, 14.0])       # e5 centre, board mm
 Z_GRASP = 15.0
-OUT = ROOT / "reports/task61_approach_e5_servo_rel2_20261219"
+OUT = ROOT / "reports/task61_approach_e5_servo_stable_20261219"
 
 
 def grab_annotated(name: str, tip, entries: list) -> None:
@@ -88,17 +88,58 @@ def grab_annotated(name: str, tip, entries: list) -> None:
           "board", ap.get("aim_board_mm"), flush=True)
 
 
+def stable_aim(max_age_s: float = 0.8, need: int = 3, agree_mm: float = 1.0,
+               timeout: float = 6.0):
+    """Aim readout that is same-frame, fresh and repeated-agreeing.
+
+    A single /aim-point read right after a descent can be the carried prior
+    marker solve from the previous pose (frame_carried=True, stale age); that
+    is ~5 mm off in board y and made the servo accept a false convergence.
+    Wait for `need` consecutive fresh same-frame readings within 1 mm.
+    """
+    t0 = time.time()
+    got: list[dict] = []
+    last = None
+    while time.time() - t0 < timeout:
+        ap = g.get("/aim-point")
+        last = ap
+        age = ap.get("frame_meas_age_s")
+        fresh = (bool(ap.get("ok")) and bool(ap.get("aim_board_mm"))
+                 and bool(ap.get("prior_measured"))
+                 and not bool(ap.get("frame_carried", False))
+                 and age is not None and float(age) <= max_age_s)
+        if fresh:
+            got.append(ap)
+            if len(got) >= need:
+                pts = [s["aim_board_mm"][:2] for s in got[-need:]]
+                spread = max(math.hypot(a[0] - b[0], a[1] - b[1])
+                             for i, a in enumerate(pts) for b in pts[i + 1:])
+                if spread <= agree_mm:
+                    return got[-1], {"ok": True, "spread_mm": round(spread, 2),
+                                     "samples": len(got),
+                                     "age_s": float(age),
+                                     "frame_carried": False}
+        else:
+            got = []
+        time.sleep(0.22)
+    return None, {"ok": False, "reason": "no fresh agreeing aim read",
+                  "last_aim": (last or {}).get("aim_board_mm"),
+                  "last_carried": (last or {}).get("frame_carried"),
+                  "last_age_s": (last or {}).get("frame_meas_age_s")}
+
+
 def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
               max_iters: int = 4) -> tuple[bool, list]:
     """Closed-loop XY servo: move the tool until aim_board_mm == TARGET."""
     rows = []
-    ap = g.get("/aim-point")
     for i in range(max_iters):
+        ap, info = stable_aim()
+        if ap is None:
+            print("  servo: no stable fresh aim read", info, flush=True)
+            rows.append({"iter": i, "read_failed": info})
+            return False, rows
         ab = ap.get("aim_board_mm")
         ok = bool(ap.get("ok"))
-        if not ab:
-            print("  servo: no aim readout", ap.get("reason"), flush=True)
-            return False, rows
         ex, ey = (float(TARGET[0]) - float(ab[0]),
                   float(TARGET[1]) - float(ab[1]))
         err = math.hypot(ex, ey)
@@ -106,14 +147,17 @@ def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
         rows.append({"iter": i, "aim_mm": [round(float(ab[0]), 2), round(float(ab[1]), 2)],
                      "err_mm": round(err, 2), "ok": ok,
                      "tip": [round(float(v), 2) for v in tip],
+                     "read": info,
                      "frame_age_s": ap.get("frame_age_s"),
                      "frame_meas_age_s": ap.get("frame_meas_age_s"),
                      "frame_source": ap.get("frame_source"),
+                     "frame_carried": ap.get("frame_carried"),
                      "seed_source": ap.get("seed_source"),
                      "prior_measured": ap.get("prior_measured"),
                      "square": ap.get("square")})
         print(f"  [servo {i}] aim=({ab[0]:.2f},{ab[1]:.2f}) err={err:.2f} mm "
-              f"ok={ok} tip={[round(float(v), 2) for v in tip]}", flush=True)
+              f"ok={ok} age={ap.get('frame_meas_age_s')} spread={info.get('spread_mm')} "
+              f"tip={[round(float(v), 2) for v in tip]}", flush=True)
         if ok and err <= tol:
             return True, rows
         if not ok:
@@ -130,11 +174,7 @@ def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
                     "z_hold_tol_mm": 1.5},
                    f"servo aim {i}", min_path_z=floor - 2.0)
         time.sleep(0.7)
-        ap = g.get("/aim-point")
-    ab = ap.get("aim_board_mm")
-    ok = bool(ap.get("ok")) and bool(ab) and math.hypot(
-        float(TARGET[0]) - float(ab[0]), float(TARGET[1]) - float(ab[1])) <= tol
-    return ok, rows
+    return False, rows
 
 
 
