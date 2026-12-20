@@ -24,7 +24,7 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_close0d_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0e_20261219"
 TARGET = A.TARGET
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
 APPROACH_JOINTS = {"shoulder_pan": -9.32, "shoulder_lift": -16.04,
@@ -61,6 +61,24 @@ def main() -> int:
         print("\n[leg] approach pose (joints, z80 posture)", flush=True)
         g.move_leg({"mode": "joint", "joints": APPROACH_JOINTS},
                    "approach pose z80", min_path_z=75.0)
+        # The joint stream also stops inside the servo deadband (measured 1.05
+        # deg of shoulder_lift left -> tip 7 mm off, 2026-12-19).  Trim each
+        # joint by over-asking the residual (bounded lead) until within 0.2 deg.
+        for attempt in range(5):
+            cur = g.pose()["joints_deg"]
+            err = max(abs(float(cur[k]) - float(APPROACH_JOINTS[k]))
+                      for k in APPROACH_JOINTS)
+            print(f"  approach trim {attempt}: max_err {err:.3f} deg tip",
+                  g.pose()["tip_mm"], flush=True)
+            if err <= 0.20:
+                break
+            tgt = {}
+            for k, w in APPROACH_JOINTS.items():
+                lead = max(-1.5, min(1.5, float(w) - float(cur[k])))
+                tgt[k] = round(float(w) + lead, 3)
+            tgt["gripper"] = 100.0
+            g.move_leg({"mode": "joint", "joints": tgt},
+                       f"approach trim {attempt}", min_path_z=75.0)
         p0 = g.pose()
         print("approach tip", p0["tip_mm"], "joints", p0["joints_deg"], flush=True)
         for z, floor in ((60.0, 35.0), (40.0, 28.0), (25.0, 18.0),
