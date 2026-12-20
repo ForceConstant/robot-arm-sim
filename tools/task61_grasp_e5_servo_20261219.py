@@ -24,9 +24,9 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_servo_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0_20261219"
 TARGET = A.TARGET
-JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 13.0, 15.0
+JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
 
 
 def main() -> int:
@@ -88,7 +88,10 @@ def main() -> int:
             raise RuntimeError(f"aim off target {err:.2f} mm before close")
 
         print("\nSLOW CLOSE", flush=True)
-        for jv in np.linspace(JAW_OPEN, JAW_CLOSE, 11):
+        # 13 deg was not closed: the joint loop's 3.5 deg settle band let the
+        # gripper stop at 13.29 deg, still ~13 deg of deadband short.  Command
+        # 0 so the stream keeps pushing across the band (limit is 0..100).
+        for jv in np.linspace(JAW_OPEN, JAW_CLOSE, 13):
             g.jaw(float(jv), f"close {jv:.1f}", check=False)
         time.sleep(0.8)
         ja = float(g.bridge()["joints"]["gripper"])
