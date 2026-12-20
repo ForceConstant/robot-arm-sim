@@ -24,7 +24,7 @@ _s = importlib.util.spec_from_file_location(
 A = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(A)
 g = A.g
-OUT = ROOT / "reports/task61_grasp_e5_close0b_20261219"
+OUT = ROOT / "reports/task61_grasp_e5_close0c_20261219"
 TARGET = A.TARGET
 JAW_OPEN, JAW_CLOSE, Z_GRASP = 100.0, 0.0, 15.0
 
@@ -51,10 +51,15 @@ def main() -> int:
     time.sleep(0.8)
     try:
         print("\n[leg] approach e5 z80", flush=True)
-        g.move_leg({"mode": "xyz", "x_mm": float(TARGET[0]),
-                    "y_mm": float(TARGET[1]), "z_mm": 80.0,
-                    "tolerance_mm": 3.0, "min_tip_z_mm": 35.0},
-                   "approach e5 z80", min_path_z=30.0)
+        # Seed from z95: the z80 solve seeded straight from the home posture
+        # can end in a local minimum and is refused (off by 3.2-3.4 mm,
+        # 2026-12-19); the same target solves from the z95 pose.
+        for zz in (95.0, 80.0):
+            print(f"\n[leg] approach e5 z{zz:g}", flush=True)
+            g.move_leg({"mode": "xyz", "x_mm": float(TARGET[0]),
+                        "y_mm": float(TARGET[1]), "z_mm": zz,
+                        "tolerance_mm": 3.0, "min_tip_z_mm": 35.0},
+                       f"approach e5 z{zz:g}", min_path_z=30.0)
         # The xyz stream stops inside the ~3.5 deg joint deadband, which at
         # z80 can leave the tip >10 mm short in y (2026-12-19 close0 run: tip
         # 9.2,-1.9 vs 14,14).  Servo the aim at z80 before descending so the
