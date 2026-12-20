@@ -6,9 +6,10 @@ the live console /stream so it carries the overlay: the magenta *cmd* point
 (POST /aim target) and the yellow aim-ray reticle (/aim-point).  The /aim
 target is set to e5 before moving.  From z60 down, every descent step is
 followed by a closed-loop XY servo on the live aim point: read
-/aim-point aim_board_mm, translate the tool by (target - aim) and re-read
-until the yellow aim reticle lands on the magenta cmd point (Brian,
-2026-12-19: final approach servos aim point to cmd point).  Jaws stay open;
+/aim-point aim_board_mm, translate the tool by (target - aim) with a rel
+move (its z-hold trim crosses the servo deadband) and re-read until the
+yellow aim reticle lands on the magenta cmd point (Brian, 2026-12-19:
+final approach servos aim point to cmd point).  Jaws stay open;
 arm homes at the end.
 """
 from __future__ import annotations
@@ -39,7 +40,7 @@ _sf.loader.exec_module(fin)
 
 TARGET = np.array([14.0, 14.0])       # e5 centre, board mm
 Z_GRASP = 15.0
-OUT = ROOT / "reports/task61_approach_e5_servo_20261219"
+OUT = ROOT / "reports/task61_approach_e5_servo_rel_20261219"
 
 
 def grab_annotated(name: str, tip, entries: list) -> None:
@@ -113,11 +114,14 @@ def servo_aim(z_hold: float, floor: float, tol: float = 2.5, gain: float = 0.9,
             return False, rows
         dx = max(-12.0, min(12.0, gain * ex))
         dy = max(-12.0, min(12.0, gain * ey))
-        tx = round(float(tip[0]) + dx, 2)
-        ty = round(float(tip[1]) + dy, 2)
-        g.move_leg({"mode": "xyz", "x_mm": tx, "y_mm": ty,
-                    "z_mm": round(float(z_hold), 2), "tolerance_mm": 2.0,
-                    "min_tip_z_mm": float(floor)},
+        # rel (not xyz): rel's z-hold trim pushes the joint target past the
+        # measured residual to cross the servos' ~2-4 deg deadband.  A small
+        # xyz step lands inside that band and is silently swallowed, which is
+        # why the xyz servo stalled at 3-6 mm on the first run.
+        g.move_leg({"mode": "rel", "dx_mm": round(dx, 2), "dy_mm": round(dy, 2),
+                    "dz_mm": 0.0, "tolerance_mm": 2.0,
+                    "min_tip_z_mm": float(floor), "z_hold": True,
+                    "z_hold_tol_mm": 1.5},
                    f"servo aim {i}", min_path_z=floor - 2.0)
         time.sleep(0.7)
         ap = g.get("/aim-point")
