@@ -74,6 +74,7 @@ def main():
     ap.add_argument('--seed', type=int, default=17)
     ap.add_argument('--blur-min', type=float, default=0.0)
     ap.add_argument('--blur-max', type=float, default=0.0)
+    ap.add_argument('--aim-mm', type=float, default=0.0)
     args = ap.parse_args()
 
     rng = np.random.default_rng(args.seed)
@@ -94,7 +95,7 @@ def main():
 
     has_light = model.nlight > 0
 
-    X, KP, SQ, PC, CAMPOS, CROP0, BLUR = [], [], [], [], [], [], []
+    X, KP, SQ, PC, CAMPOS, CROP0, BLUR, AIMX, AIMY = [], [], [], [], [], [], [], [], []
     squares = [f'{f}{r}' for f in 'abcdefgh' for r in '12345678'][:args.squares]
 
     for square in squares:
@@ -112,7 +113,9 @@ def main():
             cam = [sx_b / 1000.0 + stand * math.cos(bearing),
                    sy_b / 1000.0 + stand * math.sin(bearing),
                    BOARD_Z + height]
-            tgt = [sx_b / 1000.0, sy_b / 1000.0, BOARD_Z]
+            aim_x = float(rng.uniform(-args.aim_mm, args.aim_mm))
+            aim_y = float(rng.uniform(-args.aim_mm, args.aim_mm))
+            tgt = [sx_b / 1000.0 + aim_x, sy_b / 1000.0 + aim_y, BOARD_Z]
             x_, y_ = lookat_xyaxes(cam, tgt)
             cam_R = np.column_stack([x_, y_, np.cross(x_, y_)])
             # Real wrist views are rolled about the optical axis (37-95 deg on
@@ -168,6 +171,8 @@ def main():
 
             X.append(crop)
             BLUR.append(sigma)
+            AIMX.append(aim_x)
+            AIMY.append(aim_y)
             KP.append(kp_crop.astype(np.float32))
             SQ.append(square)
             PC.append(piece)
@@ -181,7 +186,8 @@ def main():
                         square=np.array(SQ), piece=np.array(PC),
                         cam=np.stack(CAMPOS), crop0=np.stack(CROP0),
                         board_z=BOARD_Z, fovy=FOVY, size=(W, H), crop=CROP,
-                        piece_set=np.array(PIECE_SET), blur_sigma=np.array(BLUR, np.float32))
+                        piece_set=np.array(PIECE_SET), blur_sigma=np.array(BLUR, np.float32),
+                        aim_x_m=np.array(AIMX, np.float32), aim_y_m=np.array(AIMY, np.float32))
     print(f'wrote {out}/keypoints.npz  {len(X)} samples')
 
 

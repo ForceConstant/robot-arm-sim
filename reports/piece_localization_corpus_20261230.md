@@ -71,3 +71,23 @@ outside the piece silhouette. The blur-trained loss also finished higher
 (0.00265 vs 0.00233). Next levers are contrast/noise/lens distortion and/or a
 localisation formulation less dependent on crisp appearance (e.g. silhouette /
 base geometry), not more blur alone.
+
+## Correction: matched-pose sweep renderer bug (same day)
+
+The earlier "all-8 matched-pose sim median 15.63 mm" result was invalid: the
+render script created a new MuJoCo/Egl renderer per view, and from the second
+view onward the images were corrupted noise (case 1 was pure noise). Re-rendering
+all eight views with one renderer gives valid images.
+
+Corrected matched-sim results:
+- 3-conv soft-focus model: matched 8-view median ~3.28 mm (range 0.56-6.02), random e5 holdout 2.03 mm.
+- Larger 4-conv model, blur corpus, 100 epochs: random e5 holdout 0.79 mm, matched 8-view median 4.18 mm, real all-46 14.63 mm.
+- Larger 4-conv model, blur+aim corpus (`--aim-mm 0.028`), 100 epochs: random e5 holdout 0.91 mm, matched 8-view median 5.10 mm, real all-46 12.47 mm.
+- Oracle decoder audit (same decoder on ideal Gaussian targets): sub-pixel bias ~0.26 px median, max 0.77 px; coordinate/crop round-trip checked via matching real labels.
+
+So the random sim holdout now reaches <1 mm with the larger model, but the
+matched real-pose sim suite remains ~4-5 mm. This is a pose-coverage/generalization
+issue, not blur or decoder arithmetic. Aim offsets of ±28 mm were added because
+real views aim up to 25 mm off square centre; that alone did not fix matched
+views. Next: targeted non-e5 pose-neighbourhood training and a distribution-aware
+acceptance gate.
