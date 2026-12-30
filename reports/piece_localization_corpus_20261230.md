@@ -106,3 +106,21 @@ image used the scene default light, not a matched light.
 
 The generator now updates `light_pos` consistently with `light_dir` and stores
 `light_az`, `light_el` and `light_intensity` per sample for future corpora.
+
+## Corrected-light big-model run (same day)
+
+Regenerated `kp_printed_light_v1` with the `light_pos` fix and the same
+soft-focus/aim settings (2,304 samples), then trained the 4-conv model for 100
+epochs:
+
+| Evaluation | Result |
+|---|---:|
+| Random e5 holdout (36) | **1.75 mm median** (mean 3.03, max 14.84) |
+| Matched 8 real-pose sim views | **3.53 mm median** (0.54-9.49) |
+| 16-direction light sweep on matched view | **3.92 mm median**, max 11.74 |
+| Real e5 (8) | 14.05 mm median |
+| Real all 46 | 17.25 mm median |
+
+Random sim holdout is now below 2 mm, but the matched real-pose suite and light
+sweep are not. Correcting lighting alone did not close that gap; next is targeted
+non-e5 pose-neighbourhood coverage and a p50/p95 acceptance gate.
