@@ -23,9 +23,13 @@ def predict(frame,piece,square,by=None):
     if f is None:return None,'no PnP'
     samples=by.get(piece)
     if not samples:return None,f'unknown type {piece}'
-    d=[np.linalg.norm(f-x) for x,_ in samples]
-    j=int(np.argmin(d))
-    return samples[j][1].copy(),{'nn_distance':round(float(d[j]),3),'n':len(samples)}
+    d=np.array([np.linalg.norm(f-x) for x,_ in samples], float)
+    kk=min(6,len(samples))
+    j=np.argsort(d)[:kk]
+    w=1.0/(d[j]+1e-6)
+    ys=np.stack([samples[t][1] for t in j])
+    xy=(ys*w[:,None]).sum(0)/w.sum()
+    return xy,{'knn_k':kk,'nn_distance':round(float(d.min()),3),'n':len(samples)}
 
 if __name__=='__main__':
     piece=sys.argv[1] if len(sys.argv)>1 else 'knight'

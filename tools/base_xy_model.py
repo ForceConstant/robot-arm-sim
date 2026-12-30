@@ -83,12 +83,17 @@ def main():
     for i in range(len(rows)):
         same=[j for j in range(len(rows)) if j!=i and types[j]==types[i]]
         if not same:continue
-        d=np.linalg.norm(X[same]-X[i],axis=1);j=same[d.argmin()]
-        errs.append(float(np.linalg.norm(Y[i]-Y[j])))
+        d=np.linalg.norm(X[same]-X[i],axis=1)
+        kk=min(6,len(same))
+        order=np.argsort(d)[:kk]
+        js=np.array(same)[order]
+        w=1.0/(d[order]+1e-6)
+        pred=(Y[js]*w[:,None]).sum(0)/w.sum()
+        errs.append(float(np.linalg.norm(Y[i]-pred)))
     e=np.array(errs)
-    print(f'LEAKAGE-FREE type-known base-XY (LOOV): median {np.median(e):.2f} mean {e.mean():.2f} '
+    print(f'LEAKAGE-FREE type-known base-XY weighted kNN k=6 (LOOV): median {np.median(e):.2f} mean {e.mean():.2f} '
           f'p90 {np.percentile(e,90):.2f} max {e.max():.2f}',flush=True)
-    print(f'  within 3mm {(e<=3).sum()}/{len(e)}  within 5mm {(e<=5).sum()}/{len(e)}',flush=True)
+    print(f'  within 2mm {(e<=2).sum()}/{len(e)}  within 3mm {(e<=3).sum()}/{len(e)}  within 5mm {(e<=5).sum()}/{len(e)}',flush=True)
     # save model (store features+labels per type; inference = NN)
     model={'schema':'base-xy-model/1','features':'topdown_square_centred_residual_v1',
            'PPMM':PPMM,'NPX':NPX,'note':'NO target leakage; features from image only',
@@ -97,6 +102,7 @@ def main():
     p=ROOT/'live/base_xy_model.json';p.write_text(json.dumps(model,indent=1)+'\n')
     print(f'model saved {p} sha256 {hashlib.sha256(p.read_bytes()).hexdigest()[:12]}',flush=True)
     json.dump({'n':len(e),'median':round(float(np.median(e)),2),'mean':round(float(e.mean()),2),
-               'within3':int((e<=3).sum()),'within5':int((e<=5).sum())},
+               'within2':int((e<=2).sum()),'within3':int((e<=3).sum()),'within5':int((e<=5).sum()),
+               'model':'weighted_knn_k6_within_type'},
               open(str(ROOT/'reports/base_xy_leakagefree_eval.json'),'w'),indent=2)
 if __name__=='__main__':main()

@@ -1,0 +1,9 @@
+{
+  "n": 46,
+  "median": 1.07,
+  "mean": 1.41,
+  "within2": 40,
+  "within3": 42,
+  "within5": 45,
+  "model": "weighted_knn_k6_within_type"
+}
