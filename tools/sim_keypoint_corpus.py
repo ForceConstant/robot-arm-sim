@@ -72,9 +72,12 @@ def main():
     ap.add_argument('--offsets', type=int, default=6)
     ap.add_argument('--offset-mm', type=float, default=11.0)
     ap.add_argument('--seed', type=int, default=17)
+    ap.add_argument('--blur-min', type=float, default=0.0)
+    ap.add_argument('--blur-max', type=float, default=0.0)
     args = ap.parse_args()
 
     rng = np.random.default_rng(args.seed)
+    blur_rng = np.random.default_rng(args.seed + 1000)
     spec = sim_scene.build_scene(BOARD, AppearanceConfig(piece_scale=1.0, piece_set=PIECE_SET))
     spec.worldbody.add_camera(name='probe', pos=[0.0, 0.0, 0.15],
                               xyaxes=[1.0, 0.0, 0.0, 0.0, 1.0, 0.0], fovy=FOVY)
@@ -91,7 +94,7 @@ def main():
 
     has_light = model.nlight > 0
 
-    X, KP, SQ, PC, CAMPOS, CROP0 = [], [], [], [], [], []
+    X, KP, SQ, PC, CAMPOS, CROP0, BLUR = [], [], [], [], [], [], []
     squares = [f'{f}{r}' for f in 'abcdefgh' for r in '12345678'][:args.squares]
 
     for square in squares:
@@ -156,8 +159,15 @@ def main():
             grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             pad = cv2.copyMakeBorder(grey, CROP, CROP, CROP, CROP, cv2.BORDER_REPLICATE)
             crop = pad[y0 + CROP:y0 + CROP + CROP, x0 + CROP:x0 + CROP + CROP]
+            # Soft focus: real wrist crops are ~23x lower Laplacian variance than
+            # the clean render (approx. sigma 1.2 px).  Randomise per image so the
+            # model does not learn to depend on razor-sharp synthetic edges.
+            sigma = float(blur_rng.uniform(args.blur_min, args.blur_max)) if args.blur_max > 0 else 0.0
+            if sigma > 0:
+                crop = cv2.GaussianBlur(crop, (0, 0), sigma)
 
             X.append(crop)
+            BLUR.append(sigma)
             KP.append(kp_crop.astype(np.float32))
             SQ.append(square)
             PC.append(piece)
@@ -171,7 +181,7 @@ def main():
                         square=np.array(SQ), piece=np.array(PC),
                         cam=np.stack(CAMPOS), crop0=np.stack(CROP0),
                         board_z=BOARD_Z, fovy=FOVY, size=(W, H), crop=CROP,
-                        piece_set=np.array(PIECE_SET))
+                        piece_set=np.array(PIECE_SET), blur_sigma=np.array(BLUR, np.float32))
     print(f'wrote {out}/keypoints.npz  {len(X)} samples')
 
 

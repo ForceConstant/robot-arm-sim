@@ -53,3 +53,21 @@ number, not the single matched view.
 Treat the earlier 12.98 mm conclusion as unchanged rather than invalidated:
 fair correction gives 12.45 mm. The next lever is realistic appearance
 randomisation / real-image adaptation, not more geometry or labels.
+
+## Soft-focus follow-up (same day)
+
+Added optional per-image Gaussian blur to `sim_keypoint_corpus.py` and generated
+`.private/sim_corpus/kp_printed_blur_v1` with sigma 0.3–1.8 px (median 1.02).
+Retrained the same 3-conv net on 2,267 non-e5 samples, 70 epochs, e5 held out:
+
+| Evaluation | Sharp corpus | Soft-focus corpus |
+|---|---:|---:|
+| Sim e5 holdout (36) | 1.38 | 2.03 |
+| Real e5 (8) | 11.11 | 13.81 |
+| Real all 46 | 12.45 | 13.86 |
+
+Blur augmentation alone did not improve real transfer; predictions still land
+outside the piece silhouette. The blur-trained loss also finished higher
+(0.00265 vs 0.00233). Next levers are contrast/noise/lens distortion and/or a
+localisation formulation less dependent on crisp appearance (e.g. silhouette /
+base geometry), not more blur alone.
