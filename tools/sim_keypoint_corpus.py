@@ -14,7 +14,7 @@ Follows the design brief's recipe:
         --out .private/sim_corpus/kp_v1 --squares 64 --offsets 6
 """
 from __future__ import annotations
-import argparse, json, math, sys
+import argparse, json, math, os, sys
 from pathlib import Path
 import numpy as np, cv2
 
@@ -24,10 +24,17 @@ import mujoco                                              # noqa: E402
 from chess_sim import scene as sim_scene                    # noqa: E402
 from chess_sim.config import AppearanceConfig, BoardConfig  # noqa: E402
 
-SQ_MM, BOARD_Z = 28.0, 0.4444
-LAYOUT_T = (4.9, -1.9)
+# Approved printed pieces and the real wrist camera geometry.  The old corpus
+# hard-coded br_v4 (an imported 80 mm pawn) at z=0.4444 with FOV 47 deg; that
+# was neither our piece nor our camera.
+BOARD = BoardConfig(yaw=0.0)       # marker-layout frame, matching Board.solve
+SQ_MM = BOARD.square * 1000.0
+BOARD_Z = float(BOARD.top)         # board playing surface, 0.4332 m, not 0.4444
 CROP = 192
-W, H, FOVY = 640, 480, 47.0
+W, H = 640, 480
+CAL = json.load(open(ROOT / '.private/phase11d/calibration.json'))
+FOVY = 2.0 * math.degrees(math.atan((H / 2.0) / float(CAL['intrinsics'][1])))
+PIECE_SET = os.environ.get('ROBOT_PIECE_SET', 'printed')
 PIECES = {'pawn': 'white_pawn1', 'knight': 'white_knight1', 'bishop': 'white_bishop1',
           'rook': 'white_rook1', 'queen': 'white_queen1', 'king': 'white_king1'}
 PIECE_ORDER = list(PIECES)
@@ -60,7 +67,7 @@ def project(cam_pos, cam_R, world_pt):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default='.private/sim_corpus/kp_v1')
+    ap.add_argument('--out', default='.private/sim_corpus/kp_printed_v1')
     ap.add_argument('--squares', type=int, default=64)
     ap.add_argument('--offsets', type=int, default=6)
     ap.add_argument('--offset-mm', type=float, default=11.0)
@@ -68,7 +75,7 @@ def main():
     args = ap.parse_args()
 
     rng = np.random.default_rng(args.seed)
-    spec = sim_scene.build_scene(BoardConfig(), AppearanceConfig(piece_set='br_v4'))
+    spec = sim_scene.build_scene(BOARD, AppearanceConfig(piece_scale=1.0, piece_set=PIECE_SET))
     spec.worldbody.add_camera(name='probe', pos=[0.0, 0.0, 0.15],
                               xyaxes=[1.0, 0.0, 0.0, 0.0, 1.0, 0.0], fovy=FOVY)
     model = spec.compile()
@@ -95,15 +102,22 @@ def main():
             oy = float(rng.uniform(-args.offset_mm, args.offset_mm))
 
             # camera inside the operating envelope
-            height = rng.uniform(0.12, 0.18)
-            stand = rng.uniform(0.055, 0.09)
-            bearing = rng.uniform(-0.5, 0.5)
+            # measured real wrist views: height 0.103-0.144 m, stand 0.075-0.102 m
+            height = rng.uniform(0.10, 0.15)
+            stand = rng.uniform(0.07, 0.105)
+            bearing = rng.uniform(-0.9, 0.9)
             cam = [sx_b / 1000.0 + stand * math.cos(bearing),
                    sy_b / 1000.0 + stand * math.sin(bearing),
                    BOARD_Z + height]
             tgt = [sx_b / 1000.0, sy_b / 1000.0, BOARD_Z]
             x_, y_ = lookat_xyaxes(cam, tgt)
             cam_R = np.column_stack([x_, y_, np.cross(x_, y_)])
+            # Real wrist views are rolled about the optical axis (37-95 deg on
+            # the e5 captures).  A plain look-at camera has zero roll, so the
+            # old corpus never saw the orientation the wrist actually delivers.
+            roll = rng.uniform(-math.pi, math.pi)
+            cr, sr = math.cos(roll), math.sin(roll)
+            cam_R = cam_R @ np.array([[cr, -sr, 0.0], [sr, cr, 0.0], [0.0, 0.0, 1.0]])
             q = np.zeros(4)
             mujoco.mju_mat2Quat(q, cam_R.reshape(-1))
             model.cam_pos[cid] = cam
@@ -156,7 +170,8 @@ def main():
     np.savez_compressed(out / 'keypoints.npz', x=np.stack(X), kp=np.stack(KP),
                         square=np.array(SQ), piece=np.array(PC),
                         cam=np.stack(CAMPOS), crop0=np.stack(CROP0),
-                        board_z=BOARD_Z, fovy=FOVY, size=(W, H), crop=CROP)
+                        board_z=BOARD_Z, fovy=FOVY, size=(W, H), crop=CROP,
+                        piece_set=np.array(PIECE_SET))
     print(f'wrote {out}/keypoints.npz  {len(X)} samples')
 
 
