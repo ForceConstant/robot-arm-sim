@@ -38,7 +38,7 @@ def image_features(frame_bgr, square):
     if sol is None:return None,None
     sx,sy=SQXY[square]
     top,_,n,_=b.rectified(rect,sol,PPMM)
-    cx=int(n/2+sx*PPMM);cy=int(n/2+sy*PPMM)
+    cx=int(n/2+sx*PPMM);cy=int(n/2-sy*PPMM)  # rectified rows run board +y downward
     x0,y0=cx-NPX//2,cy-NPX//2
     rs=cv2.copyMakeBorder(top,max(0,-y0),max(0,y0+NPX-n),max(0,-x0),max(0,x0+NPX-n),cv2.BORDER_REFLECT)
     patch=rs[y0+max(0,-y0):y0+max(0,-y0)+NPX, x0+max(0,-x0):x0+max(0,-x0)+NPX].astype(np.float32)

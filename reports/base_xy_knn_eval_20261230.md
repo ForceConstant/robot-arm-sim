@@ -32,3 +32,14 @@ localisation of a moved piece. The 2 mm result above must not be used as an
 unseen-placement accuracy claim. A real fix needs varied-placement labels and
 a model that estimates the offset from the image rather than returning the
 nearest training placement.
+
+## Bug fix: rectified-image y sign
+
+`base_xy_model.image_features` used `cy = n/2 + sy*PPMM`; in the rectified
+top-down image rows run board +y downward, so the crop was centred on the
+mirrored square (all-zero for e5). Fixed to `cy = n/2 - sy*PPMM`.
+After the fix, weighted kNN k=6 LOOV is median **0.81 mm**, mean **1.19 mm**,
+38/46 within 2 mm, max 4.62 mm — but this is still repeated views of fixed
+placements. On the new z60 approach frame it predicts (9.7, 12.0) mm vs the
+apparent actual center near (16, 14) mm; new-placement localization is not
+solved yet.
