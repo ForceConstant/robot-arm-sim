@@ -91,3 +91,18 @@ issue, not blur or decoder arithmetic. Aim offsets of ±28 mm were added because
 real views aim up to 25 mm off square centre; that alone did not fix matched
 views. Next: targeted non-e5 pose-neighbourhood training and a distribution-aware
 acceptance gate.
+
+## Light-direction sweep (same day)
+
+The corpus already randomized key-light azimuth (0-2π), elevation (0.5-1.2 rad)
+and intensity (0.35-1.0), but it changed `light_dir` without updating
+`light_pos` and did not store the light parameters.
+
+Lighting is a real sensitivity: using the big aim model on the matched e5 view
+and sweeping 16 key-light directions (azimuth 0-315° in 45° steps, elevation
+30/60°) gave errors from **0.77 to 11.20 mm** (median 2.58 mm). Low-elevation
+side lighting produced errors around the real 11.24 mm. The matched comparison
+image used the scene default light, not a matched light.
+
+The generator now updates `light_pos` consistently with `light_dir` and stores
+`light_az`, `light_el` and `light_intensity` per sample for future corpora.

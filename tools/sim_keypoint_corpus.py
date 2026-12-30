@@ -95,7 +95,7 @@ def main():
 
     has_light = model.nlight > 0
 
-    X, KP, SQ, PC, CAMPOS, CROP0, BLUR, AIMX, AIMY = [], [], [], [], [], [], [], [], []
+    X, KP, SQ, PC, CAMPOS, CROP0, BLUR, AIMX, AIMY, LAZ, LEL, LI = [], [], [], [], [], [], [], [], [], [], [], []
     squares = [f'{f}{r}' for f in 'abcdefgh' for r in '12345678'][:args.squares]
 
     for square in squares:
@@ -129,11 +129,17 @@ def main():
             model.cam_pos[cid] = cam
             model.cam_quat[cid] = q
 
+            az = el = inten = 0.0
             if has_light:
                 az = rng.uniform(0, 2 * math.pi)
                 el = rng.uniform(0.5, 1.2)
                 d = np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), -math.sin(el)])
-                model.light_dir[0] = d / np.linalg.norm(d)
+                d /= np.linalg.norm(d)
+                model.light_dir[0] = d
+                # Keep the key-light position consistent with its direction, as
+                # scene.build_scene does; changing direction alone leaves a
+                # stale shadow-map position.
+                model.light_pos[0] = -2.4 * d + np.array([0.0, 0.0, 0.4])
                 inten = rng.uniform(0.35, 1.0)
                 model.light_diffuse[0] = [inten, inten, inten]
                 model.light_specular[0] = [inten * 0.5] * 3
@@ -173,6 +179,7 @@ def main():
             BLUR.append(sigma)
             AIMX.append(aim_x)
             AIMY.append(aim_y)
+            LAZ.append(az); LEL.append(el); LI.append(inten)
             KP.append(kp_crop.astype(np.float32))
             SQ.append(square)
             PC.append(piece)
@@ -187,7 +194,9 @@ def main():
                         cam=np.stack(CAMPOS), crop0=np.stack(CROP0),
                         board_z=BOARD_Z, fovy=FOVY, size=(W, H), crop=CROP,
                         piece_set=np.array(PIECE_SET), blur_sigma=np.array(BLUR, np.float32),
-                        aim_x_m=np.array(AIMX, np.float32), aim_y_m=np.array(AIMY, np.float32))
+                        aim_x_m=np.array(AIMX, np.float32), aim_y_m=np.array(AIMY, np.float32),
+                        light_az=np.array(LAZ, np.float32), light_el=np.array(LEL, np.float32),
+                        light_intensity=np.array(LI, np.float32))
     print(f'wrote {out}/keypoints.npz  {len(X)} samples')
 
 
