@@ -18,3 +18,17 @@ consensus every one of the 46 views is inside 2 mm.
 
 Files updated: `tools/base_xy_model.py`, `tools/infer_base_xy.py`,
 `live/base_xy_model.json` (sample cache), `reports/base_xy_leakagefree_eval.json`.
+
+## Important correction: new placement (z60 approach frame)
+
+The raw z60 approach frame (`reports/task61_approach_e5_20261219/1_z60.jpg`)
+is from a later session where the pawn sits near square centre. The visible
+base centre unprojects to about **(16.0, 14.3) mm**, while the kNN model
+predicted **(9.98, 10.89) mm** — about **6.9 mm** away.
+
+The 46-frame LOOV was multiple views of six fixed placements, not new
+placements. It measures view-repeatability of a remembered placement, not
+localisation of a moved piece. The 2 mm result above must not be used as an
+unseen-placement accuracy claim. A real fix needs varied-placement labels and
+a model that estimates the offset from the image rather than returning the
+nearest training placement.
