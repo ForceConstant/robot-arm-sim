@@ -1143,13 +1143,29 @@ class Live:
         best = candidates[0]
         spread = max(max(c[k] for c in candidates) - min(c[k] for c in candidates)
                      for k in ("x_mm", "y_mm", "z_mm")) if len(candidates) > 1 else 0.0
+        yaw_spread = (max(c["yaw_deg"] for c in candidates)
+                      - min(c["yaw_deg"] for c in candidates)) if len(candidates) > 1 else 0.0
+        # A board pose derived from one marker has no consistency check.  Do not
+        # activate a pose when the independent marker candidates disagree by
+        # more than the board-derive gate; keep the previous active pose.
+        rejection = None
         if save:
-            self.set_board({"x_mm": best["x_mm"], "y_mm": best["y_mm"],
-                            "z_mm": best["z_mm"], "yaw_deg": best["yaw_deg"]})
+            if len(candidates) < 2:
+                rejection = "need at least 2 marker candidates for a cross-checked board pose"
+            elif spread > 8.0:
+                rejection = f"marker candidates disagree by {spread:.1f} mm (gate 8.0 mm)"
+            elif yaw_spread > 8.0:
+                rejection = f"marker yaw candidates disagree by {yaw_spread:.1f} deg (gate 8.0 deg)"
+            else:
+                self.set_board({"x_mm": best["x_mm"], "y_mm": best["y_mm"],
+                                "z_mm": best["z_mm"], "yaw_deg": best["yaw_deg"]})
         return {"board": {k: best[k] for k in ("x_mm", "y_mm", "z_mm", "yaw_deg")},
                 "from_marker": best["marker_id"], "reproj_px": best["reproj_px"],
-                "cross_check_mm": round(spread, 1), "candidates": candidates,
-                "saved": bool(save)}
+                "cross_check_mm": round(spread, 1),
+                "yaw_spread_deg": round(yaw_spread, 1),
+                "candidates": candidates,
+                "saved": bool(save and rejection is None),
+                "rejected": rejection, "reason": rejection or ""}
 
     def cart_limits(self, step_mm: float = 4.0) -> dict:
         """Reachable span of each board axis at the current pose.
